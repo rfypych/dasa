@@ -3,12 +3,13 @@
  *
  * Ukuran huruf, jarak, tinggi kontrol, sudut, dan bayangan mengikuti skala
  * bawaan Filament 5.12.4 (docs/filament-5.12.4) apa adanya. Berkas ini hanya
- * menambah empat hal:
+ * menambah lima hal:
  *   - tanda merek pada logo panel,
  *   - kontras keterangan kartu ringkasan,
  *   - penyempurnaan kecil sidebar dan drawer di layar sempit,
  *   - tabel serta prosa untuk halaman buatan sendiri (Rekap, Ekspor,
- *     Pengaturan) yang tidak memakai komponen tabel Filament.
+ *     Pengaturan) yang tidak memakai komponen tabel Filament,
+ *   - bentuk dan keadaan tombol mengikuti BoardUI.
  */
 
 :root {
@@ -31,6 +32,155 @@
     width: 1.75rem;
     height: 1.75rem;
     background: url("../images/dasawisma-mark.svg") center / contain no-repeat;
+}
+
+/* ---------- Tombol ---------- */
+
+/*
+ * Bentuk tombol mengikuti BoardUI: sudut 10/8/4 px, jarak ikon ke teks 6 px,
+ * bayangan tipis, serta keadaan hover, tekan, dan nonaktif yang jelas. Warnanya
+ * tetap palet panel: biru untuk aksi utama, merah untuk tindakan berbahaya.
+ *
+ * Aplikasi ini dipakai di komputer desa yang lambat, jadi tombol tidak memakai
+ * transisi atau gerak: perubahan warna dan bayangan berlaku seketika.
+ */
+:root {
+    --tombol-radius-md: 0.625rem;
+    --tombol-radius-sm: 0.5rem;
+    --tombol-radius-xs: 0.25rem;
+    --tombol-bayang: 0 1px 2px rgb(16 24 40 / 0.06);
+    --tombol-bayang-tekan: inset 0 1px 2px rgb(16 24 40 / 0.18);
+}
+
+.fi-btn {
+    border-radius: var(--tombol-radius-md);
+    box-shadow: var(--tombol-bayang);
+    transition: none;
+}
+
+.fi-btn.fi-size-sm {
+    border-radius: var(--tombol-radius-sm);
+}
+
+.fi-btn.fi-size-xs {
+    border-radius: var(--tombol-radius-xs);
+}
+
+/* Tombol berisi warna: kilau atas tipis seperti BoardUI. */
+.fi-btn.fi-color:not(.fi-outlined) {
+    color: var(--text, var(--color-white));
+    box-shadow: var(--tombol-bayang), inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+/* Utama: gradien biru tipis dari atas ke bawah. */
+.fi-btn.fi-color-primary:not(.fi-outlined) {
+    background-color: var(--primary-600);
+    background-image: linear-gradient(to bottom, var(--primary-600), var(--primary-700));
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined):hover {
+    background-color: var(--primary-700);
+    background-image: linear-gradient(to bottom, var(--primary-700), var(--primary-800));
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined):active {
+    background-color: var(--primary-800);
+    background-image: none;
+    box-shadow: var(--tombol-bayang-tekan);
+}
+
+/* Bahaya: aturan yang sama, memakai palet merah. */
+.fi-btn.fi-color-danger:not(.fi-outlined) {
+    background-color: var(--danger-600);
+    background-image: linear-gradient(to bottom, var(--danger-600), var(--danger-700));
+}
+
+.fi-btn.fi-color-danger:not(.fi-outlined):hover {
+    background-color: var(--danger-700);
+    background-image: linear-gradient(to bottom, var(--danger-700), var(--danger-800));
+}
+
+.fi-btn.fi-color-danger:not(.fi-outlined):active {
+    background-color: var(--danger-800);
+    background-image: none;
+    box-shadow: var(--tombol-bayang-tekan);
+}
+
+/* Sekunder: permukaan putih, garis rambut, dan bayangan tipis. Tombol abu
+   bawaan Filament memakai bentuk yang sama agar tidak ada dua gaya abu. */
+.fi-btn:not(.fi-outlined):not(.fi-color),
+.fi-btn.fi-outlined:not(.fi-color) {
+    background-color: var(--color-white);
+    background-image: none;
+    color: var(--gray-950);
+    box-shadow: 0 0 0 1px var(--gray-300), var(--tombol-bayang);
+}
+
+.fi-btn:not(.fi-outlined):not(.fi-color):hover,
+.fi-btn.fi-outlined:not(.fi-color):hover {
+    background-color: var(--gray-50);
+    box-shadow: 0 0 0 1px var(--gray-400), var(--tombol-bayang);
+}
+
+.fi-btn:not(.fi-outlined):not(.fi-color):active,
+.fi-btn.fi-outlined:not(.fi-color):active {
+    background-color: var(--gray-100);
+    box-shadow: 0 0 0 1px var(--gray-400), var(--tombol-bayang-tekan);
+}
+
+/* Bergaris berwarna, misalnya tombol bahaya bergaris: latar putih, garis dan
+   teks tetap membawa warna. */
+.fi-btn.fi-outlined.fi-color {
+    background-color: var(--color-white);
+    background-image: none;
+    box-shadow: 0 0 0 1px var(--color-500), var(--tombol-bayang);
+}
+
+.fi-btn.fi-outlined.fi-color:hover {
+    background-color: var(--color-50);
+    box-shadow: 0 0 0 1px var(--color-600), var(--tombol-bayang);
+}
+
+.fi-btn.fi-outlined.fi-color:active {
+    background-color: var(--color-100);
+    box-shadow: 0 0 0 1px var(--color-600), var(--tombol-bayang-tekan);
+}
+
+/* Nonaktif: gradien dan bayangan dilepas. Tombol sekunder tetap menyimpan
+   garis rambut supaya bentuknya masih terbaca. Aturan :hover ikut ditutup
+   agar tombol yang sedang menunggu proses tidak berubah warna. */
+.fi-btn.fi-color[disabled],
+.fi-btn.fi-color.fi-disabled,
+.fi-btn.fi-color[aria-disabled="true"],
+.fi-btn.fi-color[disabled]:hover,
+.fi-btn.fi-color.fi-disabled:hover,
+.fi-btn.fi-color[aria-disabled="true"]:hover,
+.fi-btn.fi-color[disabled]:active,
+.fi-btn.fi-color[aria-disabled="true"]:active {
+    background-image: none;
+    box-shadow: none;
+}
+
+.fi-btn:not(.fi-color)[disabled],
+.fi-btn:not(.fi-color).fi-disabled,
+.fi-btn:not(.fi-color)[aria-disabled="true"],
+.fi-btn:not(.fi-color)[disabled]:hover,
+.fi-btn:not(.fi-color).fi-disabled:hover,
+.fi-btn:not(.fi-color)[aria-disabled="true"]:hover,
+.fi-btn:not(.fi-color)[disabled]:active,
+.fi-btn:not(.fi-color)[aria-disabled="true"]:active {
+    background-color: var(--color-white);
+    box-shadow: 0 0 0 1px var(--gray-300);
+}
+
+/*
+ * Cincin fokus. Aturan bawaan Filament berada di dalam @layer, sedangkan
+ * berkas ini tidak berlapis, jadi bayangan tombol di atas menimpanya. Bentuk
+ * ulang di sini supaya fokus papan ketik tetap terlihat di semua varian.
+ */
+.fi-btn:focus-visible {
+    outline: 2px solid var(--primary-600);
+    outline-offset: 2px;
 }
 
 /* ---------- Keterangan kartu ringkasan ---------- */

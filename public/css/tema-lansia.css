@@ -440,13 +440,14 @@ hr {
   justify-content: center;
   gap: 0.5rem;
   border-width: 1px;
-  border-radius: var(--radius-kecil);
+  border-radius: 0.625rem;
+  box-shadow: 0 1px 2px rgba(30, 28, 25, 0.06);
   text-decoration: none;
   cursor: pointer;
 }
 
 .btn:active:not(:disabled) {
-  box-shadow: inset 0 2px 0 rgba(30, 28, 25, 0.28);
+  box-shadow: inset 0 1px 2px rgba(30, 28, 25, 0.18);
 }
 
 .btn svg {
@@ -461,9 +462,11 @@ hr {
   font-size: 1rem;
 }
 
+/* Utama: gradien hijau tipis seperti tombol BoardUI. */
 .btn-utama,
 .btn-success {
-  background: var(--warna-utama);
+  background-color: var(--warna-utama);
+  background-image: linear-gradient(to bottom, var(--warna-utama), var(--warna-utama-gelap));
   border-color: var(--warna-utama);
   color: #ffffff;
 }
@@ -472,33 +475,37 @@ hr {
 .btn-utama:focus,
 .btn-success:hover,
 .btn-success:focus {
-  background: var(--warna-utama-gelap);
+  background-color: var(--warna-utama-gelap);
+  background-image: none;
   border-color: var(--warna-utama-gelap);
   color: #ffffff;
 }
 
+/* Sekunder: permukaan putih, garis rambut, dan bayangan tipis. */
 .btn-outline-dark {
   background: var(--warna-permukaan);
-  border-color: #b9b4a8;
+  border-color: var(--warna-garis);
   color: var(--warna-teks);
 }
 
 .btn-outline-dark:hover,
 .btn-outline-dark:focus {
   background: var(--warna-netral-terang);
-  border-color: #8f897c;
+  border-color: var(--warna-teks-redup);
   color: var(--warna-teks);
 }
 
 .btn-danger {
-  background: var(--warna-bahaya);
+  background-color: var(--warna-bahaya);
+  background-image: linear-gradient(to bottom, var(--warna-bahaya), var(--warna-bahaya-gelap));
   border-color: var(--warna-bahaya);
   color: #ffffff;
 }
 
 .btn-danger:hover,
 .btn-danger:focus {
-  background: var(--warna-bahaya-gelap);
+  background-color: var(--warna-bahaya-gelap);
+  background-image: none;
   border-color: var(--warna-bahaya-gelap);
   color: #ffffff;
 }
@@ -524,6 +531,8 @@ hr {
 
 .btn:disabled,
 .btn[aria-disabled='true'] {
+  background-image: none;
+  box-shadow: none;
   opacity: 0.65;
   cursor: not-allowed;
 }
