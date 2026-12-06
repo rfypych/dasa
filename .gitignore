@@ -40,6 +40,9 @@ Thumbs.db
 # berkas aslinya tidak perlu ikut diunggah.
 /docs/dasa-laravel-ui-contribution/
 
+# Salinan sumber komponen acuan untuk perbandingan lokal, bukan bagian aplikasi.
+/docs/komponen-acuan/
+
 # Alat dan runtime lokal yang tidak diperlukan di repositori.
 /php/
 /composer.phar

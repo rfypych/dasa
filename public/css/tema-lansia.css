@@ -460,9 +460,10 @@ hr {
   min-height: 48px;
   padding: 0.4rem 0.85rem;
   font-size: 1rem;
+  border-radius: 0.5rem;
 }
 
-/* Utama: gradien hijau tipis seperti tombol BoardUI. */
+/* Utama: gradien hijau tipis, searah dengan tombol panel. */
 .btn-utama,
 .btn-success {
   background-color: var(--warna-utama);
@@ -559,7 +560,7 @@ hr {
   padding: 0.65rem 0.8rem;
   font-size: 1.05rem;
   border: 1px solid #c3beb2;
-  border-radius: var(--radius-kecil);
+  border-radius: 0.625rem;
   color: var(--warna-teks);
   background-color: var(--warna-permukaan);
 }
@@ -606,7 +607,7 @@ textarea.form-control {
   border-width: 1px;
   border-color: #8f897c;
   margin: 0;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 .form-check-input:checked {

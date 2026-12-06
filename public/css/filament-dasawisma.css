@@ -9,7 +9,7 @@
  *   - penyempurnaan kecil sidebar dan drawer di layar sempit,
  *   - tabel serta prosa untuk halaman buatan sendiri (Rekap, Ekspor,
  *     Pengaturan) yang tidak memakai komponen tabel Filament,
- *   - bentuk dan keadaan tombol mengikuti BoardUI.
+ *   - bentuk dan keadaan tombol mengikuti bahasa komponen DASA.
  */
 
 :root {
@@ -37,9 +37,9 @@
 /* ---------- Tombol ---------- */
 
 /*
- * Bentuk tombol mengikuti BoardUI: sudut 10/8/4 px, jarak ikon ke teks 6 px,
- * bayangan tipis, serta keadaan hover, tekan, dan nonaktif yang jelas. Warnanya
- * tetap palet panel: biru untuk aksi utama, merah untuk tindakan berbahaya.
+ * Bentuk tombol: sudut 10/8/4 px, jarak ikon ke teks 6 px, bayangan tipis,
+ * serta keadaan hover, tekan, dan nonaktif yang jelas. Warnanya tetap palet
+ * panel: biru untuk aksi utama, merah untuk tindakan berbahaya.
  *
  * Aplikasi ini dipakai di komputer desa yang lambat, jadi tombol tidak memakai
  * transisi atau gerak: perubahan warna dan bayangan berlaku seketika.
@@ -66,7 +66,7 @@
     border-radius: var(--tombol-radius-xs);
 }
 
-/* Tombol berisi warna: kilau atas tipis seperti BoardUI. */
+/* Tombol berisi warna: kilau atas tipis. */
 .fi-btn.fi-color:not(.fi-outlined) {
     color: var(--text, var(--color-white));
     box-shadow: var(--tombol-bayang), inset 0 1px 0 rgb(255 255 255 / 0.14);
@@ -379,15 +379,11 @@
     }
 }
 
-/* Kartu ringkasan dua kolom di ponsel: enam kartu tidak lagi memanjang
-   menjadi enam baris. Di bawah 360px kembali satu kolom agar tidak sempit. */
-@media (min-width: 22.5rem) and (max-width: 39.98rem) {
+/* Kartu ringkasan di ponsel ditumpuk satu kolom. Dua kolom membuat label
+   panjang dan tombol bantuan "?" berdesakan, terutama pada layar 360–390 px. */
+@media (max-width: 39.98rem) {
     .fi-wi-stats-overview .fi-section-content {
-        --cols-default: repeat(2, minmax(0, 1fr)) !important;
-    }
-
-    .fi-wi-stats-overview-stat {
-        padding: 1rem;
+        --cols-default: repeat(1, minmax(0, 1fr)) !important;
     }
 }
 

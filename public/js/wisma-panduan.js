@@ -30,6 +30,17 @@
         return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
+    /*
+     * Saat panduan menyorot kolom pencarian atau formulir, panah kiri/kanan
+     * harus tetap memindahkan kursor di dalam isian, bukan memindahkan langkah.
+     */
+    function sedangMengetik(simpul) {
+        if (!simpul || simpul.nodeType !== 1) return false;
+
+        const tag = simpul.tagName;
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || simpul.isContentEditable;
+    }
+
     function cariTarget(selector) {
         if (!selector) return null;
 
@@ -339,7 +350,7 @@
         const navigasi = buat('div', 'wisma-coachmark__navigasi');
 
         if (indeksSekarang > 0) {
-            const kembali = buat('button', 'wisma-coachmark__step-btn', 'Sebelumnya');
+            const kembali = buat('button', 'wisma-coachmark__kembali', 'Sebelumnya');
             kembali.type = 'button';
             kembali.addEventListener('click', function () {
                 bersihkanPratinjau();
@@ -522,6 +533,8 @@
         }
 
         if (!langkahAktif.length) return;
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (sedangMengetik(e.target)) return;
 
         if (e.key === 'ArrowRight') {
             e.preventDefault();

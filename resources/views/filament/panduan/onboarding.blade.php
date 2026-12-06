@@ -23,8 +23,7 @@
 
                 <button
                     type="button"
-                    class="wisma-btn-ghost"
-                    style="min-height:2.25rem;padding:0.25rem 0.625rem;"
+                    class="wisma-tutup"
                     aria-label="Tutup sambutan"
                     data-wisma-lewati
                 >
