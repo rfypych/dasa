@@ -17,6 +17,8 @@
 
     @if ($akar->isEmpty())
         <div class="pohon-kosong">
+            <x-wisma ukuran="48" keadaan="idle" />
+
             <p><strong>Belum ada wilayah.</strong> Mulai dari desa, lalu tambahkan Dusun, RW, RT, dan kelompok Dasawisma.</p>
 
             @if ($bolehSusun)
@@ -30,7 +32,72 @@
             @endif
         </div>
     @else
-        <div class="pohon-bingkai" x-data="{ semuaTerbuka: false }">
+        <div
+            class="pohon-bingkai"
+            x-data="{
+                semuaTerbuka: false,
+                kataCari: '',
+                hanyaKosong: false,
+                adaHasil: true,
+                saringBagan() {
+                    const q = this.kataCari.trim().toLowerCase();
+                    const root = this.$refs.pohon;
+                    if (!root) return;
+
+                    const items = Array.from(root.querySelectorAll('.pohon-node, .pohon-daun')).reverse();
+
+                    items.forEach((el) => {
+                        const teks = (el.dataset.pohonTeks || el.textContent || '').toLowerCase();
+                        const baris = el.classList.contains('pohon-baris') ? el : el.querySelector(':scope > .pohon-baris');
+                        const adaPeringatan = !!(baris && baris.querySelector('.pohon-kosong-lencana'));
+                        const anakTerlihat = Array.from(el.querySelectorAll(':scope > .pohon-anak > .pohon-node, :scope > .pohon-anak > .pohon-daun'))
+                            .some((anak) => anak.dataset.pohonHidden !== 'true');
+                        const cocokCari = !q || teks.includes(q);
+                        const cocokKosong = !this.hanyaKosong || adaPeringatan;
+                        const tampil = (cocokCari && cocokKosong) || anakTerlihat;
+
+                        el.dataset.pohonHidden = tampil ? 'false' : 'true';
+
+                        if (el.tagName === 'DETAILS' && tampil && (q || this.hanyaKosong)) {
+                            el.open = true;
+                        }
+                    });
+
+                    this.adaHasil = items.some((el) => el.dataset.pohonHidden !== 'true');
+                }
+            }"
+        >
+            <div class="pohon-filter-bar" data-hint-target="wilayah-bagan-filter">
+                <input
+                    type="search"
+                    class="pohon-cari-input"
+                    placeholder="Cari nama Dusun, RW, RT, atau Dasawisma di bagan..."
+                    aria-label="Cari nama wilayah pada bagan struktur"
+                    x-model="kataCari"
+                    x-on:input.debounce.150ms="saringBagan()"
+                />
+
+                <button
+                    type="button"
+                    class="pohon-filter-toggle"
+                    x-bind:aria-pressed="hanyaKosong ? 'true' : 'false'"
+                    x-on:click="hanyaKosong = !hanyaKosong; saringBagan()"
+                >
+                    <span x-text="hanyaKosong ? 'Menampilkan cabang belum lengkap' : 'Hanya yang belum lengkap'">Hanya yang belum lengkap</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="pohon-tombol-semua"
+                    x-on:click="
+                        semuaTerbuka = ! semuaTerbuka;
+                        $refs.pohon.querySelectorAll('details').forEach((d) => d.open = semuaTerbuka);
+                    "
+                >
+                    <span x-text="semuaTerbuka ? 'Tutup semua' : 'Buka semua'">Buka semua</span>
+                </button>
+            </div>
+
             <div class="pohon-alat">
                 <p class="pohon-petunjuk">
                     @if ($bolehSusun)
@@ -41,20 +108,14 @@
                         Perubahan susunan hanya dapat dilakukan Admin Desa.
                     @endif
                 </p>
-
-                <button
-                    type="button"
-                    class="pohon-tombol-semua"
-                    x-on:click="
-                        semuaTerbuka = ! semuaTerbuka;
-                        $el.closest('.pohon-bingkai').querySelectorAll('details').forEach((d) => d.open = semuaTerbuka);
-                    "
-                >
-                    <span x-text="semuaTerbuka ? 'Tutup semua' : 'Buka semua'">Buka semua</span>
-                </button>
             </div>
 
-            <div class="pohon-wilayah" aria-label="Bagan struktur wilayah">
+            <div class="pohon-cari-kosong" x-show="! adaHasil" x-cloak>
+                Tidak ada wilayah yang cocok. Coba kata lain, atau matikan saringan
+                <strong>Hanya yang belum lengkap</strong>.
+            </div>
+
+            <div class="pohon-wilayah" x-ref="pohon" aria-label="Bagan struktur wilayah">
                 @foreach ($akar as $node)
                     @include('filament.wilayah.node', [
                         'node' => $node,

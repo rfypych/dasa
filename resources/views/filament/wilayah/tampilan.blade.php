@@ -2,7 +2,7 @@
     use Filament\Support\Icons\Heroicon;
 @endphp
 
-<div class="tampilan-baris">
+<div class="tampilan-baris" data-hint-target="wilayah-mode-toggle">
     <div class="tampilan-segmen" role="group" aria-label="Cara menampilkan wilayah">
         <button
             type="button"
@@ -29,13 +29,20 @@
         </button>
     </div>
 
-    <p class="tampilan-keterangan">
-        @if ($tampilan === 'bagan')
-            Buka cabang untuk memeriksa turunannya. Cabang yang belum punya turunan ditandai kuning.
-        @elseif ($bolehSusun)
-            Cari nama wilayah, saring jenjang, atau ubah satu baris. Pindah ke <strong>Bagan Struktur</strong> untuk melihat susunannya.
-        @else
-            Cari nama wilayah atau saring jenjang. Pindah ke <strong>Bagan Struktur</strong> untuk melihat susunannya.
-        @endif
-    </p>
+    <div class="tampilan-wisma-note">
+        <x-wisma ukuran="34" keadaan="peek" />
+
+        <p class="tampilan-keterangan">
+            @if ($tampilan === 'bagan')
+                <strong>Mode Bagan:</strong> cari langsung di pohon, atau nyalakan
+                <strong>Hanya yang belum lengkap</strong> untuk melihat cabang bertanda kuning.
+            @elseif ($bolehSusun)
+                <strong>Mode Daftar:</strong> cari cepat, saring satu jenjang, atau tekan
+                <strong>+ Bawahan</strong> dan <strong>Ubah</strong> langsung pada baris.
+            @else
+                <strong>Mode Daftar (hanya baca):</strong> cari nama wilayah atau saring satu jenjang
+                dalam lingkup binaan Anda.
+            @endif
+        </p>
+    </div>
 </div>

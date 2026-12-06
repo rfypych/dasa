@@ -36,6 +36,10 @@ Thumbs.db
 # Salinan sumber Filament untuk rujukan lokal (152 MB), bukan bagian aplikasi.
 /docs/filament-5.12.4/
 
+# Paket kontribusi UI/UX sumber. Fiturnya sudah diport ke aplikasi, jadi
+# berkas aslinya tidak perlu ikut diunggah.
+/docs/dasa-laravel-ui-contribution/
+
 # Alat dan runtime lokal yang tidak diperlukan di repositori.
 /php/
 /composer.phar

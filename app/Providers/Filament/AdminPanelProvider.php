@@ -30,12 +30,13 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(Login::class)
-            ->brandName('Dasawisma')
+            ->brandName('DASA')
+            ->favicon(asset('images/dasa-ikon.svg'))
             ->defaultAvatarProvider(AvatarDasawisma::class)
             ->colors([
                 // Palet biru bawaan Filament. Shade 600 adalah
                 // oklch(54.6% .245 262.881) atau #155DFC, dipakai tombol,
-                // tautan, dan grafik. Shade lain tetap satu keluarga warna.
+                // tautan, grafik, dan warna maskot Wisma.
                 'primary' => Color::Blue,
                 'success' => Color::Green,
                 'danger' => Color::Rose,
@@ -59,14 +60,29 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
                 fn (): HtmlString => new HtmlString(
-                    '<link rel="stylesheet" href="' . e(asset('css/filament-dasawisma.css')) . '?v=' . e((string) @filemtime(public_path('css/filament-dasawisma.css'))) . '">'
+                    '<link rel="stylesheet" href="'.e(asset('css/filament-dasawisma.css')).'?v='.e((string) @filemtime(public_path('css/filament-dasawisma.css'))).'">'
+                    .'<link rel="stylesheet" href="'.e(asset('css/filament-dasawisma-wisma.css')).'?v='.e((string) @filemtime(public_path('css/filament-dasawisma-wisma.css'))).'">'
                 ),
             )
+            // Maskot Wisma menyapa sekali di halaman masuk, sebelum formulir.
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE,
+                fn (): string => view('filament.masuk.wisma')->render(),
+            )
             // Tombol Panduan per halaman. Isinya ditentukan App\Support\Panduan
-            // dari nama rute, jadi setiap halaman memakai tombol yang sama.
+            // dari nama rute dan peran pengguna.
             ->renderHook(
                 PanelsRenderHook::PAGE_HEADER_ACTIONS_AFTER,
                 fn () => view('filament.panduan.tombol'),
+            )
+            // Sambutan pertama per peran dan mesin panduan sorot. Diletakkan di
+            // akhir body agar tidak mengganggu tata letak panel.
+            ->renderHook(
+                PanelsRenderHook::BODY_END,
+                fn (): HtmlString => new HtmlString(
+                    view('filament.panduan.onboarding')->render()
+                    .'<script defer src="'.e(asset('js/wisma-panduan.js')).'?v='.e((string) @filemtime(public_path('js/wisma-panduan.js'))).'"></script>'
+                ),
             )
             ->middleware([
                 EncryptCookies::class,

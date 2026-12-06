@@ -29,9 +29,9 @@
 .fi-logo::before {
     content: "";
     flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
-    background: url("../images/dasawisma-mark.svg") center / contain no-repeat;
+    width: 2rem;
+    height: 2rem;
+    background: url("../images/dasa-ikon.svg") center / contain no-repeat;
 }
 
 /* ---------- Tombol ---------- */
@@ -749,6 +749,10 @@
     color: var(--dasawisma-teks-lembut);
 }
 
+.panduan-isi .panduan-catatan {
+    margin-bottom: 0;
+}
+
 @media (max-width: 39.98rem) {
     .fi-header-actions-ctn {
         flex-wrap: wrap;
@@ -769,6 +773,16 @@
 }
 
 /* ---------- Checklist persiapan desa ---------- */
+
+.persiapan-kepala {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.persiapan-kepala .wisma-svg {
+    flex: none;
+}
 
 .persiapan {
     display: grid;
@@ -1216,6 +1230,17 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
+}
+
+.kelengkapan-wisma {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.kelengkapan-wisma .wisma-svg {
+    flex: none;
 }
 
 .kelengkapan-kepala strong {

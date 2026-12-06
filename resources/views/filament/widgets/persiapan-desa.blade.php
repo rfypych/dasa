@@ -6,16 +6,19 @@
 @endphp
 
 <x-filament-widgets::widget>
-<div class="persiapan-ctn">
+<div class="persiapan-ctn persiapan-desa" data-hint-target="dasbor-persiapan">
 @if (! $disembunyikan)
     <x-filament::section
-        :icon="$semuaSelesai ? Heroicon::OutlinedCheckCircle : Heroicon::OutlinedSquaresPlus"
-        :icon-color="$semuaSelesai ? 'success' : 'primary'"
-        :heading="$semuaSelesai ? 'Persiapan desa selesai' : 'Persiapan desa'"
         :description="$semuaSelesai
             ? 'Empat langkah awal sudah lengkap. Aplikasi siap dipakai untuk pendataan dan laporan.'
             : 'Selesaikan empat langkah ini sebelum petugas mulai mendata. Urutannya bebas, tetapi identitas dan wilayah dibutuhkan lebih dahulu.'"
     >
+        <x-slot name="heading">
+            <span class="persiapan-kepala">
+                <x-wisma ukuran="30" :keadaan="$semuaSelesai ? 'celebrate' : 'peek'" />
+                <span>{{ $semuaSelesai ? 'Persiapan desa selesai' : 'Persiapan desa' }}</span>
+            </span>
+        </x-slot>
         <x-slot name="afterHeader">
             <x-filament::badge :color="$semuaSelesai ? 'success' : 'primary'">
                 {{ $selesai }}/{{ $jumlah }} langkah

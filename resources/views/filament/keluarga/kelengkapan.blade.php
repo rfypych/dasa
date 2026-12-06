@@ -2,19 +2,24 @@
     use Filament\Support\Icons\Heroicon;
 
     $wajibLengkap = $kelengkapan['wajib_selesai'] === count($kelengkapan['wajib']);
+    $wismaState = $wajibLengkap ? 'celebrate' : 'attention';
 @endphp
 
-<div class="kelengkapan" role="status" aria-live="polite">
+<div class="kelengkapan" role="status" aria-live="polite" data-hint-target="keluarga-form-kelengkapan">
     <div class="kelengkapan-kepala">
-        <div>
-            <strong>{{ $kelengkapan['selesai'] }}/{{ $kelengkapan['jumlah'] }} bagian terisi</strong>
-            <p>
-                @if ($wajibLengkap)
-                    Bagian wajib (A, B, dan E) sudah lengkap. Bagian F dan H boleh dikosongkan bila belum ada.
-                @else
-                    Wajib diisi: Bagian A (keluarga), B (anggota), dan E (rumah).
-                @endif
-            </p>
+        <div class="kelengkapan-wisma">
+            <x-wisma ukuran="40" :keadaan="$wismaState" />
+
+            <div>
+                <strong>{{ $kelengkapan['selesai'] }}/{{ $kelengkapan['jumlah'] }} bagian terisi</strong>
+                <p>
+                    @if ($wajibLengkap)
+                        Bagian wajib (A, B, dan E) sudah lengkap. Bagian F dan H boleh dikosongkan bila belum ada.
+                    @else
+                        Wisma mengingatkan: lengkapi Bagian A (keluarga), B (anggota), dan E (rumah) sebelum menyimpan.
+                    @endif
+                </p>
+            </div>
         </div>
 
         <span class="kelengkapan-persen" aria-hidden="true">{{ $kelengkapan['persen'] }}%</span>
