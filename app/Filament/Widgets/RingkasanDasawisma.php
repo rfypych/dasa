@@ -32,9 +32,9 @@ class RingkasanDasawisma extends StatsOverviewWidget
 
     protected static ?bool $isLazyLoaded = false;
 
-    protected int | array | null $columns = ['default' => 1, 'sm' => 2, 'lg' => 2, 'xl' => 3];
+    protected int|array|null $columns = ['default' => 1, 'sm' => 2, 'lg' => 2, 'xl' => 3];
 
-    protected int | string | array $columnSpan = ['default' => 'full'];
+    protected int|string|array $columnSpan = ['default' => 'full'];
 
     public static function canView(): bool
     {
@@ -79,8 +79,9 @@ class RingkasanDasawisma extends StatsOverviewWidget
                 (string) $angka['jumlah_krt'],
             )
                 ->description('Rumah tangga di kelompok ini')
-                ->descriptionIcon(Heroicon::OutlinedHome)
+                ->icon(Heroicon::OutlinedHome)
                 ->color('primary')
+                ->chartColor('primary')
                 ->chart($this->deretBulanan($keluarga->pluck('created_at')))
                 ->url($daftarKeluarga()),
 
@@ -88,9 +89,10 @@ class RingkasanDasawisma extends StatsOverviewWidget
                 $this->label('Anggota keluarga', 'Seluruh anggota dari keluarga berstatus terdata. Satu keluarga dapat berisi beberapa anggota.'),
                 (string) $angka['jumlah_anggota'],
             )
-                ->description($angka['laki_laki'] . ' laki-laki, ' . $angka['perempuan'] . ' perempuan')
-                ->descriptionIcon(Heroicon::OutlinedUsers)
+                ->description($angka['laki_laki'].' laki-laki, '.$angka['perempuan'].' perempuan')
+                ->icon(Heroicon::OutlinedUsers)
                 ->color('gray')
+                ->chartColor('gray')
                 ->chart($this->deretBulanan($anggota->pluck('created_at')))
                 ->url($daftarKeluarga()),
 
@@ -99,8 +101,9 @@ class RingkasanDasawisma extends StatsOverviewWidget
                 (string) $angka['balita'],
             )
                 ->description('Usia di bawah 5 tahun')
-                ->descriptionIcon(Heroicon::OutlinedFaceSmile)
+                ->icon(Heroicon::OutlinedFaceSmile)
                 ->color('success')
+                ->chartColor('success')
                 ->chart($this->deretBulanan($balita->pluck('created_at')))
                 ->url($daftarKeluarga('balita')),
 
@@ -110,22 +113,24 @@ class RingkasanDasawisma extends StatsOverviewWidget
             )
                 ->description(
                     $this->label(
-                        $angka['pus'] . ' pasangan usia subur',
+                        $angka['pus'].' pasangan usia subur',
                         'Pasangan suami-istri yang istrinya berusia 14 sampai 50 tahun.',
                     ),
                 )
-                ->descriptionIcon(Heroicon::OutlinedUserGroup)
+                ->icon(Heroicon::OutlinedUserGroup)
                 ->color('primary')
+                ->chartColor('primary')
                 ->chart($this->deretBulanan($wus->pluck('created_at')))
                 ->url($daftarKeluarga('wus')),
 
             Stat::make(
                 $this->label('Ibu hamil / menyusui', 'Keluarga dengan catatan kehamilan atau kelahiran. Dirinci lagi di halaman Rekap.'),
-                $angka['ibu_hamil'] . ' / ' . $angka['ibu_menyusui'],
+                $angka['ibu_hamil'].' / '.$angka['ibu_menyusui'],
             )
                 ->description('Kehamilan dan kelahiran tercatat')
-                ->descriptionIcon(Heroicon::OutlinedHeart)
+                ->icon(Heroicon::OutlinedHeart)
                 ->color('warning')
+                ->chartColor('warning')
                 ->chart($this->deretBulanan(
                     $keluarga->flatMap->peristiwa
                         ->filter(fn ($p): bool => in_array($p->jenis, ['HAMIL', 'KELAHIRAN', 'MELAHIRKAN'], true))
@@ -138,8 +143,9 @@ class RingkasanDasawisma extends StatsOverviewWidget
                 (string) $angka['lansia'],
             )
                 ->description('Usia 60 tahun ke atas')
-                ->descriptionIcon(Heroicon::OutlinedUser)
+                ->icon(Heroicon::OutlinedUser)
                 ->color('info')
+                ->chartColor('info')
                 ->chart($this->deretBulanan($lansia->pluck('created_at')))
                 ->url($daftarKeluarga('lansia')),
         ];
@@ -155,11 +161,11 @@ class RingkasanDasawisma extends StatsOverviewWidget
     {
         return new HtmlString(
             e($teks)
-            . ' <span class="kpi-tanya" tabindex="0" role="note" aria-label="'
-            . e($bantuan)
-            . '" x-tooltip="{ content: '
-            . Js::from($bantuan)->toHtml()
-            . ', theme: $store.theme, allowHTML: false }">?</span>'
+            .' <span class="kpi-tanya" tabindex="0" role="note" aria-label="'
+            .e($bantuan)
+            .'" x-tooltip="{ content: '
+            .Js::from($bantuan)->toHtml()
+            .', theme: $store.theme, allowHTML: false }">?</span>'
         );
     }
 

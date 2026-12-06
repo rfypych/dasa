@@ -15,7 +15,7 @@ class SebaranUmurChart extends ChartWidget
 {
     protected static ?int $sort = 2;
 
-    protected int | string | array $columnSpan = [
+    protected int|string|array $columnSpan = [
         'default' => 'full',
         'xl' => 2,
     ];
@@ -89,15 +89,21 @@ class SebaranUmurChart extends ChartWidget
                     'label' => 'Laki-laki',
                     'data' => array_values($lakiLaki),
                     'backgroundColor' => '#155dfc',
-                    'borderRadius' => 2,
-                    'maxBarThickness' => 38,
+                    'borderRadius' => 4,
+                    'borderSkipped' => false,
+                    'maxBarThickness' => 30,
+                    'barPercentage' => 0.86,
+                    'categoryPercentage' => 0.72,
                 ],
                 [
                     'label' => 'Perempuan',
                     'data' => array_values($perempuan),
-                    'backgroundColor' => '#9ca3af',
-                    'borderRadius' => 2,
-                    'maxBarThickness' => 38,
+                    'backgroundColor' => '#94a3b8',
+                    'borderRadius' => 4,
+                    'borderSkipped' => false,
+                    'maxBarThickness' => 30,
+                    'barPercentage' => 0.86,
+                    'categoryPercentage' => 0.72,
                 ],
             ],
             'labels' => $label,
@@ -107,6 +113,9 @@ class SebaranUmurChart extends ChartWidget
     protected function getOptions(): array
     {
         return [
+            // Huruf grafik ikut merek agar tidak jatuh ke font sistem.
+            'font' => ['family' => 'Atkinson Hyperlegible, sans-serif'],
+            'layout' => ['padding' => ['top' => 8]],
             'plugins' => [
                 'legend' => [
                     'position' => 'bottom',
@@ -116,30 +125,48 @@ class SebaranUmurChart extends ChartWidget
                         'boxWidth' => 8,
                         'boxHeight' => 8,
                         'padding' => 18,
-                        'font' => ['size' => 14],
+                        'color' => '#525252',
+                        'font' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
                     ],
                 ],
                 'tooltip' => [
-                    'titleFont' => ['size' => 14],
-                    'bodyFont' => ['size' => 14],
+                    'backgroundColor' => '#171717',
+                    'titleColor' => '#ffffff',
+                    'bodyColor' => '#e5e5e5',
+                    'padding' => 10,
+                    'cornerRadius' => 8,
+                    'usePointStyle' => true,
+                    'boxWidth' => 8,
+                    'boxHeight' => 8,
+                    'titleFont' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
+                    'bodyFont' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
                 ],
             ],
             'scales' => [
                 'x' => [
                     'stacked' => true,
-                    'grid' => [
-                        'display' => false,
-                    ],
+                    'grid' => ['display' => false],
+                    'border' => ['display' => false],
                     'ticks' => [
-                        'font' => ['size' => 14],
+                        'color' => '#737373',
+                        'padding' => 6,
+                        'font' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
                     ],
                 ],
                 'y' => [
                     'stacked' => true,
                     'beginAtZero' => true,
+                    'grid' => [
+                        'color' => 'rgba(23, 23, 23, 0.06)',
+                        'drawTicks' => false,
+                    ],
+                    'border' => ['display' => false],
                     'ticks' => [
                         'precision' => 0,
-                        'font' => ['size' => 14],
+                        'color' => '#737373',
+                        'padding' => 8,
+                        'maxTicksLimit' => 5,
+                        'font' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
                     ],
                 ],
             ],

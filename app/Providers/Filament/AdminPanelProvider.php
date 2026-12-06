@@ -62,6 +62,7 @@ class AdminPanelProvider extends PanelProvider
                 fn (): HtmlString => new HtmlString(
                     '<link rel="stylesheet" href="'.e(asset('css/filament-dasawisma.css')).'?v='.e((string) @filemtime(public_path('css/filament-dasawisma.css'))).'">'
                     .'<link rel="stylesheet" href="'.e(asset('css/filament-dasawisma-wisma.css')).'?v='.e((string) @filemtime(public_path('css/filament-dasawisma-wisma.css'))).'">'
+                    .'<link rel="stylesheet" href="'.e(asset('css/filament-dasawisma-boardui.css')).'?v='.e((string) @filemtime(public_path('css/filament-dasawisma-boardui.css'))).'">'
                 ),
             )
             // Maskot Wisma menyapa sekali di halaman masuk, sebelum formulir.

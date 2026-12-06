@@ -13,7 +13,7 @@ class KomposisiAnggotaChart extends ChartWidget
 {
     protected static ?int $sort = 3;
 
-    protected int | string | array $columnSpan = [
+    protected int|string|array $columnSpan = [
         'default' => 'full',
         'xl' => 1,
     ];
@@ -61,9 +61,11 @@ class KomposisiAnggotaChart extends ChartWidget
                         (int) ($jumlah['L'] ?? 0),
                         (int) ($jumlah['P'] ?? 0),
                     ],
-                    'backgroundColor' => ['#155dfc', '#9ca3af'],
+                    'backgroundColor' => ['#155dfc', '#94a3b8'],
                     'borderWidth' => 0,
-                    'hoverOffset' => 4,
+                    'borderRadius' => 6,
+                    'spacing' => 3,
+                    'hoverOffset' => 6,
                 ],
             ],
             'labels' => ['Laki-laki', 'Perempuan'],
@@ -73,7 +75,9 @@ class KomposisiAnggotaChart extends ChartWidget
     protected function getOptions(): array
     {
         return [
-            'cutout' => '62%',
+            'cutout' => '68%',
+            'font' => ['family' => 'Atkinson Hyperlegible, sans-serif'],
+            'layout' => ['padding' => ['bottom' => 4]],
             'plugins' => [
                 'legend' => [
                     'position' => 'bottom',
@@ -83,12 +87,21 @@ class KomposisiAnggotaChart extends ChartWidget
                         'boxWidth' => 8,
                         'boxHeight' => 8,
                         'padding' => 18,
-                        'font' => ['size' => 14],
+                        'color' => '#525252',
+                        'font' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
                     ],
                 ],
                 'tooltip' => [
-                    'titleFont' => ['size' => 14],
-                    'bodyFont' => ['size' => 14],
+                    'backgroundColor' => '#171717',
+                    'titleColor' => '#ffffff',
+                    'bodyColor' => '#e5e5e5',
+                    'padding' => 10,
+                    'cornerRadius' => 8,
+                    'usePointStyle' => true,
+                    'boxWidth' => 8,
+                    'boxHeight' => 8,
+                    'titleFont' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
+                    'bodyFont' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
                 ],
             ],
         ];

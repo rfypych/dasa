@@ -15,7 +15,7 @@ class FasilitasRumahChart extends ChartWidget
 {
     protected static ?int $sort = 4;
 
-    protected int | string | array $columnSpan = ['default' => 'full'];
+    protected int|string|array $columnSpan = ['default' => 'full'];
 
     protected ?string $heading = 'Fasilitas dan program keluarga';
 
@@ -60,9 +60,12 @@ class FasilitasRumahChart extends ChartWidget
                 [
                     'label' => 'Keluarga',
                     'data' => array_values($kategori),
-                    'backgroundColor' => 'rgba(21, 93, 252, 0.85)',
-                    'borderRadius' => 3,
-                    'maxBarThickness' => 22,
+                    'backgroundColor' => '#155dfc',
+                    'borderRadius' => 4,
+                    'borderSkipped' => false,
+                    'maxBarThickness' => 20,
+                    'barPercentage' => 0.82,
+                    'categoryPercentage' => 0.78,
                 ],
             ],
             'labels' => array_keys($kategori),
@@ -73,36 +76,54 @@ class FasilitasRumahChart extends ChartWidget
     {
         return [
             'indexAxis' => 'y',
+            'font' => ['family' => 'Atkinson Hyperlegible, sans-serif'],
             'plugins' => [
                 'legend' => [
                     'display' => false,
                 ],
                 'tooltip' => [
-                    'titleFont' => ['size' => 14],
-                    'bodyFont' => ['size' => 14],
+                    'backgroundColor' => '#171717',
+                    'titleColor' => '#ffffff',
+                    'bodyColor' => '#e5e5e5',
+                    'padding' => 10,
+                    'cornerRadius' => 8,
+                    'titleFont' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
+                    'bodyFont' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
                 ],
             ],
             'scales' => [
                 'x' => [
                     'beginAtZero' => true,
                     'grid' => [
-                        'color' => 'rgba(17, 24, 39, 0.06)',
+                        'color' => 'rgba(23, 23, 23, 0.06)',
+                        'drawTicks' => false,
                     ],
+                    'border' => ['display' => false],
                     'ticks' => [
                         'precision' => 0,
-                        'font' => ['size' => 14],
+                        'color' => '#737373',
+                        'padding' => 8,
+                        'maxTicksLimit' => 6,
+                        'font' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
                     ],
                 ],
                 'y' => [
                     'grid' => [
                         'display' => false,
                     ],
+                    'border' => ['display' => false],
                     'ticks' => [
                         // Enam batang harus selalu berlabel; Chart.js memangkas
                         // label kategori bila ruangnya sempit, dan batang tanpa
                         // label tidak bisa dibaca.
                         'autoSkip' => false,
-                        'font' => ['size' => 14],
+                        'color' => '#525252',
+                        'padding' => 8,
+                        'font' => [
+                            'size' => 13,
+                            'weight' => '500',
+                            'family' => 'Atkinson Hyperlegible, sans-serif',
+                        ],
                     ],
                 ],
             ],
