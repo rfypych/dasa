@@ -780,6 +780,21 @@ input[type="checkbox"].fi-checkbox-input:focus-visible {
     box-shadow: 0 0 0 1px var(--dasa-garis), var(--dasa-bayang-menu);
 }
 
+/* Petunjuk singkat: panel putih bergaris, sudut 10 px, teks 13 px. */
+.tippy-box[data-theme~="light"] {
+    border: 1px solid var(--dasa-garis);
+    border-radius: var(--dasa-radius-lg);
+    background-color: var(--dasa-putih);
+    color: var(--dasa-teks);
+    box-shadow: var(--dasa-bayang-menu);
+}
+
+.tippy-box[data-theme~="light"] .tippy-content {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+}
+
 /* Bilah kemajuan checklist dan kelengkapan formulir. */
 .persiapan-bar,
 .kelengkapan-bar {
