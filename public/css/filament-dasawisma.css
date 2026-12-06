@@ -1,0 +1,1150 @@
+/*
+ * Penyesuaian panel Dasawisma di atas Filament 5.
+ *
+ * Ukuran huruf, jarak, tinggi kontrol, sudut, dan bayangan mengikuti skala
+ * bawaan Filament 5.12.4 (docs/filament-5.12.4) apa adanya. Berkas ini hanya
+ * menambah empat hal:
+ *   - tanda merek pada logo panel,
+ *   - kontras keterangan kartu ringkasan,
+ *   - penyempurnaan kecil sidebar dan drawer di layar sempit,
+ *   - tabel serta prosa untuk halaman buatan sendiri (Rekap, Ekspor,
+ *     Pengaturan) yang tidak memakai komponen tabel Filament.
+ */
+
+:root {
+    --dasawisma-garis: var(--gray-200, #e5e7eb);
+    --dasawisma-latar-lembut: var(--gray-50, #f9fafb);
+    --dasawisma-teks-lembut: var(--gray-500, #6b7280);
+}
+
+/* ---------- Merek ---------- */
+
+.fi-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.fi-logo::before {
+    content: "";
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: url("../images/dasawisma-mark.svg") center / contain no-repeat;
+}
+
+/* ---------- Keterangan kartu ringkasan ---------- */
+
+/*
+ * Filament mewarnai baris keterangan dengan shade 500/600 milik warna kartu.
+ * Pada latar putih shade itu hanya 3:1 sampai 3,6:1, terlalu tipis untuk
+ * dibaca cepat. Shade 700/800 di bawah ini semuanya di atas 7:1, dan ikon
+ * mengikuti warna teks supaya tidak lebih pudar dari tulisannya.
+ */
+.fi-wi-stats-overview-stat-description.fi-color-primary {
+    color: var(--primary-800, #193cb8);
+}
+
+.fi-wi-stats-overview-stat-description.fi-color-info {
+    color: #075985;
+}
+
+.fi-wi-stats-overview-stat-description.fi-color-success {
+    color: #166534;
+}
+
+.fi-wi-stats-overview-stat-description.fi-color-warning {
+    color: #92400e;
+}
+
+/* Kartu tanpa warna (abu) tidak memakai kelas fi-color, jadi dituju langsung. */
+.fi-wi-stats-overview-stat-description:not(.fi-color) {
+    color: #4b5563;
+}
+
+.fi-wi-stats-overview-stat-description .fi-icon {
+    color: currentColor;
+}
+
+/* ---------- Sidebar ---------- */
+
+/*
+ * Satu-satunya perubahan pada item navigasi: butir aktif memakai latar biru
+ * muda, bukan abu-abu, supaya halaman yang sedang dibuka langsung terbaca.
+ * Teks dan ikonnya tetap shade 700 bawaan Filament (kontras 6,4:1).
+ */
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--primary-50, #eff6ff);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn:hover,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn:focus-visible {
+    background-color: var(--primary-100, #dbeafe);
+}
+
+.fi-sidebar-nav {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-300, #d1d5db) transparent;
+}
+
+/* Layar sempit: drawer tidak pernah menutupi seluruh lebar layar dan tepi
+   luarnya dibuat membulat agar terasa seperti panel, bukan halaman penuh. */
+@media (max-width: 63.98rem) {
+    .fi-sidebar.fi-sidebar-open {
+        width: min(var(--sidebar-width, 20rem), 84vw);
+        border-start-end-radius: 1rem;
+        border-end-end-radius: 1rem;
+    }
+
+    .fi-sidebar-item-btn {
+        min-height: 2.75rem;
+    }
+
+    .fi-sidebar-footer {
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+}
+
+/* ---------- Halaman sempit ---------- */
+
+@media (max-width: 39.98rem) {
+    /* Tombol aksi di kepala halaman disusun dua kolom agar tidak pecah
+       asimetris. Aksi utama (anak pertama) memakai satu baris penuh bila
+       ada tiga aksi atau lebih, sehingga hierarkinya tetap jelas. */
+    .fi-header-actions-ctn > .fi-ac {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .fi-header-actions-ctn > .fi-ac > * {
+        width: 100%;
+    }
+
+    .fi-header-actions-ctn > .fi-ac > .fi-btn {
+        justify-content: center;
+    }
+
+    .fi-header-actions-ctn > .fi-ac > :only-child,
+    .fi-header-actions-ctn > .fi-ac > .fi-btn:first-child:nth-last-child(n + 3) {
+        grid-column: 1 / -1;
+    }
+
+    /* Ruang atas-bawah kepala halaman dirapatkan; ukuran huruf tetap bawaan. */
+    .fi-page-header-main-ctn {
+        padding-block: 1.5rem;
+    }
+
+    /* Pada tabel bertumpuk, kolom angka yang rata tengah di layar lebar
+       dibiarkan rata kiri agar label dan nilainya sejajar dengan kolom lain. */
+    .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-cell-label,
+    .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-cell-content,
+    .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-cell-content .fi-ta-col,
+    .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-cell-content .fi-ta-text {
+        text-align: start;
+    }
+
+    /* Aksi per baris (mis. "Ubah") tampil sebagai tombol berbingkai, bukan
+       tautan kecil, supaya nyaman ditekan dengan jari. */
+    .fi-ta-table-stacked-on-mobile .fi-ta-actions .fi-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.5rem;
+        padding-inline: 0.75rem;
+        border: 1px solid var(--dasawisma-garis);
+        border-radius: 0.5rem;
+        background-color: var(--color-white, #fff);
+        font-weight: 500;
+    }
+
+    /* Kotak aksi tabel yang isinya tersembunyi (mis. aksi massal sebelum
+       ada baris terpilih) masih memaksa tinggi minimum, sehingga toolbar
+       membungkus dan menyisakan satu baris kosong. Tinggi minimum itu
+       dilepas di ponsel; tombol yang tampil tetap setinggi aslinya. */
+    .fi-ta-header-toolbar > .fi-ta-actions {
+        min-height: 0;
+    }
+
+    /* Kotak centang "pilih semua" diberi keterangan supaya tidak tampak
+       sebagai kotak tanpa arti di samping pengurutan. */
+    .fi-ta-table-stacked-header-cell {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .fi-ta-table-stacked-header-cell:has(.fi-ta-page-checkbox)::after {
+        content: "Pilih semua";
+        flex: none;
+        font-size: 0.75rem;
+        color: var(--dasawisma-teks-lembut);
+        white-space: nowrap;
+    }
+
+    /* Pemilih jumlah baris diberi keterangan; tanpa ini ponsel hanya
+       menampilkan angka "10" tanpa arti. */
+    .fi-pagination-records-per-page-select-ctn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .fi-pagination-records-per-page-select-ctn::before {
+        content: "Baris per halaman";
+        font-size: 0.75rem;
+        color: var(--dasawisma-teks-lembut);
+        white-space: nowrap;
+    }
+
+    .fi-ta-table-stacked-header-cell .fi-ta-page-checkbox,
+    .fi-ta-table-stacked-on-mobile .fi-ta-selection-cell .fi-checkbox-input {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+}
+
+/* Di bawah 384px baris "Urutkan menurut" dan "Pilih semua" tidak lagi
+   muat sebaris; pengurutan memakai satu baris penuh dan keterangan pilih
+   semua diletakkan di kiri dengan kotak centangnya di kanan. */
+@media (max-width: 23.99rem) {
+    .fi-ta-table-stacked-header-cell {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+
+    .fi-ta-table-stacked-sorting {
+        grid-column: 1 / -1;
+    }
+
+    .fi-ta-table-stacked-header-cell .fi-ta-page-checkbox {
+        grid-column: 2;
+        grid-row: 2;
+        margin-inline-start: 0;
+    }
+
+    .fi-ta-table-stacked-header-cell:has(.fi-ta-page-checkbox)::after {
+        grid-column: 1;
+        grid-row: 2;
+    }
+}
+
+/* Kartu ringkasan dua kolom di ponsel: enam kartu tidak lagi memanjang
+   menjadi enam baris. Di bawah 360px kembali satu kolom agar tidak sempit. */
+@media (min-width: 22.5rem) and (max-width: 39.98rem) {
+    .fi-wi-stats-overview .fi-section-content {
+        --cols-default: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .fi-wi-stats-overview-stat {
+        padding: 1rem;
+    }
+}
+
+/* ---------- Wizard ---------- */
+
+/* Kaki wizard menempel di bawah layar selama formulir panjang digulir. */
+.fi-sc-wizard-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    padding-block: 1rem;
+    border-top: 1px solid var(--dasawisma-garis);
+    background-color: var(--color-white, #fff);
+}
+
+.fi-wizard-submit-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ---------- Tabel halaman buatan sendiri ---------- */
+
+.gulir-samping {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabel-dasawisma {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+}
+
+.tabel-dasawisma th,
+.tabel-dasawisma td {
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid var(--dasawisma-garis);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabel-dasawisma thead th {
+    padding-block: 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gray-950, #030712);
+}
+
+.tabel-dasawisma tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.tabel-dasawisma tfoot th,
+.tabel-dasawisma tfoot td {
+    border-top: 2px solid var(--dasawisma-garis);
+    border-bottom: 0;
+    background-color: var(--dasawisma-latar-lembut);
+    font-weight: 600;
+}
+
+.tabel-dasawisma .angka {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.tabel-dasawisma .nama-wilayah {
+    min-width: 12.5rem;
+}
+
+.tabel-dasawisma.tabel-lebar {
+    min-width: 56rem;
+}
+
+/* Di layar sempit, tabel dua kolom di halaman Ekspor tidak perlu lebar
+   minimum nama wilayah; tanpa ini kolom angka terpotong di tepi kanan. */
+@media (max-width: 39.98rem) {
+    .tabel-dasawisma .nama-wilayah {
+        min-width: 0;
+    }
+
+    .tabel-dasawisma th,
+    .tabel-dasawisma td {
+        padding-inline: 0.5rem;
+    }
+}
+
+/* Pemilih jenjang dan wilayah pada halaman Rekap. Dua kolom di layar lebar,
+   satu kolom di ponsel agar nama wilayah panjang tidak terpotong. */
+.rekap-pemilih {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.rekap-pemilih__label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--gray-950, #030712);
+}
+
+.rekap-pemilih__tetap {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--dasawisma-teks-lembut);
+}
+
+.rekap-kosong {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--dasawisma-teks-lembut);
+}
+
+@media (max-width: 39.98rem) {
+    .rekap-pemilih {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Rekap paling sering dibaca dari telepon. Pada layar sempit tabel lebar
+   diganti kartu per kelompok agar tidak perlu digeser ke samping. */
+.rekap-hp {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.rekap-lebar,
+.tampil-lebar {
+    display: none;
+}
+
+.rekap-hp__kartu {
+    padding: 1rem;
+    border: 1px solid var(--dasawisma-garis);
+    border-radius: 0.75rem;
+}
+
+.rekap-hp__total {
+    background-color: var(--dasawisma-latar-lembut);
+}
+
+.rekap-hp__nama {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+}
+
+.rekap-hp__angka {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    margin-top: 0.75rem;
+}
+
+.rekap-hp__butir {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--dasawisma-garis);
+}
+
+.rekap-hp__label {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--dasawisma-teks-lembut);
+}
+
+.rekap-hp__nilai {
+    margin-top: 0.125rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 48rem) {
+    .rekap-hp {
+        display: none;
+    }
+
+    .rekap-lebar {
+        display: block;
+    }
+
+    .tampil-lebar {
+        display: inline;
+    }
+}
+
+.tabel-sederhana {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+}
+
+.tabel-sederhana th {
+    padding: 0.875rem 1rem 0.875rem 0;
+    border-bottom: 1px solid var(--dasawisma-garis);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabel-sederhana td {
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid var(--dasawisma-garis);
+    vertical-align: middle;
+}
+
+.tabel-sederhana tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ---------- Blok informasi di halaman buatan sendiri ---------- */
+
+.identitas-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem 2rem;
+}
+
+@media (min-width: 40rem) {
+    .identitas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .identitas-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.identitas-grid dt {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--dasawisma-teks-lembut);
+}
+
+.identitas-grid dd {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+}
+
+.daftar-riwayat {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.daftar-riwayat li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--dasawisma-garis);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+}
+
+.daftar-riwayat li:last-child {
+    border-bottom: 0;
+}
+
+.daftar-riwayat .waktu {
+    font-weight: 600;
+}
+
+.daftar-riwayat .pelaku {
+    color: var(--dasawisma-teks-lembut);
+}
+
+.prosa-dasawisma {
+    max-width: 68ch;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--gray-600, #4b5563);
+}
+
+.prosa-dasawisma p {
+    margin: 0 0 0.75rem;
+}
+
+.prosa-dasawisma ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc outside;
+}
+
+.prosa-dasawisma li {
+    margin-bottom: 0.35rem;
+}
+
+.prosa-dasawisma > :last-child {
+    margin-bottom: 0;
+}
+
+.catatan-bawah {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--dasawisma-teks-lembut);
+}
+
+/* ---------- Tombol Panduan per halaman ---------- */
+
+.panduan-ctn {
+    display: flex;
+    align-items: center;
+}
+
+.panduan-ctn .fi-modal-trigger {
+    display: inline-flex;
+}
+
+.panduan-daftar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.875rem;
+}
+
+.panduan-daftar li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--gray-700, #374151);
+}
+
+.panduan-nomor {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background-color: var(--primary-50, #eff6ff);
+    color: var(--primary-700, #1d4ed8);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.panduan-catatan {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--dasawisma-teks-lembut);
+}
+
+@media (max-width: 39.98rem) {
+    .fi-header-actions-ctn {
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
+        width: 100%;
+    }
+
+    .fi-header-actions-ctn > .fi-ac {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .panduan-ctn {
+        flex: 0 0 auto;
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* ---------- Checklist persiapan desa ---------- */
+
+.persiapan {
+    display: grid;
+    gap: 1rem;
+}
+
+.persiapan-bar {
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--gray-100, #f3f4f6);
+    overflow: hidden;
+}
+
+.persiapan-bar > span {
+    display: block;
+    height: 100%;
+    background-color: var(--primary-600, #155dfc);
+    transition: width 0.25s ease;
+}
+
+.persiapan-daftar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.persiapan-butir {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+}
+
+.persiapan-butir + .persiapan-butir {
+    border-top: 1px solid var(--dasawisma-garis);
+}
+
+.persiapan-ikon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background-color: var(--gray-100, #f3f4f6);
+    color: var(--gray-700, #374151);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.persiapan-butir.is-selesai .persiapan-ikon {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.persiapan-ikon .fi-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.persiapan-teks {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+}
+
+.persiapan-teks strong {
+    font-weight: 600;
+    color: var(--gray-950, #030712);
+}
+
+.persiapan-teks span {
+    color: var(--gray-600, #4b5563);
+}
+
+.persiapan-aksi {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--primary-700, #1d4ed8);
+    white-space: nowrap;
+}
+
+.persiapan-aksi:hover {
+    text-decoration: underline;
+}
+
+.persiapan-aksi .fi-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.persiapan-tutup {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 39.98rem) {
+    .persiapan-butir {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .persiapan-aksi,
+    .persiapan-lencana {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 0.25rem;
+    }
+}
+
+/* ---------- Pilihan tampilan daftar atau bagan ---------- */
+
+.tampilan-baris {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.tampilan-segmen {
+    display: inline-flex;
+    gap: 0.125rem;
+    padding: 0.1875rem;
+    border: 1px solid var(--dasawisma-garis);
+    border-radius: 0.625rem;
+    background-color: var(--dasawisma-latar-lembut);
+}
+
+.tampilan-tombol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.4375rem 0.75rem;
+    border-radius: 0.4375rem;
+    color: var(--gray-600, #4b5563);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    white-space: nowrap;
+}
+
+.tampilan-tombol:hover {
+    background-color: var(--gray-100, #f3f4f6);
+    color: var(--gray-900, #111827);
+}
+
+.tampilan-tombol:focus-visible {
+    outline: 2px solid var(--primary-600, #155dfc);
+    outline-offset: 2px;
+}
+
+.tampilan-tombol--aktif,
+.tampilan-tombol--aktif:hover {
+    background-color: var(--primary-600, #155dfc);
+    color: #ffffff;
+}
+
+.tampilan-ikon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.tampilan-keterangan {
+    flex: 1 1 20rem;
+    margin: 0;
+    color: var(--dasawisma-teks-lembut);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+}
+
+/* ---------- Pohon wilayah ---------- */
+
+.pohon-bingkai {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.pohon-alat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.pohon-petunjuk {
+    max-width: 52ch;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--dasawisma-teks-lembut);
+}
+
+.pohon-tombol-semua {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-700, #1d4ed8);
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.pohon-tombol-semua:hover {
+    background-color: var(--primary-50, #eff6ff);
+}
+
+.pohon-tombol-semua:focus-visible {
+    outline: 2px solid var(--primary-600, #155dfc);
+    outline-offset: 2px;
+}
+
+.pohon-wilayah {
+    display: grid;
+    gap: 0.125rem;
+}
+
+.pohon-node > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.pohon-node > summary::-webkit-details-marker {
+    display: none;
+}
+
+.pohon-baris {
+    display: grid;
+    grid-template-columns: 1.25rem auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.375rem;
+    border-radius: 0.5rem;
+}
+
+.pohon-baris:hover {
+    background-color: var(--dasawisma-latar-lembut);
+}
+
+.pohon-panah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--gray-400, #9ca3af);
+    transition: transform 0.15s ease;
+}
+
+.pohon-node[open] > summary .pohon-panah {
+    transform: rotate(90deg);
+}
+
+.pohon-panah .fi-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.pohon-jenjang {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    background-color: var(--gray-100, #f3f4f6);
+    color: var(--gray-700, #374151);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.pohon-jenjang--desa {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.pohon-jenjang--dasawisma {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.pohon-nama {
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.375rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pohon-ringkas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--dasawisma-teks-lembut);
+    font-variant-numeric: tabular-nums;
+}
+
+.pohon-kosong-lencana {
+    padding: 0 0.375rem;
+    border: 1px solid #fcd34d;
+    border-radius: 9999px;
+    background-color: #fffbeb;
+    color: #92400e;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.125rem;
+    white-space: nowrap;
+    cursor: help;
+}
+
+.pohon-aksi-ctn {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+}
+
+.pohon-aksi {
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-700, #1d4ed8);
+    white-space: nowrap;
+}
+
+.pohon-aksi:hover {
+    background-color: var(--primary-50, #eff6ff);
+}
+
+.pohon-aksi:focus-visible {
+    outline: 2px solid var(--primary-600, #155dfc);
+    outline-offset: 2px;
+}
+
+.pohon-aksi--ubah {
+    color: var(--gray-600, #4b5563);
+}
+
+.pohon-anak {
+    margin-inline-start: 0.75rem;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px dashed var(--dasawisma-garis);
+}
+
+.pohon-kosong {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 47.98rem) {
+    .tampilan-baris {
+        align-items: stretch;
+    }
+
+    .tampilan-segmen {
+        display: flex;
+        width: 100%;
+    }
+
+    .tampilan-tombol {
+        flex: 1 1 0;
+    }
+
+    .tampilan-keterangan {
+        flex-basis: 100%;
+    }
+
+    .pohon-anak {
+        margin-inline-start: 0.5rem;
+        padding-inline-start: 0.5rem;
+    }
+
+    .pohon-baris {
+        grid-template-columns: 1.25rem auto minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .pohon-ringkas {
+        grid-column: 3;
+    }
+
+    .pohon-aksi-ctn {
+        grid-column: 2 / -1;
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- Tanda tanya pada kartu ringkasan ---------- */
+
+.kpi-tanya {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-inline-start: 0.25rem;
+    border: 1px solid var(--gray-400, #9ca3af);
+    border-radius: 9999px;
+    color: var(--gray-500, #6b7280);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: text-top;
+    cursor: help;
+}
+
+.kpi-tanya:hover {
+    border-color: var(--primary-600, #155dfc);
+    color: var(--primary-700, #1d4ed8);
+}
+
+.kpi-tanya:focus-visible {
+    outline: 2px solid var(--primary-600, #155dfc);
+    outline-offset: 2px;
+}
+
+/* ---------- Kelengkapan formulir keluarga ---------- */
+
+.kelengkapan {
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--dasawisma-garis);
+    border-radius: 0.75rem;
+    background-color: var(--dasawisma-latar-lembut);
+}
+
+.kelengkapan-kepala {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.kelengkapan-kepala strong {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    color: var(--gray-950, #030712);
+}
+
+.kelengkapan-kepala p {
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--gray-600, #4b5563);
+}
+
+.kelengkapan-persen {
+    flex: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-700, #1d4ed8);
+    font-variant-numeric: tabular-nums;
+}
+
+.kelengkapan-bar {
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--gray-200, #e5e7eb);
+    overflow: hidden;
+}
+
+.kelengkapan-bar > span {
+    display: block;
+    height: 100%;
+    background-color: var(--primary-600, #155dfc);
+    transition: width 0.25s ease;
+}
+
+.kelengkapan-butir {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kelengkapan-butir li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--gray-500, #6b7280);
+}
+
+.kelengkapan-butir li.is-terisi {
+    color: #166534;
+}
+
+.kelengkapan-butir .fi-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.kelengkapan-titik {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1px solid var(--gray-400, #9ca3af);
+    border-radius: 9999px;
+}
+
+/* ---------- Cetak ---------- */
+
+@media print {
+    .fi-topbar,
+    .fi-sidebar,
+    .fi-page-header,
+    .fi-ta-actions {
+        display: none !important;
+    }
+}

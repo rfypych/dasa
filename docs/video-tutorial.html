@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video tutorial Pendataan Dasawisma</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: #0b1020;
+    color: #e7ecf5;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 0 0 20px; color: #9fb0c8; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  button {
+    font: inherit;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #2a3a55;
+    background: #121a2e;
+    color: #d8e2f2;
+    cursor: pointer;
+  }
+  button[aria-pressed="true"] { background: #2f6fed; border-color: #2f6fed; color: #fff; }
+  video { width: 100%; border-radius: 12px; background: #000; display: block; }
+  .keterangan { margin-top: 12px; font-size: 14px; color: #9fb0c8; }
+  .keterangan a { color: #8ab4ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Video tutorial Pendataan Dasawisma</h1>
+  <p>Tonton sesuai peran. Setiap video mengikuti satu kasus dari awal sampai selesai.</p>
+
+  <nav id="pilih">
+    <button type="button" data-peran="kader" aria-pressed="true">Kader Dasawisma · 2:18</button>
+    <button type="button" data-peran="pengurus" aria-pressed="false">Pengurus PKK · 2:09</button>
+    <button type="button" data-peran="admin" aria-pressed="false">Admin Desa · 2:40</button>
+  </nav>
+
+  <video id="layar" controls playsinline preload="metadata"
+         src="tutorial-kader-dasawisma.mp4"></video>
+
+  <p class="keterangan" id="catatan">
+    Kader: menambah anggota dan satu peristiwa pada keluarga yang sudah ada.
+    <a href="tutorial-kader-dasawisma.mp4" download>Unduh video</a>
+  </p>
+</main>
+
+<script>
+  const daftar = {
+    kader: {
+      berkas: 'tutorial-kader-dasawisma.mp4',
+      catatan: 'Kader: menambah anggota dan satu peristiwa pada keluarga yang sudah ada.',
+    },
+    pengurus: {
+      berkas: 'tutorial-pengurus-pkk.mp4',
+      catatan: 'Pengurus PKK: melengkapi satu keluarga yang datanya kosong, lalu mengunduh workbook.',
+    },
+    admin: {
+      berkas: 'tutorial-admin-desa.mp4',
+      catatan: 'Admin Desa: identitas, kelompok baru, akun kader, periode, lalu workbook.',
+    },
+  };
+
+  const layar = document.getElementById('layar');
+  const catatan = document.getElementById('catatan');
+
+  document.getElementById('pilih').addEventListener('click', (e) => {
+    const tombol = e.target.closest('button[data-peran]');
+    if (!tombol) return;
+
+    const peran = tombol.dataset.peran;
+    const data = daftar[peran];
+
+    for (const b of document.querySelectorAll('button[data-peran]')) {
+      b.setAttribute('aria-pressed', String(b === tombol));
+    }
+
+    layar.src = data.berkas;
+    layar.play().catch(() => {});
+
+    catatan.innerHTML =
+      data.catatan +
+      ' <a href="' + data.berkas + '" download>Unduh video</a>';
+  });
+</script>
+</body>
+</html>

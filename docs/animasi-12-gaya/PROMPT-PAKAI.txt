@@ -1,0 +1,45 @@
+PROMPT SIAP TEMPEL - SKILL ANIMASI 12 GAYA
+==========================================
+Pakai di Claude Code setelah skill terpasang (lihat BACA-DULU.txt). Lampirkan file VO kalau sudah ada.
+Bagian dalam [kurung] diganti sesuai kebutuhan.
+
+------------------------------------------------------------------
+A. VIDEO STANDAR (sama dengan contoh: Clawd mendarat di bulan)
+------------------------------------------------------------------
+Pakai skill animasi-12-gaya. Bikin video 12 gaya animasi dengan adegan default (Clawd mendarat di bulan). Ini VO saya: [lampirkan file VO]. Taruh proyeknya di folder [Documents/video-12-gaya].
+
+------------------------------------------------------------------
+B. ADEGAN ROKET (sudah jadi)
+------------------------------------------------------------------
+Pakai skill animasi-12-gaya dengan adegan "roket" (Clawd meluncur naik roket). Ini VO saya: [lampirkan file VO].
+
+------------------------------------------------------------------
+C. ADEGAN BEBAS (objek pilihan sendiri)
+------------------------------------------------------------------
+Pakai skill animasi-12-gaya, tapi buat adegan baru: Clawd naik [UFO / helikopter / mobil bulan / balon udara] yang [mendarat / lepas landas / melaju lalu mengerem]. Ikuti desain roket bawaan skill (siluet simpel, badan terang dengan bayangan kanan, aksen kuning-emas, jendela bulat berbingkai tebal berisi Clawd). Tunjukkan lembar aset 12 gayanya dulu sebelum render. Ini VO saya: [lampirkan file VO].
+
+------------------------------------------------------------------
+D. GANTI TEKS / BAHASA
+------------------------------------------------------------------
+Pakai skill animasi-12-gaya. Ubah judul jadi "[12 Gaya Animasi]" / "[pakai]" / "[Claude]" / "[(Biar Viral)]", CTA jadi "Komen [KATA KUNCI]" dan kalimat penutup "[nanti aku kirim]". Naskah VO saya: [tempel naskah]. File VO: [lampirkan].
+
+Versi bahasa Inggris:
+Use the animasi-12-gaya skill in English (bahasa: 'en'). Title "12 Animation Styles / made with Claude / (To Go Viral)", style names in English, CTA "Comment PROMPT and I'll send them". Here is my voice over: [attach file].
+
+------------------------------------------------------------------
+E. BELUM PUNYA VO
+------------------------------------------------------------------
+Pakai skill animasi-12-gaya. Saya belum punya VO. Kasih naskah + teks siap tempel untuk TTS (ElevenLabs atau sejenisnya), dan tips rekam sendiri pakai HP.
+
+------------------------------------------------------------------
+F. REVISI SETELAH PREVIEW
+------------------------------------------------------------------
+- Gaya [nomor] gantinya terlambat [0,2] detik dari suara, majukan.
+- Judulnya kepanjangan, singkat jadi "[...]".
+- Bunyi whoosh terlalu keras, kecilkan.
+- Sudah oke, render final 1080p.
+
+------------------------------------------------------------------
+G. TANPA SKILL (claude.ai biasa)
+------------------------------------------------------------------
+Pakai file PROMPT-12-GAYA.md: satu prompt per gaya (objek bebas), hasilnya animasi HTML 9:16 yang tinggal direkam layar.

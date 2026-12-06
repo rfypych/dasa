@@ -1,0 +1,41 @@
+SKILL "ANIMASI 12 GAYA" untuk Claude Code
+==========================================
+
+Hasil: video vertikal 1080x1920 60 fps berisi satu adegan dalam 12 gaya animasi,
+lengkap dengan judul, daftar, SFX, dan penutup CTA. Contoh visual (tanpa suara): folder contoh/.
+Yang kamu siapkan cuma VOICE OVER. Teks judul/CTA/bahasa bisa diganti di satu file (src/config.js).
+Adegan: pilih yang sudah jadi (Clawd mendarat di bulan / Clawd naik roket) atau minta Claude bikin
+adegan baru pilihanmu (mis. "UFO mendarat", "robot melompat"). Objeknya otomatis tampil di 12 gaya.
+
+ISI PENTING
+  PROMPT-PAKAI.txt  : prompt siap tempel untuk memakai skill (default, roket, objek bebas, ganti teks, revisi)
+  PROMPT-12-GAYA.md : 12 prompt (satu per gaya) untuk objek apa pun (UFO, helikopter, dll), bisa di claude.ai tanpa skill
+
+CARA PASANG
+1. Pasang Node.js LTS dari https://nodejs.org (sekali saja).
+2. Ekstrak zip ini, lalu pindahkan folder "animasi-12-gaya" ke:
+     Windows : C:\Users\<nama kamu>\.claude\skills\animasi-12-gaya
+     macOS   : ~/.claude/skills/animasi-12-gaya
+   (Buat folder .claude/skills kalau belum ada. File SKILL.md harus ada langsung di dalam folder animasi-12-gaya.)
+3. Buka Claude Code, lalu ketik misalnya:
+     pakai skill animasi-12-gaya, ini VO saya: <lampirkan file VO>
+   Claude akan memandu sisanya: setup, rapikan VO, hitung waktu, preview, dan render final.
+
+NASKAH (struktur wajib: pembuka -> 12 nama gaya berurutan -> penutup)
+  Satu adegan, dua belas gaya animasi, semuanya dibikin pakai Claude. Pixel art. Garis stik. Kertas potong.
+  Wayang kulit. Papan tulis. Diorama kardus. Komik. Neon. Cat air. Plastisin. Isometrik. Film bisu.
+  Mau prompt semua gayanya? Komen MAU, nanti aku kirim.
+  (Versi bahasa Inggris dan cara ganti teks: references/kustomisasi.md)
+
+TIPS VO
+  - Ucapkan nama gaya dengan jelas dan beri jeda singkat. Rekam di ruangan sepi.
+  - Kalau pakai TTS, tulis kata kunci CTA huruf kecil ("mau") supaya tidak dieja per huruf.
+
+PERKIRAAN WAKTU
+  Pasang pertama 5-10 menit (unduh Remotion + model transkrip ~470 MB).
+  Preview 0,5x 5-10 menit. Final 1080p60 15-30 menit (tergantung komputer).
+
+CATATAN
+  - Hasil paling mirip contoh kalau dirender di Windows (font Segoe dari Windows milikmu sendiri).
+    Di macOS hurufnya otomatis diganti Helvetica Neue / Chalkboard, jadi bentuk hurufnya sedikit beda.
+  - Gambar Clawd & bintang di judul adalah ilustrasi buatan sendiri, bukan logo resmi.

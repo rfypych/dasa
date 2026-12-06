@@ -1,0 +1,22 @@
+{
+  "name": "animasi-12-gaya",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "aset": "remotion still src/index.jsx SheetLanded out/aset_12_gaya.png",
+    "preview": "remotion render src/index.jsx Main out/preview_0.5x.mp4 --scale=0.5 --crf=20 --audio-bitrate=320k",
+    "final": "remotion render src/index.jsx Main out/final_1080p60.mp4 --codec=h264 --crf=16 --audio-bitrate=320k --color-space=bt709"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.300",
+    "@remotion/cli": "4.0.300",
+    "@remotion/install-whisper-cpp": "4.0.300",
+    "@remotion/media-utils": "4.0.300",
+    "ffmpeg-static": "5.3.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.300"
+  }
+}
