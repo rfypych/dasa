@@ -4,8 +4,9 @@
  * Satu sumber token untuk tombol, kolom isian, chip, tabel, kartu, dialog,
  * dan notifikasi. Bentuknya sengaja dibuat konsisten:
  *   - tiga ukuran tombol: 36 px (10 px), 32 px (8 px), 24 px (4 px);
- *   - garis rambut #ebebeb, permukaan putih, aksen biru #155dfc;
- *   - gradien tipis atas-ke-bawah pada tombol utama dan berbahaya;
+ *   - kanvas putih dengan kartu abu #f7f7f7 tanpa garis, sedangkan tabel dan
+ *     kolom isian tetap putih bergaris rambut #ebebeb;
+ *   - aksen biru #155dfc, gradien tipis atas-ke-bawah pada tombol utama;
  *   - bayangan satu lapis, tanpa efek kaca atau animasi berlebihan.
  *
  * Dimuat setelah filament-dasawisma.css dan filament-dasawisma-wisma.css,
@@ -25,7 +26,7 @@
     /* Teks */
     --dasa-teks: #171717;
     --dasa-teks-sedang: #525252;
-    --dasa-teks-lembut: #737373;
+    --dasa-teks-lembut: #6b6b6b;
     --dasa-teks-samar: #a3a3a3;
 
     /* Aksen */
@@ -81,6 +82,26 @@
     box-shadow: inset 0 0 0 1px var(--dasa-biru-500), 0 0 0 3px rgb(43 127 255 / 0.16);
 }
 
+/* Kanvas panel putih. Halaman masuk tidak memakai kelas ini, jadi latarnya
+   tetap seperti bawaan Filament. */
+.fi-body-has-navigation {
+    background-color: var(--dasa-putih);
+}
+
+/* Sidebar mengambang: panel abu membulat, bergaris rambut, dengan bayangan
+   satu lapis. Hanya di layar lebar; di ponsel sidebar tetap laci penuh. */
+@media (min-width: 64rem) {
+    .fi-sidebar {
+        top: calc(var(--topbar-height, 4rem) + 0.75rem);
+        height: calc(100dvh - var(--topbar-height, 4rem) - 1.5rem);
+        margin: 0.75rem 0 0.75rem 0.75rem;
+        border: 1px solid var(--dasa-garis);
+        border-radius: var(--dasa-radius-3xl);
+        background-color: var(--dasa-latar);
+        box-shadow: var(--dasa-bayang-kartu);
+    }
+}
+
 /* Butir navigasi aktif: gradien biru dengan teks putih. */
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
     border-radius: var(--dasa-radius-lg);
@@ -100,6 +121,14 @@
 
 .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn {
     border-radius: var(--dasa-radius-lg);
+}
+
+/* Di atas panel abu, sorotan butir navigasi memakai abu yang lebih tua agar
+   terlihat. Butir aktif tetap memakai gradien biru. */
+@media (hover: hover) {
+    .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover {
+        background-color: var(--dasa-garis);
+    }
 }
 
 /* Penghitung di sidebar: chip netral kecil, bukan lencana hijau. */
@@ -286,22 +315,21 @@
 
 /* ---------- 3. Kartu dan bagian ---------- */
 
-/* Satu resep untuk semua permukaan: garis rambut, sudut 16 px, bayangan tipis. */
-.fi-section:not(.fi-section-not-contained):not(.fi-aside),
+/* Kartu bagian adalah bidang abu tanpa garis dan tanpa bayangan, supaya
+   isinya yang putih (kolom isian, baris data, ubin ikon) yang menonjol.
+   Tabel tetap putih bergaris karena isinya data, bukan ringkasan. */
+.fi-body-has-navigation .fi-section:not(.fi-section-not-contained):not(.fi-aside),
+.fi-body-has-navigation .fi-section:not(.fi-section-not-contained).fi-aside > .fi-section-content-ctn {
+    border: 0;
+    border-radius: var(--dasa-radius-2xl);
+    background-color: var(--dasa-latar);
+    box-shadow: none;
+}
+
 .fi-ta-ctn {
     border: 1px solid var(--dasa-garis);
     border-radius: var(--dasa-radius-2xl);
-    box-shadow: var(--dasa-bayang-kartu);
-}
-
-.fi-section:not(.fi-section-not-contained):not(.fi-aside) {
-    background-color: var(--dasa-putih);
-}
-
-.fi-section:not(.fi-section-not-contained).fi-aside > .fi-section-content-ctn {
-    border: 1px solid var(--dasa-garis);
-    border-radius: var(--dasa-radius-2xl);
-    box-shadow: var(--dasa-bayang-kartu);
+    box-shadow: none;
 }
 
 /* Judul kartu: 15 px, bukan 16 px tebal bawaan, agar angka tetap juara. */
@@ -318,23 +346,30 @@
     line-height: 1.35rem;
 }
 
+/* Formulir pipih (tanpa kartu bagian di dalamnya, mis. Buat Wilayah dan
+   Buat Pengguna) tetap diberi satu bidang abu membulat supaya kolom isian
+   putihnya tidak mengambang di kanvas putih. Halaman yang sudah punya kartu
+   bagian tidak terkena, jadi tidak ada abu bersarang. */
+.fi-resource-create-record-page:not(:has(.fi-section)) .fi-page-content > .fi-grid,
+.fi-resource-edit-record-page:not(:has(.fi-section)) .fi-page-content > .fi-grid {
+    padding: 1.25rem;
+    border-radius: var(--dasa-radius-2xl);
+    background-color: var(--dasa-latar);
+}
+
 /* ---------- 4. Kartu ringkasan dasbor ---------- */
 
 .fi-wi-stats-overview-stat {
-    border: 1px solid var(--dasa-garis);
+    border: 0;
     border-radius: var(--dasa-radius-2xl);
-    background-color: var(--dasa-putih);
-    box-shadow: var(--dasa-bayang-kartu);
-    padding: 1.25rem 1.25rem 2.75rem;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    background-color: var(--dasa-latar);
+    box-shadow: none;
+    padding: 1rem 1rem 2.75rem;
+    overflow: hidden;
 }
 
-.fi-wi-stats-overview-stat:hover {
-    border-color: var(--dasa-garis-kuat);
-    box-shadow: var(--dasa-bayang-naik);
-}
-
-/* Ikon menjadi ubin 36 px di atas label, seperti kartu statistik DASA. */
+/* Ikon menjadi ubin putih 32 px di atas label; bayangan satu piksel itulah
+   yang memisahkannya dari bidang abu, bukan garis tepi. */
 .fi-wi-stats-overview-stat-label-ctn {
     display: flex;
     flex-direction: column;
@@ -345,17 +380,18 @@
 .fi-wi-stats-overview-stat-label-ctn > .fi-icon {
     width: 1.25rem;
     height: 1.25rem;
-    padding: 0.5rem;
+    padding: 0.375rem;
     box-sizing: content-box;
-    border: 1px solid var(--dasa-garis);
+    border: 0;
     border-radius: var(--dasa-radius-lg);
     background-color: var(--dasa-putih);
+    box-shadow: var(--dasa-bayang-kartu);
     color: var(--dasa-teks-sedang);
 }
 
 .fi-wi-stats-overview-stat-label {
     color: var(--dasa-teks-sedang);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.25rem;
 }
@@ -378,17 +414,19 @@
 }
 
 .fi-wi-stats-overview-stat-description .fi-icon {
-    color: var(--dasa-teks-samar);
+    color: var(--dasa-teks-lembut);
 }
 
-/* Garis riwayat tetap ada sebagai area lembut di kaki kartu. */
+/* Garis riwayat tinggal di kaki kartu sebagai pita tipis. Wadahnya yang
+   membulat dan memotong, jadi kanvas tidak menyeberang sudut kartu. */
 .fi-wi-stats-overview-stat-chart {
     border-radius: 0 0 var(--dasa-radius-2xl) var(--dasa-radius-2xl);
-    opacity: 0.85;
+    overflow: hidden;
+    opacity: 0.9;
 }
 
 .fi-wi-stats-overview-stat-chart > canvas {
-    height: 2.75rem;
+    height: 2.25rem;
 }
 
 /* ---------- 5. Tabel Filament ---------- */
@@ -541,6 +579,21 @@
     font-weight: 600;
 }
 
+/* Aksi baris berupa tautan teks dinaikkan menjadi tombol kecil putih
+   bergaris. Tingginya 32 px supaya nyaman ditekan, bukan tautan 20 px. */
+.fi-ta-table .fi-ac-link-action {
+    min-height: 2rem;
+    padding: 0 0.5rem;
+    border-radius: var(--dasa-radius-md);
+    background-color: var(--dasa-putih);
+    box-shadow: 0 0 0 1px var(--dasa-garis), var(--dasa-bayang-kartu);
+    font-weight: 500;
+}
+
+.fi-ta-table .fi-ac-link-action:hover {
+    background-color: var(--dasa-latar);
+}
+
 /* Keadaan kosong: lingkaran ikon lembut, bukan abu-abu gelap. */
 .fi-ta-empty-state-icon-bg {
     background-color: var(--dasa-latar);
@@ -556,6 +609,14 @@
 }
 
 /* ---------- 6. Tabel buatan sendiri (Rekap, Ekspor, Pengaturan) ---------- */
+
+/* Pembungkus gulir tabel menjadi panel putih membulat, supaya tabel tetap
+   terbaca sebagai permukaan data di atas kartu abu. */
+.gulir-samping {
+    border-radius: var(--dasa-radius-xl);
+    background-color: var(--dasa-putih);
+    box-shadow: inset 0 0 0 1px var(--dasa-garis);
+}
 
 .tabel-dasawisma thead th,
 .tabel-sederhana thead th {
@@ -794,12 +855,14 @@ input[type="checkbox"].fi-checkbox-input:focus-visible {
     line-height: 1.25rem;
 }
 
-/* Bilah kemajuan checklist dan kelengkapan formulir. */
+/* Bilah kemajuan checklist dan kelengkapan formulir: jalur putih bergaris
+   rambut di atas kartu abu, isinya gradien biru dari atas ke bawah. */
 .persiapan-bar,
 .kelengkapan-bar {
     height: 0.5rem;
     border-radius: 999px;
-    background-color: var(--dasa-garis);
+    background-color: var(--dasa-putih);
+    box-shadow: inset 0 0 0 1px var(--dasa-garis);
     overflow: hidden;
 }
 
@@ -809,7 +872,7 @@ input[type="checkbox"].fi-checkbox-input:focus-visible {
     height: 100%;
     border-radius: inherit;
     background-color: var(--dasa-biru-500);
-    background-image: linear-gradient(90deg, var(--dasa-biru-500), var(--dasa-biru-600));
+    background-image: linear-gradient(180deg, var(--dasa-biru-500), var(--dasa-biru-600));
     transition: width 0.25s ease;
 }
 
@@ -833,9 +896,9 @@ input[type="checkbox"].fi-checkbox-input:focus-visible {
 
 /* ---------- 11. Tautan tindakan dan tombol buatan sendiri ---------- */
 
-/* "Buka semua" dan "Atur sekarang" mengikuti tautan teks, bukan tombol isi. */
-.pohon-tombol-semua,
-.persiapan-aksi {
+/* "Buka semua" tetap tautan teks; "Atur sekarang" pada checklist menjadi
+   tombol sekunder kecil agar target sentuhnya jelas. */
+.pohon-tombol-semua {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
@@ -851,17 +914,45 @@ input[type="checkbox"].fi-checkbox-input:focus-visible {
     white-space: nowrap;
 }
 
-.pohon-tombol-semua:hover,
-.persiapan-aksi:hover {
+.pohon-tombol-semua:hover {
     background: none;
     color: var(--dasa-biru-700);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-.pohon-tombol-semua:active,
-.persiapan-aksi:active {
+.pohon-tombol-semua:active {
     color: var(--dasa-biru-800);
+}
+
+.persiapan-aksi {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: var(--dasa-radius-md);
+    background-color: var(--dasa-putih);
+    color: var(--dasa-biru-700);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 0 0 1px var(--dasa-garis), var(--dasa-bayang-kartu);
+}
+
+.persiapan-aksi:hover {
+    background-color: var(--dasa-latar);
+    color: var(--dasa-biru-800);
+    text-decoration: none;
+    box-shadow: 0 0 0 1px var(--dasa-garis-kuat), var(--dasa-bayang-kartu);
+}
+
+.persiapan-aksi:active {
+    background-color: var(--dasa-garis);
+    color: var(--dasa-biru-800);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
 }
 
 .persiapan-aksi .fi-icon {
