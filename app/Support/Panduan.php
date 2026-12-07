@@ -62,9 +62,9 @@ class Panduan
             'filament.admin.resources.wilayah.index' => [
                 'judul' => 'Menyusun wilayah',
                 'butir' => [
-                    'Pilih Bagan Struktur untuk melihat susunan bercabang, atau Daftar untuk mencari nama wilayah dengan cepat.',
+                    'Halaman ini menampilkan Bagan Struktur, yaitu susunan wilayah dari Desa sampai Dasawisma dalam satu pohon.',
                     'Bagan dibaca dari atas: Desa, Dusun, RW, RT, lalu Dasawisma. Tanda panah membuka atau menutup satu cabang.',
-                    'Ketik nama wilayah pada kotak cari di bagan, atau nyalakan Hanya yang belum lengkap untuk melihat cabang kosong.',
+                    'Ketik nama wilayah pada kotak cari, pilih satu jenjang pada saringan, atau nyalakan Hanya yang belum lengkap untuk melihat cabang kosong.',
                     'Tanda kuning seperti Belum ada RW menandai cabang yang masih kosong.',
                     'Tekan + Tambah bawahan pada baris induk. Jenjang dan induknya sudah terisi otomatis; tombol ini hanya muncul untuk Admin Desa.',
                     'Pengurus PKK hanya melihat cabang dalam wilayah tugasnya. Tombol perubahan tidak muncul.',

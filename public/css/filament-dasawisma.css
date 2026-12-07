@@ -896,68 +896,6 @@
     }
 }
 
-/* ---------- Pilihan tampilan daftar atau bagan ---------- */
-
-.tampilan-baris {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-}
-
-.tampilan-segmen {
-    display: inline-flex;
-    gap: 0.125rem;
-    padding: 0.1875rem;
-    border: 1px solid var(--dasawisma-garis);
-    border-radius: 0.625rem;
-    background-color: var(--dasawisma-latar-lembut);
-}
-
-.tampilan-tombol {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.375rem;
-    padding: 0.4375rem 0.75rem;
-    border-radius: 0.4375rem;
-    color: var(--gray-600, #4b5563);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.25rem;
-    white-space: nowrap;
-}
-
-.tampilan-tombol:hover {
-    background-color: var(--gray-100, #f3f4f6);
-    color: var(--gray-900, #111827);
-}
-
-.tampilan-tombol:focus-visible {
-    outline: 2px solid var(--primary-600, #155dfc);
-    outline-offset: 2px;
-}
-
-.tampilan-tombol--aktif,
-.tampilan-tombol--aktif:hover {
-    background-color: var(--primary-600, #155dfc);
-    color: #ffffff;
-}
-
-.tampilan-ikon {
-    width: 1rem;
-    height: 1rem;
-}
-
-.tampilan-keterangan {
-    flex: 1 1 20rem;
-    margin: 0;
-    color: var(--dasawisma-teks-lembut);
-    font-size: 0.8125rem;
-    line-height: 1.25rem;
-}
-
 /* ---------- Pohon wilayah ---------- */
 
 .pohon-bingkai {
@@ -1144,23 +1082,6 @@
 }
 
 @media (max-width: 47.98rem) {
-    .tampilan-baris {
-        align-items: stretch;
-    }
-
-    .tampilan-segmen {
-        display: flex;
-        width: 100%;
-    }
-
-    .tampilan-tombol {
-        flex: 1 1 0;
-    }
-
-    .tampilan-keterangan {
-        flex-basis: 100%;
-    }
-
     .pohon-anak {
         margin-inline-start: 0.5rem;
         padding-inline-start: 0.5rem;

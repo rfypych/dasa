@@ -6,14 +6,12 @@ use App\Filament\Resources\Wilayahs\Pages\CreateWilayah;
 use App\Filament\Resources\Wilayahs\Pages\EditWilayah;
 use App\Filament\Resources\Wilayahs\Pages\ListWilayahs;
 use App\Filament\Resources\Wilayahs\Schemas\WilayahForm;
-use App\Filament\Resources\Wilayahs\Tables\WilayahsTable;
 use App\Models\User;
 use App\Models\Wilayah;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -38,11 +36,6 @@ class WilayahResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return WilayahForm::configure($schema);
-    }
-
-    public static function table(Table $table): Table
-    {
-        return WilayahsTable::configure($table);
     }
 
     public static function canViewAny(): bool

@@ -390,51 +390,22 @@
     /* ---------- Langkah khusus halaman Wilayah ---------- */
 
     function langkahWilayah(peran) {
-        const modeDaftar = !!cariTarget('.fi-ta-table');
         const admin = peran === 'ADMIN';
-
-        if (modeDaftar) {
-            return [
-                {
-                    selector: '[data-hint-target="wilayah-mode-toggle"]',
-                    shortLabel: '2 Mode',
-                    title: 'Pindah antara Bagan Struktur dan Daftar',
-                    instruction: 'Mode Daftar cocok untuk mencari satu wilayah dengan cepat. Pindah ke Bagan Struktur bila ingin memeriksa susunan cabang.',
-                    wismaState: 'peek',
-                },
-                {
-                    selector: '.fi-ta-header-toolbar',
-                    shortLabel: 'Cari & Saring',
-                    title: 'Cari Nama atau Saring Satu Jenjang',
-                    instruction: 'Ketik nama Dusun, RW, RT, atau Dasawisma, lalu buka saringan Jenjang untuk mempersempit baris.',
-                    wismaState: 'thinking',
-                },
-                {
-                    selector: '.fi-ta-table',
-                    shortLabel: admin ? '+ Bawahan & Ubah' : 'Daftar Binaan',
-                    title: admin ? 'Tambah Bawahan Langsung dari Daftar' : 'Daftar Wilayah Binaan',
-                    instruction: admin
-                        ? 'Tekan + Bawahan pada baris induk untuk menambah cabang tanpa kembali ke Bagan Struktur. Tekan Ubah untuk memperbaiki nama.'
-                        : 'Mode ini hanya baca untuk Pengurus PKK. Tekan satu baris untuk memeriksa wilayah binaan tanpa mengubah susunannya.',
-                    wismaState: 'celebrate',
-                },
-            ];
-        }
 
         return [
             {
-                selector: '[data-hint-target="wilayah-mode-toggle"]',
-                shortLabel: '2 Mode',
-                title: 'Pilih Bagan Struktur atau Daftar',
-                instruction: 'Bagan Struktur memperlihatkan Desa, Dusun, RW, RT, sampai Dasawisma. Mode Daftar memudahkan pencarian cepat.',
-                wismaState: 'wave',
-            },
-            {
                 selector: '[data-hint-target="wilayah-bagan-filter"]',
-                shortLabel: 'Cari & Cek Kosong',
-                title: 'Temukan Cabang Kosong dengan Cepat',
+                shortLabel: 'Cari & Saring',
+                title: 'Temukan Wilayah atau Cabang Kosong',
                 instruction: 'Ketik nama wilayah untuk menyaring bagan, atau nyalakan "Hanya yang belum lengkap" agar cabang bertanda kuning langsung terlihat.',
                 wismaState: 'peek',
+            },
+            {
+                selector: '[data-hint-target="wilayah-jenjang"]',
+                shortLabel: 'Satu Jenjang',
+                title: 'Tampilkan Satu Jenjang Saja',
+                instruction: 'Pilih Dusun, RW, RT, atau Dasawisma untuk mempersempit bagan. Induk dari wilayah yang cocok tetap tampil sebagai jalan.',
+                wismaState: 'thinking',
             },
             {
                 selector: '.pohon-wilayah',
@@ -492,7 +463,7 @@
             kunciPeran = kunci || peran || null;
             fokusSebelumnya = document.activeElement;
 
-            const diWilayah = !!cariTarget('[data-hint-target="wilayah-mode-toggle"]');
+            const diWilayah = !!cariTarget('[data-hint-target="wilayah-bagan-filter"], .pohon-kosong');
             const dipakai = diWilayah ? langkahWilayah(peran) : steps;
 
             if (!Array.isArray(dipakai) || !dipakai.length) {

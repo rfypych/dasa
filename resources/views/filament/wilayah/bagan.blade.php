@@ -37,6 +37,7 @@
             x-data="{
                 semuaTerbuka: false,
                 kataCari: '',
+                jenjang: '',
                 hanyaKosong: false,
                 adaHasil: true,
                 saringBagan() {
@@ -53,12 +54,13 @@
                         const anakTerlihat = Array.from(el.querySelectorAll(':scope > .pohon-anak > .pohon-node, :scope > .pohon-anak > .pohon-daun'))
                             .some((anak) => anak.dataset.pohonHidden !== 'true');
                         const cocokCari = !q || teks.includes(q);
+                        const cocokJenjang = !this.jenjang || (el.dataset.pohonTingkat || '') === this.jenjang;
                         const cocokKosong = !this.hanyaKosong || adaPeringatan;
-                        const tampil = (cocokCari && cocokKosong) || anakTerlihat;
+                        const tampil = (cocokCari && cocokJenjang && cocokKosong) || anakTerlihat;
 
                         el.dataset.pohonHidden = tampil ? 'false' : 'true';
 
-                        if (el.tagName === 'DETAILS' && tampil && (q || this.hanyaKosong)) {
+                        if (el.tagName === 'DETAILS' && tampil && (q || this.jenjang || this.hanyaKosong)) {
                             el.open = true;
                         }
                     });
@@ -76,6 +78,22 @@
                     x-model="kataCari"
                     x-on:input.debounce.150ms="saringBagan()"
                 />
+
+                <select
+                    id="pohon-saring-jenjang"
+                    class="pohon-saring-jenjang"
+                    data-hint-target="wilayah-jenjang"
+                    aria-label="Saring menurut jenjang"
+                    x-model="jenjang"
+                    x-on:change="saringBagan()"
+                >
+                    <option value="">Semua jenjang</option>
+                    <option value="DESA">Desa</option>
+                    <option value="DUSUN">Dusun</option>
+                    <option value="RW">RW</option>
+                    <option value="RT">RT</option>
+                    <option value="DASAWISMA">Dasawisma</option>
+                </select>
 
                 <button
                     type="button"
@@ -111,8 +129,8 @@
             </div>
 
             <div class="pohon-cari-kosong" x-show="! adaHasil" x-cloak>
-                Tidak ada wilayah yang cocok. Coba kata lain, atau matikan saringan
-                <strong>Hanya yang belum lengkap</strong>.
+                Tidak ada wilayah yang cocok. Coba kata lain, longgarkan saringan jenjang,
+                atau matikan <strong>Hanya yang belum lengkap</strong>.
             </div>
 
             <div class="pohon-wilayah" x-ref="pohon" aria-label="Bagan struktur wilayah">

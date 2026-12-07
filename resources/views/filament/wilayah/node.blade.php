@@ -18,7 +18,7 @@
 @endphp
 
 @if ($punyaAnak)
-    <details class="pohon-node" @if ($kedalaman === 0) open @endif data-pohon-teks="{{ $teksCari }}">
+    <details class="pohon-node" @if ($kedalaman === 0) open @endif data-pohon-tingkat="{{ $node->tingkat }}" data-pohon-teks="{{ $teksCari }}">
         <summary class="pohon-baris" style="--kedalaman: {{ $kedalaman }}">
             <span class="pohon-panah" aria-hidden="true">
                 <x-filament::icon :icon="Heroicon::OutlinedChevronRight" />
@@ -40,7 +40,7 @@
         </div>
     </details>
 @else
-    <div class="pohon-baris pohon-daun" style="--kedalaman: {{ $kedalaman }}" data-pohon-teks="{{ $teksCari }}">
+    <div class="pohon-baris pohon-daun" style="--kedalaman: {{ $kedalaman }}" data-pohon-tingkat="{{ $node->tingkat }}" data-pohon-teks="{{ $teksCari }}">
         <span class="pohon-panah" aria-hidden="true"></span>
 
         @include('filament.wilayah.isi', [

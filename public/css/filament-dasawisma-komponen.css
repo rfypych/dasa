@@ -274,8 +274,7 @@
 .wisma-coachmark__tutup:focus-visible,
 .wisma-coachmark__step-btn:focus-visible,
 .pohon-tombol-semua:focus-visible,
-.persiapan-aksi:focus-visible,
-.tampilan-tombol:focus-visible {
+.persiapan-aksi:focus-visible {
     outline: 2px solid var(--dasa-biru-500);
     outline-offset: 2px;
 }
@@ -832,45 +831,7 @@ input[type="checkbox"].fi-checkbox-input:focus-visible {
     max-height: 18rem;
 }
 
-/* ---------- 11. Kontrol segmen Wilayah (Bagan / Daftar) ---------- */
-
-/* Jalur abu-abu dengan ibu jari putih, sudut 10 px dan 6 px. */
-.tampilan-segmen {
-    gap: 0.125rem;
-    padding: 0.125rem;
-    border: 0;
-    border-radius: var(--dasa-radius-lg);
-    background-color: var(--dasa-latar);
-}
-
-.tampilan-tombol {
-    min-height: 2rem;
-    padding: 0.375rem 0.625rem;
-    border-radius: var(--dasa-radius-sm);
-    color: var(--dasa-teks-sedang);
-    font-size: 0.875rem;
-    font-weight: 400;
-}
-
-.tampilan-tombol:hover,
-.tampilan-tombol--aktif:hover {
-    background-color: rgb(255 255 255 / 0.6);
-    color: var(--dasa-teks);
-}
-
-.tampilan-tombol--aktif,
-.tampilan-tombol--aktif:hover {
-    background-color: var(--dasa-putih);
-    color: var(--dasa-teks);
-    font-weight: 500;
-    box-shadow: var(--dasa-bayang-xs);
-}
-
-.tampilan-tombol--aktif .tampilan-ikon {
-    color: var(--dasa-biru-600);
-}
-
-/* ---------- 12. Tautan tindakan dan tombol buatan sendiri ---------- */
+/* ---------- 11. Tautan tindakan dan tombol buatan sendiri ---------- */
 
 /* "Buka semua" dan "Atur sekarang" mengikuti tautan teks, bukan tombol isi. */
 .pohon-tombol-semua,
@@ -919,7 +880,7 @@ input[type="checkbox"].fi-checkbox-input:focus-visible {
     font-weight: 600;
 }
 
-/* ---------- 13. Hormati permintaan kurangi gerak ---------- */
+/* ---------- 12. Hormati permintaan kurangi gerak ---------- */
 
 @media (prefers-reduced-motion: reduce) {
     .fi-wi-stats-overview-stat {

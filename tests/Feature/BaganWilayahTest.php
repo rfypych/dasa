@@ -2,20 +2,18 @@
 
 namespace Tests\Feature;
 
-use App\Filament\Resources\Wilayahs\Pages\ListWilayahs;
 use App\Models\User;
 use App\Models\Wilayah;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
-use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
- * Menguji pilihan Daftar/Bagan Struktur pada halaman Wilayah.
+ * Menguji halaman Wilayah yang hanya memakai Bagan Struktur.
  *
- * Admin Desa memakai bagan untuk menyusun cabang dan daftar untuk mencari
- * cepat. Pengurus PKK hanya melihat cabang dalam lingkup tugasnya tanpa
+ * Admin Desa memakai bagan untuk menyusun cabang, mencari nama, dan menyaring
+ * satu jenjang. Pengurus PKK hanya melihat cabang dalam lingkup tugasnya tanpa
  * tombol perubahan. Kader tidak boleh membuka halaman ini.
  */
 class BaganWilayahTest extends TestCase
@@ -108,40 +106,23 @@ class BaganWilayahTest extends TestCase
         $this->get('/admin/wilayah')
             ->assertOk()
             ->assertSee('Bagan Struktur Wilayah')
-            ->assertSee('Bagan Struktur')
-            ->assertSee('Daftar')
             ->assertSee('Krajan')
             ->assertSee('Ngronggi')
             ->assertSee('+ Tambah bawahan')
-            ->assertSee('Tambah bawahan di bawah Krajan');
-    }
-
-    public function test_tombol_daftar_menampilkan_tabel_dan_menyembunyikan_bagan(): void
-    {
-        $this->actingAs($this->admin);
-
-        Livewire::test(ListWilayahs::class)
-            ->assertSet('tampilan', 'bagan')
-            ->assertSee('Bagan Struktur Wilayah')
-            ->call('tampilkanDaftar')
-            ->assertSet('tampilan', 'daftar')
-            ->assertDontSee('Bagan Struktur Wilayah')
-            ->assertSee('Nama wilayah')
-            ->call('tampilkanBagan')
-            ->assertSet('tampilan', 'bagan')
-            ->assertSee('Bagan Struktur Wilayah')
+            ->assertSee('Tambah bawahan di bawah Krajan')
+            ->assertDontSee('wilayah-mode-toggle', false)
             ->assertDontSee('Nama wilayah');
     }
 
-    public function test_alamat_dapat_langsung_membuka_tampilan_daftar(): void
+    public function test_saringan_jenjang_tersedia_pada_bagan(): void
     {
         $this->actingAs($this->admin);
 
-        Livewire::withQueryParams(['tampilan' => 'daftar'])
-            ->test(ListWilayahs::class)
-            ->assertSet('tampilan', 'daftar')
-            ->assertSee('Nama wilayah')
-            ->assertDontSee('Bagan Struktur Wilayah');
+        $this->get('/admin/wilayah')
+            ->assertOk()
+            ->assertSee('data-hint-target="wilayah-jenjang"', false)
+            ->assertSee('Semua jenjang')
+            ->assertSee('Saring menurut jenjang', false);
     }
 
     public function test_pengurus_melihat_cabang_dalam_lingkupnya_tanpa_tombol_perubahan(): void
