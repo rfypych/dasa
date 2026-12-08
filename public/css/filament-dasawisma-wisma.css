@@ -1350,40 +1350,10 @@ body {
     line-height: 1.45;
 }
 
-.wisma-pendamping-panduan {
-    flex: none;
-    min-height: 2.25rem;
-    padding: 0.375rem 0.75rem;
-    border: 1px solid var(--wisma-garis-kuat);
-    border-radius: 0.625rem;
-    background: var(--wisma-latar);
-    color: var(--wisma-teks);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.wisma-pendamping-panduan:hover {
-    border-color: var(--wisma-biru-600);
-    color: var(--wisma-biru-700);
-}
-
-.wisma-pendamping-panduan:focus-visible {
-    outline: 2px solid var(--wisma-biru-600);
-    outline-offset: 2px;
-}
-
 @media (max-width: 40rem) {
     .wisma-pendamping {
-        flex-wrap: wrap;
         gap: 0.625rem;
         margin-bottom: 1rem;
-    }
-
-    .wisma-pendamping-panduan {
-        width: 100%;
-        min-height: 2.75rem;
     }
 }
 

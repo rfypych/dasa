@@ -1026,16 +1026,6 @@
     });
 
     document.addEventListener('click', function (e) {
-        const bukaPanduan = e.target.closest('[data-wisma-pendamping-panduan]');
-
-        if (bukaPanduan) {
-            e.preventDefault();
-
-            const pemicu = document.querySelector('.wisma-hint-trigger');
-            if (pemicu) pemicu.click();
-            return;
-        }
-
         const mulai = e.target.closest('[data-wisma-mulai]');
 
         if (mulai) {

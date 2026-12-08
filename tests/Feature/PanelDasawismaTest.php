@@ -222,6 +222,18 @@ class PanelDasawismaTest extends TestCase
         }
     }
 
+    public function test_panduan_hanya_punya_satu_pintu_masuk(): void
+    {
+        $this->actingAs($this->admin);
+
+        $isi = $this->get('/admin/rekap')->assertOk()->getContent();
+
+        // Satu tombol Panduan di kepala halaman; strip Wisma tidak boleh
+        // menambahkan tombol kedua yang membuka dialog yang sama.
+        $this->assertSame(1, substr_count($isi, 'class="wisma-hint-trigger"'));
+        $this->assertStringNotContainsString('Panduan lengkap', $isi);
+    }
+
     public function test_panduan_langkah_keluarga_mengikuti_bagian_wizard(): void
     {
         $kader = Panduan::langkahKeluarga('KADER');

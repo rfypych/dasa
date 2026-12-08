@@ -21,9 +21,5 @@
                 sampai koneksi kembali.
             </p>
         </div>
-
-        <button type="button" class="wisma-pendamping-panduan" data-wisma-pendamping-panduan>
-            Panduan lengkap
-        </button>
     </div>
 @endif
