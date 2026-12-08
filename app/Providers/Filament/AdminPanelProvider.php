@@ -31,6 +31,13 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login(Login::class)
             ->brandName('DASA')
+            // Halaman masuk memakai merek dari paket aset: mark DASA beranimasi
+            // (keadaan "wave") berdampingan dengan wordmark. Halaman panel tetap
+            // memakai logo teks dengan ikon statis dari CSS.
+            ->brandLogo(fn (): ?HtmlString => request()->routeIs('filament.admin.auth.login')
+                ? new HtmlString(view('filament.masuk.merek')->render())
+                : null)
+            ->brandLogoHeight('2.25rem')
             ->favicon(asset('images/dasa-ikon.svg'))
             ->defaultAvatarProvider(AvatarDasawisma::class)
             ->colors([
@@ -74,11 +81,7 @@ class AdminPanelProvider extends PanelProvider
                     .'<link rel="stylesheet" href="'.e(asset('css/filament-dasawisma-komponen.css')).'?v='.e((string) @filemtime(public_path('css/filament-dasawisma-komponen.css'))).'">'
                 ),
             )
-            // Maskot Wisma menyapa sekali di halaman masuk, sebelum formulir.
-            ->renderHook(
-                PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE,
-                fn (): string => view('filament.masuk.wisma')->render(),
-            )
+            // Kaki halaman masuk: hanya kontak bantuan admin desa.
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
                 fn (): string => view('filament.tentang.masuk-kaki')->render(),

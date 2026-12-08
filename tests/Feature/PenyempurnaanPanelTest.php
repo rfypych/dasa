@@ -2,12 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\PengaturanDasawisma;
 use App\Filament\Resources\Keluargas\Pages\CreateKeluarga;
 use App\Filament\Resources\Keluargas\Pages\ListKeluargas;
 use App\Filament\Resources\Wilayahs\Pages\CreateWilayah;
 use App\Filament\Widgets\PersiapanDesa;
-use App\Models\Periode;
 use App\Models\Pengaturan;
+use App\Models\Periode;
 use App\Models\User;
 use App\Models\Wilayah;
 use App\Support\FormKeluarga;
@@ -417,12 +418,62 @@ class PenyempurnaanPanelTest extends TestCase
 
     /* ---------------- Halaman Tentang Aplikasi ---------------- */
 
-    public function test_halaman_tentang_dapat_diakses_semua_peran_dan_menampilkan_kredit(): void
+    public function test_halaman_masuk_memakai_merek_beranimasi_dan_kontak_admin(): void
     {
+        Pengaturan::simpan('kontak_admin', '0812-3456-7890');
+
         $this->get('/admin/login')
             ->assertOk()
-            ->assertSee('SMK PGRI 1 Ngawi')
-            ->assertSee('Rofikul Huda');
+            // Merek asli paket aset: mark DASA keadaan "wave", bukan gambar diam.
+            ->assertSee('dasa-merek-masuk', false)
+            ->assertSee('wisma-body-wave', false)
+            ->assertDontSee('dasa-lockup.svg', false)
+            ->assertSee('Bantuan akun')
+            ->assertSee('0812-3456-7890')
+            ->assertSee('tel:081234567890', false)
+            ->assertDontSee('masuk-wisma');
+
+        // Surel tidak dijadikan tautan telepon.
+        Pengaturan::simpan('kontak_admin', 'admin@desa.id');
+
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('admin@desa.id')
+            ->assertDontSee('tel:', false);
+    }
+
+    public function test_kontak_admin_diubah_dari_pengaturan_lalu_tampil_di_halaman_masuk(): void
+    {
+        $this->actingAs($this->admin);
+
+        Livewire::test(PengaturanDasawisma::class)
+            ->callAction('identitas', data: [
+                'nama_aplikasi' => 'Pendataan Dasawisma',
+                'nama_desa' => 'Grudo',
+                'kontak_admin' => '0812-3456-7890',
+            ])
+            ->assertHasNoActionErrors();
+
+        $this->assertSame('0812-3456-7890', Pengaturan::ambil('kontak_admin'));
+
+        auth()->logout();
+
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('0812-3456-7890')
+            ->assertSee('tel:081234567890', false);
+    }
+
+    public function test_halaman_tentang_dapat_diakses_semua_peran_dan_menampilkan_kredit(): void
+    {
+        // Halaman masuk tidak lagi memuat kredit pribadi/sekolah; yang tampil
+        // hanya bantuan akun agar tidak membingungkan kader.
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('Lupa kata sandi?', false)
+            ->assertSee('Hubungi admin desa')
+            ->assertDontSee('Rofikul Huda')
+            ->assertDontSee('Tugas Bakti Masyarakat');
 
         $pengurus = User::create([
             'name' => 'Pengurus PKK',

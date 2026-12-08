@@ -1277,12 +1277,6 @@ body {
 
 /* ---------- 8. Penyesuaian kecil pada komponen panel ---------- */
 
-.masuk-wisma {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 0.75rem;
-}
-
 .wisma-onboarding-wisma {
     flex: none;
 }

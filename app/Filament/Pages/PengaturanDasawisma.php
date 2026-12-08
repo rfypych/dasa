@@ -56,6 +56,7 @@ class PengaturanDasawisma extends Page
             'provinsi' => Pengaturan::ambil('provinsi', ''),
             'nama_ketua_pkk' => Pengaturan::ambil('nama_ketua_pkk', ''),
             'nama_kepala_desa' => Pengaturan::ambil('nama_kepala_desa', ''),
+            'kontak_admin' => Pengaturan::ambil('kontak_admin', ''),
         ];
     }
 
@@ -91,6 +92,11 @@ class PengaturanDasawisma extends Page
                     TextInput::make('provinsi')->label('Provinsi')->maxLength(100),
                     TextInput::make('nama_ketua_pkk')->label('Nama Ketua TP PKK')->maxLength(100),
                     TextInput::make('nama_kepala_desa')->label('Nama Kepala Desa')->maxLength(100),
+                    TextInput::make('kontak_admin')
+                        ->label('Kontak bantuan admin desa')
+                        ->maxLength(100)
+                        ->placeholder('Contoh: 0812-3456-7890')
+                        ->helperText('Tampil di halaman masuk. Nomor telepon dapat langsung ditekan; alamat surel ditampilkan sebagai teks.'),
                 ])
                 ->fillForm(fn (): array => $this->getIdentitas())
                 ->action(function (array $data): void {
