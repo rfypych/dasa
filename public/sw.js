@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dasa-static-v2';
+const CACHE_NAME = 'dasa-static-v3';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [
@@ -13,6 +13,9 @@ const PRECACHE_URLS = [
     '/css/filament-dasawisma-wisma.css',
     '/css/filament-dasawisma-komponen.css',
     '/js/wisma-panduan.js',
+    // Huruf halaman luring, supaya peringatan tetap terbaca tanpa jaringan.
+    '/fonts/atkinson-hyperlegible-400.woff2',
+    '/fonts/atkinson-hyperlegible-700.woff2',
 ];
 
 self.addEventListener('install', (event) => {
@@ -58,7 +61,9 @@ self.addEventListener('fetch', (event) => {
 
     const url = new URL(request.url);
 
-    if (url.origin !== self.location.origin || url.pathname.startsWith('/livewire/')) {
+    // Permintaan Livewire tidak boleh dilayani dari cache: isinya state formulir
+    // yang harus selalu datang dari server.
+    if (url.origin !== self.location.origin || url.pathname.indexOf('/livewire') !== -1) {
         return;
     }
 

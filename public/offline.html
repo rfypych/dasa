@@ -6,7 +6,24 @@
     <meta name="theme-color" content="#155DFC">
     <title>Sedang Luring — DASA</title>
     <style>
+        @font-face {
+            font-family: "Atkinson Hyperlegible";
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url("/fonts/atkinson-hyperlegible-400.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Atkinson Hyperlegible";
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url("/fonts/atkinson-hyperlegible-700.woff2") format("woff2");
+        }
+
         * { box-sizing: border-box; }
+
         body {
             margin: 0;
             min-height: 100vh;
@@ -16,37 +33,67 @@
             padding: 1.5rem;
             background: #f7f7f7;
             color: #0a0a0a;
-            font-family: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+            font-family: "Atkinson Hyperlegible", "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
         }
+
         .kartu {
-            width: min(24rem, 100%);
+            width: min(26rem, 100%);
             padding: 1.75rem 1.5rem;
             border-radius: 1rem;
             background: #ffffff;
             border: 1px solid #ebebeb;
             box-shadow: 0 4px 16px -4px rgb(0 0 0 / 0.08);
-            text-align: center;
         }
-        .ikon {
-            width: 4rem;
-            height: 4rem;
-            margin: 0 auto 1rem;
-            display: block;
+
+        .kepala {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
         }
+
+        .wisma {
+            flex: none;
+            width: 3rem;
+            height: 3rem;
+        }
+
+        .lencana {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
         h1 {
             margin: 0 0 0.5rem;
-            font-size: 1.125rem;
-            font-weight: 600;
-            line-height: 1.5rem;
-            letter-spacing: -0.015em;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.4;
         }
+
         p {
-            margin: 0 0 1.25rem;
-            color: #525252;
-            font-size: 0.875rem;
-            line-height: 1.375rem;
+            margin: 0 0 1rem;
+            color: #404040;
         }
+
+        .pengingat {
+            margin: 0 0 1.25rem;
+            padding: 0.75rem 0.875rem;
+            border-radius: 0.75rem;
+            background: #eff6ff;
+            color: #1447e6;
+            font-size: 0.9375rem;
+            font-weight: 600;
+        }
+
         button {
             width: 100%;
             min-height: 2.75rem;
@@ -57,19 +104,85 @@
             background-image: linear-gradient(180deg, #2b7fff 0%, #155dfc 100%);
             color: #ffffff;
             font: inherit;
-            font-size: 0.875rem;
-            font-weight: 500;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
             box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.18);
+        }
+
+        button:hover {
+            background-image: linear-gradient(180deg, #155dfc 0%, #1447e6 100%);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #155dfc;
+            outline-offset: 3px;
+        }
+
+        .catatan {
+            margin: 0.875rem 0 0;
+            color: #6b6b6b;
+            font-size: 0.9375rem;
         }
     </style>
 </head>
 <body>
     <main class="kartu">
-        <img class="ikon" src="/images/dasa-ikon.svg" alt="Ikon DASA">
-        <h1>Sambungan ke server terputus</h1>
-        <p>Pastikan ponsel terhubung ke jaringan Wi-Fi yang sama dan server DASA sedang berjalan.</p>
-        <button type="button" onclick="window.location.reload()">Muat ulang</button>
+        <div class="kepala">
+            <svg class="wisma" viewBox="0 0 48 48" role="img" aria-label="Wisma, maskot DASA">
+                <defs>
+                    <linearGradient id="luring-wisma" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#2b7fff" />
+                        <stop offset="1" stop-color="#155dfc" />
+                    </linearGradient>
+                </defs>
+
+                <path d="M26.7148 2.49092c-1.73 -0.75873 -3.6996 -0.75873 -5.4296 0C12.6768 6.26622 6.38984 12.007 3.75053 14.6767c-1.17411 1.1877 -1.8049 2.7444 -1.8996 4.3501C1.70849 21.442 1.5 25.8315 1.5 30.8425c0 3.6501 0.11061 6.9696 0.22565 9.4357 0.15228 3.2647 2.75613 5.8303 6.01574 5.9515 3.45871 0.1286 8.93031 0.2701 16.25861 0.2701 7.3283 0 12.7999 -0.1415 16.2586 -0.2701 3.2596 -0.1212 5.8635 -2.6868 6.0158 -5.9515 0.115 -2.4661 0.2256 -5.7856 0.2256 -9.4357 0 -5.011 -0.2085 -9.4005 -0.3509 -11.8157 -0.0947 -1.6057 -0.7255 -3.1624 -1.8996 -4.3501 -2.6393 -2.6697 -8.9263 -8.41048 -17.5347 -12.18578Z" fill="url(#luring-wisma)" />
+
+                <path d="M20.4,16.35 L21.02,16.41 L21.62,16.57 L22.18,16.84 L22.66,17.22 L23.06,17.69 L23.38,18.23 L23.65,18.78 L23.92,19.34 L24.19,19.9 L24.45,20.46 L24.72,21.02 L24.97,21.58 L25.22,22.15 L25.46,22.72 L25.7,23.3 L25.92,23.87 L26.08,24.47 L26.11,25.09 L25.99,25.7 L25.71,26.25 L25.31,26.71 L24.8,27.06 L24.22,27.28 L23.61,27.36 L22.99,27.31 L22.4,27.12 L21.87,26.81 L21.4,26.4 L21.04,25.9 L20.75,25.35 L20.51,24.78 L20.28,24.2 L20.03,23.63 L19.78,23.07 L19.53,22.5 L19.27,21.94 L19.01,21.38 L18.74,20.82 L18.45,20.27 L18.18,19.72 L17.96,19.14 L17.87,18.53 L17.97,17.91 L18.25,17.36 L18.67,16.91 L19.2,16.59 L19.79,16.41 Z" fill="#ffffff" stroke="#ffffff" stroke-width="0.5" stroke-linejoin="round" />
+                <path d="M29.97,14.52 L30.52,14.65 L31.04,14.88 L31.52,15.19 L31.96,15.55 L32.36,15.96 L32.7,16.41 L33.01,16.89 L33.29,17.39 L33.55,17.9 L33.81,18.4 L34.07,18.92 L34.31,19.43 L34.55,19.95 L34.78,20.47 L34.99,21.0 L35.2,21.53 L35.39,22.07 L35.58,22.61 L35.71,23.16 L35.75,23.73 L35.69,24.29 L35.47,24.82 L35.05,25.18 L34.49,25.28 L33.93,25.17 L33.42,24.91 L32.97,24.57 L32.57,24.16 L32.24,23.7 L31.97,23.19 L31.75,22.67 L31.55,22.14 L31.35,21.6 L31.14,21.07 L30.92,20.54 L30.7,20.02 L30.46,19.5 L30.22,18.98 L29.97,18.47 L29.71,17.97 L29.44,17.46 L29.16,16.97 L28.9,16.46 L28.72,15.92 L28.7,15.35 L28.92,14.84 L29.4,14.55 Z" fill="#ffffff" stroke="#ffffff" stroke-width="0.5" stroke-linejoin="round" />
+            </svg>
+
+            <div>
+                <span class="lencana">Luring</span>
+                <h1>Sambungan ke server terputus</h1>
+            </div>
+        </div>
+
+        <p>
+            Halaman ini belum dapat dibuka. Isian yang belum tersimpan tidak terkirim ke server,
+            jadi perlu ditulis ulang setelah sambungan pulih.
+        </p>
+
+        <p class="pengingat" role="status" id="status">
+            Wisma menunggu sampai sambungan kembali.
+        </p>
+
+        <button type="button" id="cobaLagi">Coba lagi</button>
+
+        <p class="catatan">
+            Periksa Wi-Fi atau kabel jaringan, lalu tekan Coba lagi. Halaman akan memuat ulang
+            sendiri begitu tersambung.
+        </p>
     </main>
+
+    <script>
+        (function () {
+            var status = document.getElementById('status');
+            var tombol = document.getElementById('cobaLagi');
+
+            function muatUlang() {
+                status.textContent = 'Menyambung ulang…';
+                window.location.reload();
+            }
+
+            tombol.addEventListener('click', muatUlang);
+
+            window.addEventListener('online', function () {
+                status.textContent = 'Koneksi kembali. Memuat ulang…';
+                window.setTimeout(muatUlang, 400);
+            });
+        })();
+    </script>
 </body>
 </html>
