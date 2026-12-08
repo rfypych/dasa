@@ -26,8 +26,10 @@ use App\Models\Periode;
 use App\Models\User;
 use App\Models\Wilayah;
 use App\Support\FormKeluarga;
+use App\Support\Panduan;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -169,6 +171,87 @@ class PanelDasawismaTest extends TestCase
         foreach (['/admin/wilayah', '/admin/pengguna', '/admin/ekspor', '/admin/pengaturan'] as $alamat) {
             $this->get($alamat)->assertForbidden();
         }
+    }
+
+    public function test_pendamping_wisma_tetap_tahu_halamannya_setelah_livewire_menggambar_ulang(): void
+    {
+        $permintaan = Request::create('/livewire-abc/update', 'POST', [
+            'components' => [[
+                'snapshot' => json_encode(['memo' => ['path' => 'admin/keluarga/create']]),
+            ]],
+        ]);
+
+        $this->app->instance('request', $permintaan);
+
+        $this->assertSame('filament.admin.resources.keluarga.create', Panduan::rutePanel());
+    }
+
+    public function test_pengingat_wisma_tampil_pada_setiap_langkah_formulir_keluarga(): void
+    {
+        $this->actingAs($this->kader);
+
+        $tangkapan = Livewire::test(CreateKeluarga::class);
+
+        foreach (Panduan::langkahFormulir('filament.admin.resources.keluarga.create', 'KADER') as $butir) {
+            $tangkapan->assertSee($butir['judul'])->assertSee($butir['isi']);
+        }
+    }
+
+    public function test_pendamping_wisma_hadir_di_setiap_halaman_panel(): void
+    {
+        $this->actingAs($this->admin);
+
+        foreach ([
+            '/admin',
+            '/admin/keluarga',
+            '/admin/keluarga/create',
+            '/admin/keluarga/' . $this->keluarga->id,
+            '/admin/keluarga/' . $this->keluarga->id . '/edit',
+            '/admin/peristiwa',
+            '/admin/peristiwa/create',
+            '/admin/wilayah',
+            '/admin/pengguna',
+            '/admin/rekap',
+            '/admin/ekspor',
+            '/admin/pengaturan',
+            '/admin/tentang',
+        ] as $alamat) {
+            $this->get($alamat)
+                ->assertOk()
+                ->assertSee('data-wisma-pendamping', false);
+        }
+    }
+
+    public function test_panduan_langkah_formulir_mengikuti_bagian_wizard(): void
+    {
+        $kader = Panduan::langkahFormulir('filament.admin.resources.keluarga.create', 'KADER');
+
+        $this->assertCount(5, $kader);
+        $this->assertSame(
+            ['Keluarga', 'Anggota', 'Rumah', 'Pekarangan', 'Peristiwa'],
+            array_column($kader, 'judul'),
+        );
+        $this->assertStringContainsString('sudah terpilih', $kader[0]['isi']);
+
+        $admin = Panduan::langkahFormulir('filament.admin.resources.keluarga.edit', 'ADMIN');
+        $this->assertCount(5, $admin);
+        $this->assertStringContainsString('Pilih kelompok Dasawisma', $admin[0]['isi']);
+
+        $this->assertSame([], Panduan::langkahFormulir('filament.admin.pages.rekap', 'KADER'));
+        $this->assertSame([], Panduan::langkahFormulir(null));
+    }
+
+    public function test_kader_langsung_mendapat_kelompok_dasawisma_pada_formulir_baru(): void
+    {
+        $this->actingAs($this->kader);
+
+        Livewire::test(CreateKeluarga::class)
+            ->assertSet('data.dasawisma_id', $this->dasawisma->id);
+
+        $this->actingAs($this->admin);
+
+        Livewire::test(CreateKeluarga::class)
+            ->assertSet('data.dasawisma_id', null);
     }
 
     /* ---------------- Masuk memakai nama pengguna ---------------- */

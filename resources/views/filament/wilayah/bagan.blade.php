@@ -73,7 +73,7 @@
                 <input
                     type="search"
                     class="pohon-cari-input"
-                    placeholder="Cari nama Dusun, RW, RT, atau Dasawisma di bagan..."
+                    placeholder="Cari nama wilayah..."
                     aria-label="Cari nama wilayah pada bagan struktur"
                     x-model="kataCari"
                     x-on:input.debounce.150ms="saringBagan()"

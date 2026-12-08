@@ -32,7 +32,7 @@ class RingkasanDasawisma extends StatsOverviewWidget
 
     protected static ?bool $isLazyLoaded = false;
 
-    protected int|array|null $columns = ['default' => 1, 'sm' => 2, 'lg' => 2, 'xl' => 3];
+    protected int|array|null $columns = ['default' => 2, 'sm' => 2, 'lg' => 3, 'xl' => 3];
 
     protected int|string|array $columnSpan = ['default' => 'full'];
 

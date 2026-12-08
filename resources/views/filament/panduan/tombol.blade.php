@@ -2,7 +2,8 @@
     use Filament\Support\Icons\Heroicon;
 
     $peran = auth()->user()?->peran ?? 'KADER';
-    $panduan = \App\Support\Panduan::untuk(request()->route()?->getName(), $peran);
+    $rute = \App\Support\Panduan::rutePanel();
+    $panduan = \App\Support\Panduan::untuk($rute, $peran);
     $kunciSambutan = \App\Support\Panduan::onboardingUntuk($peran)['kunci'];
     $langkah = $panduan['langkah_interaktif'] ?? [];
 @endphp
@@ -17,7 +18,7 @@
         >
             <x-slot name="trigger">
                 <button type="button" class="wisma-hint-trigger">
-                    <x-wisma ukuran="26" keadaan="idle" />
+                    <x-wisma ukuran="20" keadaan="idle" />
                     <span>Panduan</span>
                 </button>
             </x-slot>
@@ -70,5 +71,9 @@
         'langkah' => $langkah,
         'peran' => $peran,
         'kunci' => $kunciSambutan,
+        'halaman' => [
+            'judul' => $panduan['judul'],
+            'awalan' => $panduan['butir'][0] ?? '',
+        ],
     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
 @endif

@@ -18,7 +18,7 @@ class PeristiwasTable
         return $table
             ->stackedOnMobile()
             ->defaultSort('tanggal', 'desc')
-            ->searchPlaceholder('Cari nama keluarga, bayi, atau keterangan')
+            ->searchPlaceholder('Cari keluarga / keterangan')
             ->columns([
                 TextColumn::make('tanggal')
                     ->label('Tanggal')

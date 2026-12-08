@@ -60,10 +60,25 @@ class FasilitasRumahChart extends ChartWidget
                 [
                     'label' => 'Keluarga',
                     'data' => array_values($kategori),
-                    'backgroundColor' => '#155dfc',
-                    'borderRadius' => 4,
+                    'backgroundColor' => [
+                        '#9ae600',
+                        '#2b7fff',
+                        '#00d5be',
+                        '#c27aff',
+                        '#fb64b6',
+                        '#fcc800',
+                    ],
+                    'hoverBackgroundColor' => [
+                        '#7ccf00',
+                        '#155dfc',
+                        '#00bba7',
+                        '#ad46ff',
+                        '#f6339a',
+                        '#f0b100',
+                    ],
+                    'borderRadius' => 6,
                     'borderSkipped' => false,
-                    'maxBarThickness' => 20,
+                    'maxBarThickness' => 18,
                     'barPercentage' => 0.82,
                     'categoryPercentage' => 0.78,
                 ],
@@ -76,35 +91,35 @@ class FasilitasRumahChart extends ChartWidget
     {
         return [
             'indexAxis' => 'y',
-            'font' => ['family' => 'Atkinson Hyperlegible, sans-serif'],
+            'font' => ['family' => "'Inter Variable', 'Inter', sans-serif"],
             'plugins' => [
                 'legend' => [
                     'display' => false,
                 ],
                 'tooltip' => [
-                    'backgroundColor' => '#171717',
+                    'backgroundColor' => '#0a0a0a',
                     'titleColor' => '#ffffff',
-                    'bodyColor' => '#e5e5e5',
+                    'bodyColor' => '#ebebeb',
                     'padding' => 10,
-                    'cornerRadius' => 8,
-                    'titleFont' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
-                    'bodyFont' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
+                    'cornerRadius' => 10,
+                    'titleFont' => ['size' => 13, 'weight' => '600', 'family' => "'Inter Variable', 'Inter', sans-serif"],
+                    'bodyFont' => ['size' => 13, 'family' => "'Inter Variable', 'Inter', sans-serif"],
                 ],
             ],
             'scales' => [
                 'x' => [
                     'beginAtZero' => true,
                     'grid' => [
-                        'color' => 'rgba(23, 23, 23, 0.06)',
+                        'color' => 'rgba(10, 10, 10, 0.05)',
                         'drawTicks' => false,
                     ],
                     'border' => ['display' => false],
                     'ticks' => [
                         'precision' => 0,
-                        'color' => '#737373',
+                        'color' => '#a3a3a3',
                         'padding' => 8,
                         'maxTicksLimit' => 6,
-                        'font' => ['size' => 13, 'family' => 'Atkinson Hyperlegible, sans-serif'],
+                        'font' => ['size' => 12, 'family' => "'Inter Variable', 'Inter', sans-serif"],
                     ],
                 ],
                 'y' => [
@@ -117,12 +132,12 @@ class FasilitasRumahChart extends ChartWidget
                         // label kategori bila ruangnya sempit, dan batang tanpa
                         // label tidak bisa dibaca.
                         'autoSkip' => false,
-                        'color' => '#525252',
+                        'color' => '#737373',
                         'padding' => 8,
                         'font' => [
                             'size' => 13,
                             'weight' => '500',
-                            'family' => 'Atkinson Hyperlegible, sans-serif',
+                            'family' => "'Inter Variable', 'Inter', sans-serif",
                         ],
                     ],
                 ],

@@ -43,6 +43,10 @@ Thumbs.db
 # Salinan sumber komponen acuan untuk perbandingan lokal, bukan bagian aplikasi.
 /docs/komponen-acuan/
 
+# Paket aset sumber (maskot, logo, tangkapan layar) untuk pembuatan aset publik.
+# Berkas turunannya sudah disimpan di public/, jadi sumbernya tidak diunggah.
+/docs/dasa-asset-pack/
+
 # Alat dan runtime lokal yang tidak diperlukan di repositori.
 /php/
 /composer.phar

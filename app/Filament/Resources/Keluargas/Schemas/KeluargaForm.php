@@ -7,6 +7,7 @@ use App\Models\Keluarga;
 use App\Models\Peristiwa;
 use App\Models\Wilayah;
 use App\Support\KelengkapanKeluarga;
+use App\Support\Panduan;
 use App\Support\Pilihan;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
@@ -74,12 +75,19 @@ class KeluargaForm
             ->icon(Heroicon::OutlinedHome)
             ->columns(2)
             ->schema([
+                static::wismaLangkah(0),
+
                 Select::make('dasawisma_id')
                     ->label('Kelompok Dasawisma')
                     ->options(fn (): array => static::pilihanDasawisma())
                     ->searchable()
                     ->preload()
                     ->required()
+                    // Kader hanya membina satu kelompok, jadi pilihannya sudah
+                    // terisi agar mereka tidak perlu memilih ulang setiap kali.
+                    ->default(fn (): ?int => auth()->user()?->adalahKader()
+                        ? auth()->user()?->dasawisma_id
+                        : null)
                     ->helperText('Pilih kelompok Dasawisma tempat keluarga ini didata.'),
 
                 TextInput::make('no_kk')
@@ -125,6 +133,8 @@ class KeluargaForm
             ->description('Bagian B dan C')
             ->icon(Heroicon::OutlinedUsers)
             ->schema([
+                static::wismaLangkah(1),
+
                 Repeater::make('anggota')
                     ->label('Anggota keluarga')
                     ->addActionLabel('Tambah anggota keluarga')
@@ -295,6 +305,8 @@ class KeluargaForm
             ->icon(Heroicon::OutlinedBuildingOffice2)
             ->columns(2)
             ->schema([
+                static::wismaLangkah(2),
+
                 Select::make('makanan_pokok')
                     ->label('Makanan pokok sehari-hari')
                     ->options(Pilihan::opsi(Pilihan::makananPokok())),
@@ -344,6 +356,8 @@ class KeluargaForm
             ->description('Bagian F dan G')
             ->icon(Heroicon::OutlinedSparkles)
             ->schema([
+                static::wismaLangkah(3),
+
                 Repeater::make('hatinya')
                     ->label('Hatinya PKK')
                     ->defaultItems(0)
@@ -398,6 +412,8 @@ class KeluargaForm
             ->description('Bagian H')
             ->icon(Heroicon::OutlinedHeart)
             ->schema([
+                static::wismaLangkah(4),
+
                 Repeater::make('peristiwa')
                     ->label('Peristiwa keluarga')
                     ->defaultItems(0)
@@ -480,6 +496,28 @@ class KeluargaForm
                     ])
                     ->columnSpanFull(),
             ]);
+    }
+
+    /**
+     * Pengingat Wisma pada satu langkah wizard.
+     *
+     * Teks diambil dari App\Support\Panduan agar panduan halaman dan pengingat
+     * langkah tidak pernah berbeda. Dirender sebagai komponen di dalam Step
+     * supaya tetap tampil setelah pengguna berpindah langkah.
+     */
+    private static function wismaLangkah(int $indeks): KomponenView
+    {
+        $daftar = Panduan::langkahKeluarga(auth()->user()?->peran);
+        $butir = $daftar[$indeks] ?? ['judul' => '', 'isi' => ''];
+
+        return KomponenView::make('filament.keluarga.wisma-langkah')
+            ->viewData([
+                'nomor' => $indeks + 1,
+                'total' => count($daftar) ?: 5,
+                'judul' => $butir['judul'],
+                'isi' => $butir['isi'],
+            ])
+            ->columnSpanFull();
     }
 
     /** @return array<int|string, string> */

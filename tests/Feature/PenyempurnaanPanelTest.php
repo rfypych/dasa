@@ -294,6 +294,37 @@ class PenyempurnaanPanelTest extends TestCase
         $this->assertSame('Dasbor Admin Desa', Panduan::untuk('filament.admin.pages.dashboard')['judul']);
     }
 
+    public function test_panduan_dan_onboarding_disesuaikan_untuk_semua_peran(): void
+    {
+        foreach (['ADMIN', 'PENGURUS', 'KADER'] as $peran) {
+            $onboarding = Panduan::onboardingUntuk($peran);
+            $this->assertSame($peran, $onboarding['peran']);
+            $this->assertNotEmpty($onboarding['langkah_interaktif']);
+        }
+
+        // Kader mendapat panduan khusus kelompok, tanpa tombol arsip dan formulir peristiwa tetap terpandu.
+        $kaderKeluargaView = Panduan::untuk('filament.admin.resources.keluarga.view', 'KADER');
+        $this->assertNotNull($kaderKeluargaView);
+        $this->assertStringNotContainsString('Arsipkan', implode(' ', $kaderKeluargaView['butir']));
+
+        $peristiwaBuat = Panduan::untuk('filament.admin.resources.peristiwa.create', 'KADER');
+        $this->assertSame('Mencatat peristiwa baru', $peristiwaBuat['judul']);
+        $this->assertNotEmpty($peristiwaBuat['langkah_interaktif']);
+
+        // Pengurus PKK di Wilayah mendapat panduan pemantauan baca-saja tanpa + Tambah bawahan.
+        $pengurusWilayah = Panduan::untuk('filament.admin.resources.wilayah.index', 'PENGURUS');
+        $this->assertSame('Memantau bagan wilayah binaan', $pengurusWilayah['judul']);
+        $this->assertStringNotContainsString('+ Tambah bawahan', implode(' ', $pengurusWilayah['butir']));
+
+        // Rekap & Ekspor memakai selector DOM nyata (.rekap-pemilih dan .fi-header-actions-ctn).
+        $rekapKader = Panduan::untuk('filament.admin.pages.rekap', 'KADER');
+        $this->assertSame('Membaca rekap kelompok Dasawisma', $rekapKader['judul']);
+        $this->assertSame('.rekap-pemilih', $rekapKader['langkah_interaktif'][0]['selector']);
+
+        $eksporPengurus = Panduan::untuk('filament.admin.pages.ekspor', 'PENGURUS');
+        $this->assertSame('.fi-header-actions-ctn > .fi-ac, .fi-header-actions', $eksporPengurus['langkah_interaktif'][1]['selector']);
+    }
+
     /* ---------------- Lencana keadaan periode ---------------- */
 
     public function test_periode_memakai_label_keadaan_bahasa_indonesia(): void
@@ -359,5 +390,86 @@ class PenyempurnaanPanelTest extends TestCase
         $this->get('/admin/ekspor')
             ->assertOk()
             ->assertSee('Unduh Workbook (.xlsx)');
+    }
+
+    /* ---------------- Dukungan PWA di panel ---------------- */
+
+    public function test_panel_menyajikan_metadata_manifest_dan_registrasi_pwa(): void
+    {
+        $this->actingAs($this->admin);
+
+        $this->get('/admin')
+            ->assertOk()
+            ->assertSee('/site.webmanifest', false)
+            ->assertSee('/images/dasa-ikon-180.png', false)
+            ->assertSee('#155DFC', false)
+            ->assertSee('/sw.js', false);
+
+        $this->assertFileExists(public_path('favicon.ico'));
+        $this->assertGreaterThan(0, filesize(public_path('favicon.ico')));
+        $this->assertFileExists(public_path('site.webmanifest'));
+        $this->assertFileExists(public_path('sw.js'));
+        $this->assertFileExists(public_path('offline.html'));
+        $this->assertFileExists(public_path('images/dasa-ikon-192.png'));
+        $this->assertFileExists(public_path('images/dasa-ikon-512.png'));
+        $this->assertFileExists(public_path('images/dasa-ikon-maskable-512.png'));
+    }
+
+    /* ---------------- Halaman Tentang Aplikasi ---------------- */
+
+    public function test_halaman_tentang_dapat_diakses_semua_peran_dan_menampilkan_kredit(): void
+    {
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('SMK PGRI 1 Ngawi')
+            ->assertSee('Rofikul Huda');
+
+        $pengurus = User::create([
+            'name' => 'Pengurus PKK',
+            'username' => 'pengurus.tentang',
+            'email' => null,
+            'password' => Hash::make('rahasia123'),
+            'peran' => 'PENGURUS',
+            'wilayah_id' => $this->dusun->id,
+        ]);
+
+        $kader = User::create([
+            'name' => 'Kader Melati',
+            'username' => 'kader.tentang',
+            'email' => null,
+            'password' => Hash::make('rahasia123'),
+            'peran' => 'KADER',
+            'dasawisma_id' => $this->dasawisma->id,
+        ]);
+
+        foreach ([$this->admin, $pengurus, $kader] as $pengguna) {
+            $this->flushSession();
+            $this->actingAs($pengguna);
+
+            $this->get('/admin')
+                ->assertOk()
+                ->assertSee('Tentang DASA')
+                ->assertSee('/admin/tentang', false);
+
+            $this->get('/admin/tentang')
+                ->assertOk()
+                ->assertSee('DASA')
+                ->assertSee('Wisma')
+                ->assertSee('SMK PGRI 1 Ngawi')
+                ->assertSee('Tugas Bakti Masyarakat')
+                ->assertSee('2026/2027')
+                ->assertSee('Desa Grudo')
+                ->assertSee('Slamet Yulianto')
+                ->assertSee('Slamet Rizky')
+                ->assertDontSee('Pak Slamet Rizky')
+                ->assertDontSee('Versi 1.0')
+                ->assertDontSee('Workbook Resmi 31 Sheet TP PKK')
+                ->assertDontSee('Siap Luring &amp; PWA Mobile', false)
+                ->assertDontSee('Panduan Interaktif Wisma')
+                ->assertDontSee('—')
+                ->assertSee('Rofikul Huda')
+                ->assertSee('0xrphy@gmail.com')
+                ->assertSee('github.com/rfypych');
+        }
     }
 }

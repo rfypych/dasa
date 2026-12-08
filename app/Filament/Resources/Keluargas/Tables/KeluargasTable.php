@@ -21,7 +21,7 @@ class KeluargasTable
         return $table
             ->stackedOnMobile()
             ->defaultSort('nama_kepala')
-            ->searchPlaceholder('Cari nama kepala keluarga atau nomor KK')
+            ->searchPlaceholder('Cari nama atau no. KK')
             ->columns([
                 TextColumn::make('nama_kepala')
                     ->label('Kepala keluarga')

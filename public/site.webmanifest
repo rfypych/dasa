@@ -1,0 +1,39 @@
+{
+    "id": "/admin",
+    "name": "DASA — Aplikasi Pendataan Dasawisma",
+    "short_name": "DASA",
+    "description": "Aplikasi Pendataan Dasawisma untuk kader dan pengurus TP PKK desa.",
+    "start_url": "/admin",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#FFFFFF",
+    "theme_color": "#155DFC",
+    "lang": "id",
+    "icons": [
+        {
+            "src": "/images/dasa-ikon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/dasa-ikon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/dasa-ikon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "/images/dasa-ikon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}
