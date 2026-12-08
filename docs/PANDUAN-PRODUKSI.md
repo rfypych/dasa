@@ -83,6 +83,10 @@ Tambahkan cron agar penjadwal berjalan tiap menit:
 * * * * * cd /var/www/dasawisma && php artisan schedule:run >> /dev/null 2>&1
 ```
 
+Di Windows, buat tugas Task Scheduler yang menjalankan
+`php artisan schedule:work` saat komputer dinyalakan. Tanpa cron atau tugas
+tersebut, cadangan otomatis tidak pernah dibuat.
+
 Penjadwal membuat cadangan harian pukul 23.30 ke `storage/app/cadangan`
 (berkas `dasa-cadangan-*.sql`) dan menghapus cadangan lebih tua dari 14 hari.
 Berkas ditulis langsung dari koneksi aplikasi, jadi tidak perlu biner
