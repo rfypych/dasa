@@ -147,7 +147,6 @@ class Panduan
         ];
     }
 
-
     /**
      * Judul dan butir panduan per halaman, disesuaikan dengan peran pengguna.
      *
