@@ -109,20 +109,6 @@ class Panduan
     }
 
     /**
-     * Panduan singkat Wisma untuk setiap langkah pada satu rute formulir.
-     *
-     * @return array<int, array{judul: string, isi: string}>
-     */
-    public static function langkahFormulir(?string $rute, ?string $peran = null): array
-    {
-        $ruteFormulirKeluarga = is_string($rute) && (
-            str_ends_with($rute, '.keluarga.create') || str_ends_with($rute, '.keluarga.edit')
-        );
-
-        return $ruteFormulirKeluarga ? static::langkahKeluarga($peran) : [];
-    }
-
-    /**
      * Panduan singkat Wisma untuk setiap langkah formulir keluarga.
      *
      * Formulir keluarga memakai daftar ini langsung, tanpa membaca rute,

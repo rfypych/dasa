@@ -192,7 +192,7 @@ class PanelDasawismaTest extends TestCase
 
         $tangkapan = Livewire::test(CreateKeluarga::class);
 
-        foreach (Panduan::langkahFormulir('filament.admin.resources.keluarga.create', 'KADER') as $butir) {
+        foreach (Panduan::langkahKeluarga('KADER') as $butir) {
             $tangkapan->assertSee($butir['judul'])->assertSee($butir['isi']);
         }
     }
@@ -222,9 +222,9 @@ class PanelDasawismaTest extends TestCase
         }
     }
 
-    public function test_panduan_langkah_formulir_mengikuti_bagian_wizard(): void
+    public function test_panduan_langkah_keluarga_mengikuti_bagian_wizard(): void
     {
-        $kader = Panduan::langkahFormulir('filament.admin.resources.keluarga.create', 'KADER');
+        $kader = Panduan::langkahKeluarga('KADER');
 
         $this->assertCount(5, $kader);
         $this->assertSame(
@@ -233,12 +233,9 @@ class PanelDasawismaTest extends TestCase
         );
         $this->assertStringContainsString('sudah terpilih', $kader[0]['isi']);
 
-        $admin = Panduan::langkahFormulir('filament.admin.resources.keluarga.edit', 'ADMIN');
+        $admin = Panduan::langkahKeluarga('ADMIN');
         $this->assertCount(5, $admin);
         $this->assertStringContainsString('Pilih kelompok Dasawisma', $admin[0]['isi']);
-
-        $this->assertSame([], Panduan::langkahFormulir('filament.admin.pages.rekap', 'KADER'));
-        $this->assertSame([], Panduan::langkahFormulir(null));
     }
 
     public function test_kader_langsung_mendapat_kelompok_dasawisma_pada_formulir_baru(): void
