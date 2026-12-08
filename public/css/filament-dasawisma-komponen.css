@@ -1789,31 +1789,10 @@ input[type="checkbox"].fi-checkbox-input:focus-visible {
 /* ---------- 13b. Halaman masuk: logo, kaki kontak, dan ponsel ---------- */
 
 /*
- * Merek halaman masuk: mark DASA beranimasi dari paket aset (komponen
- * Wisma keadaan "wave") plus wordmark. Gerak mark sudah diatur paket dan
- * berhenti sendiri saat pengguna memilih kurangi gerak, jadi CSS di sini
- * hanya mengatur susunan, bukan menambah animasi baru.
+ * Halaman masuk memakai logo panel: ikon DASA dari CSS (::before) plus
+ * wordmark "DASA". Tidak ada gambar logo terpisah agar tidak ada animasi
+ * tambahan di halaman masuk.
  */
-.fi-simple-header .fi-logo:has(.dasa-merek-masuk)::before {
-    content: none;
-}
-
-.dasa-merek-masuk {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    height: 100%;
-}
-
-.dasa-merek-masuk-teks {
-    font-family: "Atkinson Hyperlegible", "Inter", ui-sans-serif, system-ui, sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: 1;
-    color: #1e1c19;
-}
-
 .masuk-kaki {
     margin: 1rem 0 0;
     text-align: center;

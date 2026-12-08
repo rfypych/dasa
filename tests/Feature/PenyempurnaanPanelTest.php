@@ -418,16 +418,18 @@ class PenyempurnaanPanelTest extends TestCase
 
     /* ---------------- Halaman Tentang Aplikasi ---------------- */
 
-    public function test_halaman_masuk_memakai_merek_beranimasi_dan_kontak_admin(): void
+    public function test_halaman_masuk_memakai_logo_dasa_dan_kontak_admin(): void
     {
         Pengaturan::simpan('kontak_admin', '0812-3456-7890');
 
         $this->get('/admin/login')
             ->assertOk()
-            // Merek asli paket aset: mark DASA keadaan "wave", bukan gambar diam.
-            ->assertSee('dasa-merek-masuk', false)
-            ->assertSee('wisma-body-wave', false)
-            ->assertDontSee('dasa-lockup.svg', false)
+            // Logo kembali ke merek panel: ikon dari CSS + teks "DASA",
+            // tanpa gambar logo terpisah dan tanpa maskot di halaman masuk.
+            ->assertSee('fi-logo', false)
+            ->assertSee('DASA')
+            ->assertDontSee('dasa-merek-masuk', false)
+            ->assertDontSee('wisma-svg', false)
             ->assertSee('Bantuan akun')
             ->assertSee('0812-3456-7890')
             ->assertSee('tel:081234567890', false)
