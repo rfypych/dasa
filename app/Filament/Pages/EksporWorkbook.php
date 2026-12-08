@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Models\Keluarga;
 use App\Models\Riwayat;
 use App\Models\Wilayah;
 use App\Services\EksporWorkbookService;
@@ -11,6 +12,8 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Collection;
 
@@ -58,6 +61,26 @@ class EksporWorkbook extends Page
         return $query->orderBy('nama')->get();
     }
 
+    /**
+     * Keluarga terdata pada satu kelompok Dasawisma, dipakai untuk mengisi
+     * lembar formulir per keluarga di dalam workbook.
+     *
+     * @return array<int, string>
+     */
+    public function getDaftarKeluarga(?int $dasawismaId): array
+    {
+        if (! $dasawismaId || ! auth()->user()?->bolehMelihatDasawisma($dasawismaId)) {
+            return [];
+        }
+
+        return Keluarga::query()
+            ->where('dasawisma_id', $dasawismaId)
+            ->where('status_data', 'TERDATA')
+            ->orderBy('nama_kepala')
+            ->pluck('nama_kepala', 'id')
+            ->all();
+    }
+
     protected function getHeaderActions(): array
     {
         return [
@@ -72,7 +95,16 @@ class EksporWorkbook extends Page
                             ->all())
                         ->searchable()
                         ->required()
+                        ->live()
+                        ->afterStateUpdated(fn (Set $set) => $set('keluarga_id', null))
                         ->helperText('Satu workbook berisi satu kelompok Dasawisma beserta rekap jenjang di atasnya.'),
+
+                    Select::make('keluarga_id')
+                        ->label('Keluarga untuk lembar formulir (opsional)')
+                        ->options(fn (Get $get): array => $this->getDaftarKeluarga($get('wilayah_id')))
+                        ->searchable()
+                        ->placeholder('Keluarga pertama menurut abjad')
+                        ->helperText('Enam lembar formulir berisi satu keluarga. Rekap tetap memuat seluruh kelompok. Kosongkan untuk memakai keluarga pertama menurut abjad.'),
 
                     DatePicker::make('tanggal')
                         ->label('Tanggal acuan rekap')
@@ -105,25 +137,49 @@ class EksporWorkbook extends Page
                         return null;
                     }
 
+                    $keluarga = null;
+
+                    if (filled($data['keluarga_id'] ?? null)) {
+                        $keluarga = Keluarga::find($data['keluarga_id']);
+
+                        if (! $keluarga
+                            || (int) $keluarga->dasawisma_id !== (int) $wilayah->id
+                            || $keluarga->status_data !== 'TERDATA') {
+                            Notification::make()
+                                ->danger()
+                                ->title('Keluarga tidak sesuai')
+                                ->body('Pilih keluarga terdata yang berada di kelompok Dasawisma yang sama.')
+                                ->send();
+
+                            return null;
+                        }
+                    }
+
                     $acuan = Carbon::parse($data['tanggal']);
-                    $berkas = app(EksporWorkbookService::class)->buatWorkbook($wilayah, $acuan);
+                    $berkas = app(EksporWorkbookService::class)->buatWorkbook($wilayah, $acuan, $keluarga);
 
                     Riwayat::catat(
                         'Unduh workbook Excel',
                         'ekspor',
                         $wilayah->id,
-                        $wilayah->namaLengkap() . ' per ' . $acuan->format('d-m-Y')
+                        $wilayah->namaLengkap()
+                            .' per '.$acuan->format('d-m-Y')
+                            .($keluarga ? ' · formulir: '.$keluarga->nama_kepala : '')
                     );
 
                     Notification::make()
                         ->success()
                         ->title('Workbook sedang diunduh')
-                        ->body($wilayah->namaLengkap() . ' per ' . $acuan->format('d/m/Y'))
+                        ->body(
+                            $wilayah->namaLengkap()
+                            .' per '.$acuan->format('d/m/Y')
+                            .($keluarga ? ' · formulir '.$keluarga->nama_kepala : '')
+                        )
                         ->send();
 
                     return response()->download(
                         $berkas,
-                        'workbook-dasawisma-' . str($wilayah->nama)->slug('-') . '-' . $acuan->format('Y-m-d') . '.xlsx'
+                        'workbook-dasawisma-'.str($wilayah->nama)->slug('-').'-'.$acuan->format('Y-m-d').'.xlsx'
                     )->deleteFileAfterSend(true);
                 }),
         ];

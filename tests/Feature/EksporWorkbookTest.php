@@ -453,4 +453,130 @@ class EksporWorkbookTest extends TestCase
             ->assertNotified()
             ->assertFileDownloaded('workbook-dasawisma-melati-' . now()->format('Y-m-d') . '.xlsx');
     }
+
+    public function test_pilihan_keluarga_menentukan_isi_enam_lembar_formulir(): void
+    {
+        [$dasawisma] = $this->buatDasawisma();
+
+        // Nama pertama sengaja berawalan A dan yang kedua S, sehingga keluarga
+        // bawaan (pertama menurut abjad) berbeda dari keluarga yang dipilih.
+        $bawaan = Keluarga::create([
+            'dasawisma_id' => $dasawisma->id,
+            'no_kk' => '3521091234560011',
+            'nama_kepala' => 'Ahmad Fauzi',
+            'jumlah_kk' => 1,
+            'status_data' => 'TERDATA',
+        ]);
+        Anggota::create([
+            'keluarga_id' => $bawaan->id,
+            'urutan' => 0,
+            'nama' => 'Ahmad Fauzi',
+            'jenis_kelamin' => 'L',
+            'tanggal_lahir' => '1980-01-01',
+            'status_dalam_keluarga' => 'Kepala Keluarga',
+        ]);
+
+        $pilihan = Keluarga::create([
+            'dasawisma_id' => $dasawisma->id,
+            'no_kk' => '3521091234560012',
+            'nama_kepala' => 'Siti Aminah',
+            'jumlah_kk' => 1,
+            'status_data' => 'TERDATA',
+        ]);
+        Anggota::create([
+            'keluarga_id' => $pilihan->id,
+            'urutan' => 0,
+            'nama' => 'Siti Aminah',
+            'jenis_kelamin' => 'P',
+            'tanggal_lahir' => '1982-02-02',
+            'status_dalam_keluarga' => 'Kepala Keluarga',
+        ]);
+
+        $this->actingAs($this->adminDesa());
+
+        $komponen = \Livewire\Livewire::test(\App\Filament\Pages\EksporWorkbook::class)
+            ->callAction('unduh', data: [
+                'wilayah_id' => $dasawisma->id,
+                'keluarga_id' => $pilihan->id,
+                'tanggal' => now()->toDateString(),
+            ]);
+
+        $komponen->assertNotified()->assertFileDownloaded();
+
+        $berkas = tempnam(sys_get_temp_dir(), 'uji-pilihan-keluarga-').'.xlsx';
+        file_put_contents(
+            $berkas,
+            base64_decode(data_get($komponen->effects, 'download.content'))
+        );
+
+        try {
+            $hasil = IOFactory::load($berkas);
+            $dataWarga = $hasil->getSheetByName('data warga ');
+            $dataKeluarga = $hasil->getSheetByName('data keluarga');
+
+            $this->assertStringContainsString('Siti Aminah', (string) $dataWarga->getCell('B6')->getValue());
+            $this->assertStringNotContainsString('Ahmad Fauzi', (string) $dataWarga->getCell('B6')->getValue());
+            $this->assertStringContainsString('Siti Aminah', (string) $dataKeluarga->getCell('D11')->getValue());
+        } finally {
+            @unlink($berkas);
+        }
+    }
+
+    public function test_keluarga_dari_kelompok_dasawisma_lain_ditolak(): void
+    {
+        [$dasawisma] = $this->buatDasawisma();
+        $dasawismaLain = Wilayah::create([
+            'induk_id' => $dasawisma->induk_id,
+            'tingkat' => 'DASAWISMA',
+            'nama' => 'Kenanga',
+        ]);
+
+        $keluargaLain = Keluarga::create([
+            'dasawisma_id' => $dasawismaLain->id,
+            'no_kk' => '3521091234560099',
+            'nama_kepala' => 'Warga Lain',
+            'jumlah_kk' => 1,
+            'status_data' => 'TERDATA',
+        ]);
+
+        $this->actingAs($this->adminDesa());
+
+        // Daftar pilihan keluarga hanya memuat keluarga pada kelompok yang
+        // dipilih, jadi nilai dari kelompok lain ditolak sebelum workbook dibuat.
+        \Livewire\Livewire::test(\App\Filament\Pages\EksporWorkbook::class)
+            ->callAction('unduh', data: [
+                'wilayah_id' => $dasawisma->id,
+                'keluarga_id' => $keluargaLain->id,
+                'tanggal' => now()->toDateString(),
+            ])
+            ->assertHasFormErrors(['keluarga_id'])
+            ->assertNoFileDownloaded();
+    }
+
+    /** @return array{0: Wilayah} */
+    private function buatDasawisma(): array
+    {
+        $desa = Wilayah::create(['tingkat' => 'DESA', 'nama' => 'Grudo']);
+        $dusun = Wilayah::create(['induk_id' => $desa->id, 'tingkat' => 'DUSUN', 'nama' => 'Krajan']);
+        $rw = Wilayah::create(['induk_id' => $dusun->id, 'tingkat' => 'RW', 'nama' => '01']);
+        $rt = Wilayah::create(['induk_id' => $rw->id, 'tingkat' => 'RT', 'nama' => '01']);
+
+        return [Wilayah::create([
+            'induk_id' => $rt->id,
+            'tingkat' => 'DASAWISMA',
+            'nama' => 'Melati',
+        ])];
+    }
+
+    private function adminDesa(): \App\Models\User
+    {
+        return \App\Models\User::create([
+            'name' => 'Admin Desa',
+            'username' => 'admin',
+            'email' => null,
+            'password' => \Illuminate\Support\Facades\Hash::make('rahasia123'),
+            'peran' => 'ADMIN',
+            'dasawisma_id' => null,
+        ]);
+    }
 }

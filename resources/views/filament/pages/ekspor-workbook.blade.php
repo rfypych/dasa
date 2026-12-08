@@ -10,7 +10,8 @@
             </p>
 
             <ul>
-                <li>Sheet formulir memuat satu keluarga; rekap memuat kelompok dan jenjang di atasnya.</li>
+                <li>Enam lembar formulir berisi <strong>satu keluarga</strong>; rekap memuat seluruh kelompok dan jenjang di atasnya.</li>
+                <li>Keluarga untuk lembar formulir dipilih saat mengunduh. Bila dikosongkan, dipakai keluarga terdata pertama menurut abjad.</li>
                 <li>Angka balita, wanita usia subur, lanjut usia, dan ibu hamil dihitung menurut tanggal acuan.</li>
                 <li>Baris JUMLAH pada templat selalu berisi total seluruh cakupan, bukan hanya baris yang tampil.</li>
             </ul>
