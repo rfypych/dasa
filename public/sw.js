@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dasa-static-v3';
+const CACHE_NAME = 'dasa-static-v4';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [
@@ -12,6 +12,8 @@ const PRECACHE_URLS = [
     '/css/filament-dasawisma.css',
     '/css/filament-dasawisma-wisma.css',
     '/css/filament-dasawisma-komponen.css',
+    // Lembar gaya halaman status, dipakai halaman luring.
+    '/css/dasa-status.css',
     '/js/wisma-panduan.js',
     // Huruf halaman luring, supaya peringatan tetap terbaca tanpa jaringan.
     '/fonts/atkinson-hyperlegible-400.woff2',

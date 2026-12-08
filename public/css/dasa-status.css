@@ -1,0 +1,307 @@
+/*
+ * Lembar gaya halaman status DASA: galat (403/404/419/429/500/503) dan
+ * halaman luring. Dipakai tanpa panel, tanpa sesi, dan tanpa basis data,
+ * jadi berkas ini hanya berisi token visual + tata letak.
+ *
+ * Sumber warna dan huruf sama dengan panel: kanvas #f7f7f7, kartu putih,
+ * tinta #1e1c19, biru #155dfc, Atkinson Hyperlegible.
+ */
+
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/atkinson-hyperlegible-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/atkinson-hyperlegible-700.woff2") format("woff2");
+}
+
+:root {
+    --dasa-latar: #f7f7f7;
+    --dasa-kartu: #ffffff;
+    --dasa-garis: #ebebeb;
+    --dasa-garis-kuat: #d4d4d4;
+    --dasa-ink: #1e1c19;
+    --dasa-teks: #404040;
+    --dasa-lembut: #6b6b6b;
+    --dasa-biru: #155dfc;
+    --dasa-biru-atas: #2b7fff;
+    --dasa-biru-tua: #1447e6;
+    --dasa-radius: 1rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    background: var(--dasa-latar);
+    color: var(--dasa-ink);
+    font-family: "Atkinson Hyperlegible", "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Tautan lompat ke isi: tersembunyi sampai menerima fokus papan ketik. */
+.lompat {
+    position: absolute;
+    top: 0.75rem;
+    left: -9999px;
+    z-index: 10;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.625rem;
+    background: var(--dasa-biru);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lompat:focus {
+    left: 0.75rem;
+}
+
+/* ---------- Pita merek ---------- */
+
+.pita {
+    border-bottom: 1px solid var(--dasa-garis);
+    background: var(--dasa-kartu);
+}
+
+.pita-isi {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: min(64rem, 100%);
+    margin: 0 auto;
+    padding: 0.875rem 1.5rem;
+}
+
+.pita-ikon {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+}
+
+.pita-merek {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.pita-sub {
+    padding-left: 0.625rem;
+    border-left: 1px solid var(--dasa-garis);
+    color: var(--dasa-lembut);
+    font-size: 0.875rem;
+}
+
+/* ---------- Kartu status ---------- */
+
+.halaman {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem 3.5rem;
+}
+
+.kartu {
+    width: min(34rem, 100%);
+    padding: 2rem;
+    border: 1px solid var(--dasa-garis);
+    border-radius: var(--dasa-radius);
+    background: var(--dasa-kartu);
+    box-shadow: 0 4px 16px -4px rgb(0 0 0 / 0.08);
+}
+
+.kode {
+    margin: 0;
+    color: var(--dasa-biru);
+    font-size: 2.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+h1 {
+    margin: 0.625rem 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.isi p {
+    margin: 0 0 1rem;
+    color: var(--dasa-teks);
+}
+
+.isi p:last-child {
+    margin-bottom: 0;
+}
+
+.isi strong {
+    color: var(--dasa-ink);
+    font-weight: 700;
+}
+
+.lencana {
+    display: inline-block;
+    margin-bottom: 0.375rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.pengingat {
+    margin: 0;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.75rem;
+    background: #eff6ff;
+    color: var(--dasa-biru-tua);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* ---------- Tombol ---------- */
+
+.aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.tombol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.625rem;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        background-image 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+
+.tombol svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.tombol-utama {
+    border: 0;
+    background-color: var(--dasa-biru);
+    background-image: linear-gradient(180deg, var(--dasa-biru-atas) 0%, var(--dasa-biru) 100%);
+    color: #ffffff;
+    box-shadow:
+        0 1px 2px 0 rgb(0 0 0 / 0.06),
+        inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+.tombol-utama:hover {
+    background-image: linear-gradient(180deg, var(--dasa-biru) 0%, var(--dasa-biru-tua) 100%);
+}
+
+.tombol-kedua {
+    border: 1px solid var(--dasa-garis-kuat);
+    background: var(--dasa-kartu);
+    color: var(--dasa-ink);
+}
+
+.tombol-kedua:hover {
+    border-color: #a3a3a3;
+    background: #fafafa;
+}
+
+.tombol:focus-visible {
+    outline: 3px solid var(--dasa-biru);
+    outline-offset: 3px;
+}
+
+.bantuan {
+    margin: 1.25rem 0 0;
+    color: var(--dasa-lembut);
+    font-size: 0.9375rem;
+    text-align: center;
+}
+
+.bantuan strong {
+    color: var(--dasa-ink);
+}
+
+/* ---------- Ponsel ---------- */
+
+@media (max-width: 40rem) {
+    .pita-isi {
+        padding: 0.75rem 1rem;
+    }
+
+    .pita-sub {
+        display: none;
+    }
+
+    .halaman {
+        align-items: flex-start;
+        padding: 1.25rem 1rem 2.5rem;
+    }
+
+    .kartu {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .kode {
+        font-size: 2.25rem;
+    }
+
+    h1 {
+        font-size: 1.375rem;
+    }
+
+    .aksi {
+        margin-top: 1.5rem;
+    }
+
+    .aksi .tombol {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tombol {
+        transition: none;
+    }
+}

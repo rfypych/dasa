@@ -4,68 +4,65 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>{{ $kode ?? '' }} {{ $judul ?? 'Halaman Bermasalah' }} / Pendataan Dasawisma</title>
-  <link rel="stylesheet" href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/tema-lansia.css') }}">
+  <meta name="robots" content="noindex">
+  <title>{{ $kode ?? '' }} {{ $judul ?? 'Halaman Bermasalah' }} &middot; DASA</title>
+  <link rel="icon" href="{{ asset('images/dasa-ikon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset('css/dasa-status.css') }}?v={{ @filemtime(public_path('css/dasa-status.css')) }}">
 </head>
 <body>
-  {{-- Halaman galat sengaja dibuat tanpa data desa dan tanpa sesi, karena
-       kesalahan bisa terjadi sebelum pengguna masuk atau saat basis data
-       sedang bermasalah. --}}
-  <a class="lompat-ke-isi" href="#isi-utama">Langsung ke isi halaman</a>
+  {{-- Halaman galat sengaja tanpa data desa dan tanpa sesi, karena kesalahan
+       bisa terjadi sebelum pengguna masuk atau saat basis data bermasalah. --}}
+  <a class="lompat" href="#isi-utama">Langsung ke isi halaman</a>
 
-  <div class="pita-instansi">
-    <div class="container">
-      <div class="isi-pita">
-        <span class="instansi-induk">Pendataan Dasawisma</span>
-        <span class="instansi-daerah">TP PKK</span>
-      </div>
-    </div>
-  </div>
-
-  <header class="kepala-aplikasi">
-    <div class="container">
-      <div class="merek">
-        <span class="merek-lambang" aria-hidden="true"><x-ikon nama="daun" ukuran="26" /></span>
-        <div>
-          <div class="nama-aplikasi">Pendataan Dasawisma</div>
-          <div class="identitas-desa">Data keluarga PKK desa</div>
-        </div>
-      </div>
+  <header class="pita">
+    <div class="pita-isi">
+      <img class="pita-ikon" src="{{ asset('images/dasa-ikon.svg') }}" alt="" width="32" height="32">
+      <span class="pita-merek">DASA</span>
+      <span class="pita-sub">Pendataan Dasawisma</span>
     </div>
   </header>
 
-  <main id="isi-utama" class="container py-4 py-md-5">
-    <div class="row justify-content-center">
-      <div class="col-lg-8 col-xl-7">
-        <div class="kartu">
-          <p class="kode-galat mb-1" aria-hidden="true">{{ $kode ?? '' }}</p>
-          <h1 class="h2 mb-3">{{ $judul ?? 'Halaman Bermasalah' }}</h1>
+  <main id="isi-utama" class="halaman">
+    <section class="kartu" aria-labelledby="judul-galat">
+      @hasSection('lencana')
+        <p class="lencana">@yield('lencana')</p>
+      @endif
 
-          <div class="isi-galat">
-            @yield('isi')
-          </div>
+      @if (! empty($kode))
+        <p class="kode" aria-hidden="true">{{ $kode }}</p>
+      @endif
 
-          <div class="d-flex flex-wrap gap-2 mt-4">
-            <a class="btn btn-utama" href="{{ url('/') }}">
-              <x-ikon nama="beranda" />
-              Kembali ke Beranda
-            </a>
-            <button type="button" class="btn btn-outline-dark" onclick="history.back()">
-              <x-ikon nama="kembali" />
-              Kembali ke Halaman Sebelumnya
-            </button>
-          </div>
-        </div>
+      <h1 id="judul-galat">{{ $judul ?? 'Halaman Bermasalah' }}</h1>
 
-        <p class="teks-redup text-center mt-3 mb-0">
-          Bila halaman ini terus muncul, hubungi Admin Desa dan sebutkan angka
-          <strong>{{ $kode ?? 'galat' }}</strong> yang tertera di atas.
-        </p>
+      <div class="isi">
+        @yield('isi')
       </div>
-    </div>
-  </main>
 
-  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+      <div class="aksi">
+        @hasSection('aksi')
+          @yield('aksi')
+        @else
+          <a class="tombol tombol-utama" href="{{ url('/admin') }}">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.75 9.375 10 3.75l6.25 5.625" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M5.625 10.625v4.375a.625.625 0 0 0 .625.625h7.5a.625.625 0 0 0 .625-.625v-4.375" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Kembali ke Beranda
+          </a>
+          <button type="button" class="tombol tombol-kedua" onclick="history.back()">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M16.25 10H3.75M8.75 5 3.75 10l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Kembali ke Halaman Sebelumnya
+          </button>
+        @endif
+      </div>
+
+      <p class="bantuan">
+        Bila halaman ini terus muncul, hubungi Admin Desa dan sebutkan angka
+        <strong>{{ $kode ?? 'galat' }}</strong> yang tertera di atas.
+      </p>
+    </section>
+  </main>
 </body>
 </html>

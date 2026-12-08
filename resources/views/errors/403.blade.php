@@ -5,7 +5,7 @@
     Akun Anda tidak memiliki izin untuk membuka halaman ini. Halaman ini hanya
     dapat dibuka oleh pengurus atau Admin Desa.
   </p>
-  <p class="mb-0">
+  <p>
     Bila Anda yakin seharusnya boleh membuka halaman ini, minta Admin Desa
     menyesuaikan peran akun Anda.
   </p>
