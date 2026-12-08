@@ -679,6 +679,12 @@
     list-style: disc outside;
 }
 
+.prosa-dasawisma ol {
+    margin: 0;
+    padding-left: 1.5rem;
+    list-style: decimal outside;
+}
+
 .prosa-dasawisma li {
     margin-bottom: 0.35rem;
 }
