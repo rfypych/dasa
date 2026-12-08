@@ -429,21 +429,21 @@ class Panduan
                     'thinking'
                 ),
                 static::langkah(
-                    '.fi-fo-wizard-header',
+                    '.fi-sc-wizard-header',
                     'Pilih Bagian',
                     'Pindah Antar Bagian Tanpa Kehilangan Isian',
                     'Tekan nama bagian di atas formulir untuk melompat. Isian yang sudah diketik tidak hilang.',
                     'peek'
                 ),
                 static::langkah(
-                    '.fi-fo-wizard',
+                    '.fi-sc-wizard-step.fi-active',
                     'Isi Kolom',
                     $role === 'KADER' ? 'Isi Sesuai Kartu Keluarga Kelompok Anda' : 'Isi Sesuai Kartu Keluarga Warga',
                     'Tulis nomor KK 16 digit tanpa spasi. Bagian F (pekarangan) dan H (peristiwa) boleh dikosongkan bila belum ada.',
                     'attention'
                 ),
                 static::langkah(
-                    '.fi-form-actions, .fi-fo-wizard-footer',
+                    '.fi-sc-actions, .fi-sc-wizard-footer',
                     'Simpan',
                     'Simpan dan Masuk ke Rekap Otomatis',
                     'Tekan Simpan Data setelah bagian wajib lengkap. Angka rekap langsung diperbarui dari data tersimpan.',
@@ -524,7 +524,7 @@ class Panduan
 
             str_ends_with($rute, '.peristiwa.create'), str_ends_with($rute, '.peristiwa.edit') => [
                 static::langkah(
-                    '.fi-fo-select, .fi-fo-field-wrp',
+                    '.fi-fo-select, .fi-fo-field',
                     'Keluarga & Jenis',
                     'Pilih Keluarga dan Jenis Peristiwa',
                     'Pilih rumah tangga dan jenis peristiwa lebih dahulu. Kolom tambahan akan muncul menyesuaikan pilihan Anda.',
@@ -550,7 +550,7 @@ class Panduan
 
             str_ends_with($rute, '.wilayah.create'), str_ends_with($rute, '.wilayah.edit') => [
                 static::langkah(
-                    '.fi-fo-select, .fi-fo-field-wrp',
+                    '.fi-fo-select, .fi-fo-field',
                     'Jenjang',
                     'Pilih Jenjang Lebih Dahulu',
                     'Jenjang menentukan wilayah induk yang boleh dipilih. Dasawisma di bawah RT, RT di bawah RW, RW di bawah Dusun.',
@@ -564,7 +564,7 @@ class Panduan
                     'hint'
                 ),
                 static::langkah(
-                    '.fi-form-actions, .fi-fo-wizard-footer',
+                    '.fi-sc-actions, .fi-sc-wizard-footer',
                     'Simpan',
                     'Simpan Susunan Wilayah',
                     'Tekan Buat wilayah atau Simpan perubahan, lalu periksa hasilnya di Bagan Struktur.',
@@ -591,14 +591,14 @@ class Panduan
 
             str_ends_with($rute, '.pengguna.create'), str_ends_with($rute, '.pengguna.edit') => [
                 static::langkah(
-                    '.fi-fo-select, .fi-fo-field-wrp',
+                    '.fi-fo-select, .fi-fo-field',
                     'Peran',
                     'Tentukan Peran dan Lingkupnya',
                     'Pilih peran lebih dahulu. Kolom wilayah muncul sesuai peran: satu wilayah untuk Pengurus PKK, satu kelompok untuk Kader.',
                     'thinking'
                 ),
                 static::langkah(
-                    '.fi-form-actions, .fi-fo-wizard-footer',
+                    '.fi-sc-actions, .fi-sc-wizard-footer',
                     'Simpan Akun',
                     'Berikan Akun kepada Petugas',
                     'Setelah tersimpan, berikan nama pengguna dan kata sandi kepada petugas. Minta mereka menggantinya bila perlu.',
