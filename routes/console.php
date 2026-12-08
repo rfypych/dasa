@@ -10,8 +10,8 @@ Artisan::command('inspire', function () {
 
 /*
  * Cadangan harian berjalan tanpa campur tangan admin desa. Berkas disimpan
- * di storage/app/cadangan dan hanya dapat diunduh dari halaman Pengaturan
- * oleh Admin Desa.
+ * di storage/app/cadangan dan dapat diunduh dari halaman Cadangan maupun
+ * Pengaturan oleh Admin Desa.
  */
 Schedule::command('dasawisma:cadangan --keep=14')
     ->dailyAt('23:30')

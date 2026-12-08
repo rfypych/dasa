@@ -10,7 +10,7 @@ Contoh memakai Linux; perintah PHP di Windows sama, hanya jalur yang berbeda.
 - Composer 2.
 - MySQL 8.0+ atau MariaDB 10.6+.
 - Web server Nginx/Apache dengan HTTPS.
-- Penjadwal cron dan klien `mysqldump` (biasanya satu paket dengan MySQL).
+- Penjadwal cron.
 - Ruang disk untuk basis data dan cadangan harian.
 
 Aplikasi tidak memerlukan Node.js di server. CSS dan JavaScript panel sudah
@@ -83,15 +83,17 @@ Tambahkan cron agar penjadwal berjalan tiap menit:
 * * * * * cd /var/www/dasawisma && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-Penjadwal membuat cadangan harian pukul 23.30 ke `storage/app/cadangan` dan
-menghapus cadangan lebih tua dari 14 hari. Uji sekali:
+Penjadwal membuat cadangan harian pukul 23.30 ke `storage/app/cadangan`
+(berkas `dasa-cadangan-*.sql`) dan menghapus cadangan lebih tua dari 14 hari.
+Berkas ditulis langsung dari koneksi aplikasi, jadi tidak perlu biner
+`mysqldump`. Uji sekali:
 
 ```bash
 php artisan dasawisma:cadangan
 ```
 
-Bila `mysqldump` tidak berada di PATH, isi `DASAWISMA_MYSQLDUMP_PATH` di `.env`
-dengan jalur lengkap biner tersebut, lalu jalankan `php artisan config:cache`.
+Untuk menyimpan cadangan di disk atau folder lain, isi
+`DASAWISMA_FOLDER_CADANGAN` di `.env`, lalu jalankan `php artisan config:cache`.
 
 ## 5. HTTPS dan reverse proxy
 
@@ -131,13 +133,23 @@ Salin hasilnya ke tempat lain (NAS, Google Drive, atau komputer desa) karena
 cadangan di server yang sama tidak melindungi dari kerusakan disk. Berkas cadangan
 berisi NIK dan data kesehatan; simpan terenkripsi dan batasi aksesnya.
 
-Pemulihan MySQL:
+Berkas `dasa-cadangan-*.sql` memakai format yang sama dengan tombol
+**Unduh cadangan** di menu Cadangan & pulihkan, jadi dapat dipulihkan lewat
+aplikasi. Cadangan hanya memuat tabel data: akun pengguna, riwayat perubahan,
+dan draf formulir tidak ikut. Berkas hanya sah untuk skema yang sama, jadi buat
+cadangan baru setelah aplikasi diperbarui.
 
-```bash
-mysql -u dasawisma -p dasawisma < dasawisma-2026-12-05-233000.sql
-php artisan migrate --force
-php artisan config:cache
-```
+Pemulihan:
+
+1. Masuk sebagai Admin Desa, buka **Cadangan & pulihkan**, tekan
+   **Pulihkan dari cadangan**, lalu pilih berkas `.sql`.
+2. Bila aplikasi tidak dapat dibuka, impor berkas yang sama lewat phpMyAdmin ke
+   basis data yang sudah dimigrasi.
+
+Jangan mengimpor cadangan dari aplikasi atau versi skema lain. Bila memulihkan
+ke server baru, jalankan `php artisan migrate --force` lebih dulu, lalu buat
+akun Admin Desa dengan `php artisan dasawisma:pasang` karena akun tidak ikut
+tercadang.
 
 Uji pemulihan minimal sekali sebelum go-live, di basis data percobaan.
 
@@ -182,7 +194,7 @@ php artisan view:cache
 | Halaman 500 setelah pasang | `storage/logs/laravel.log`, izin folder, `APP_KEY` |
 | Gaya panel tidak muncul | Document root harus ke `public/`; berkas `public/css/filament` ada |
 | Login berhasil lalu terlempar | `APP_URL`, HTTPS, `SESSION_DOMAIN`, `TRUSTED_PROXIES` |
-| Cadangan gagal | `mysqldump` ada, kredensial DB benar, folder cadangan dapat ditulis |
+| Cadangan gagal | Folder cadangan dapat ditulis, penjadwal aktif, `storage/logs/laravel.log` |
 | Rekap kosong | Wilayah belum lengkap atau belum ada keluarga berstatus Terdata |
 | Ekspor lama/timeout | Naikkan `max_execution_time` PHP; ekspor dibatasi per kelompok |
 | Tanggal bergeser sehari | `APP_TIMEZONE=Asia/Jakarta`, lalu `config:cache` |

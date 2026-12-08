@@ -48,6 +48,7 @@ php artisan view:cache
 
 Jalankan penjadwal (`php artisan schedule:run` tiap menit) agar cadangan harian
 dibuat. Cadangan juga dapat dibuat manual dengan `php artisan dasawisma:cadangan`.
+Berkasnya dapat diunduh dan dipulihkan dari menu **Cadangan & pulihkan**.
 
 ## Video tutorial per peran
 

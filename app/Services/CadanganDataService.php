@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Exceptions\CadanganTidakSahException;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -45,6 +46,43 @@ final class CadanganDataService
     public function namaBerkas(?CarbonInterface $waktu = null): string
     {
         return 'dasa-cadangan-'.($waktu ?? now())->format('Y-m-d-His').'.sql';
+    }
+
+    /** Folder cadangan otomatis; dapat dipindah lewat DASAWISMA_FOLDER_CADANGAN. */
+    public function folder(): string
+    {
+        $folder = config('dasawisma.folder_cadangan');
+
+        return is_string($folder) && $folder !== ''
+            ? $folder
+            : storage_path('app/cadangan');
+    }
+
+    /** Menulis cadangan ke folder dan mengembalikan jalur berkasnya. */
+    public function simpanKe(?string $folder = null): string
+    {
+        $folder = rtrim($folder ?? $this->folder(), '/\\');
+        File::ensureDirectoryExists($folder);
+
+        $jalur = $folder.DIRECTORY_SEPARATOR.$this->namaBerkas();
+        File::put($jalur, $this->buat());
+
+        return $jalur;
+    }
+
+    /**
+     * Berkas cadangan di folder, terbaru lebih dulu.
+     *
+     * @return array<int, string>
+     */
+    public function daftarBerkas(?string $folder = null): array
+    {
+        $folder = rtrim($folder ?? $this->folder(), '/\\');
+        $daftar = File::glob($folder.DIRECTORY_SEPARATOR.'dasa-cadangan-*.sql') ?: [];
+
+        usort($daftar, fn (string $a, string $b): int => filemtime($b) <=> filemtime($a));
+
+        return $daftar;
     }
 
     public function buat(): string

@@ -5,6 +5,7 @@ namespace App\Filament\Pages;
 use App\Models\Pengaturan;
 use App\Models\Periode;
 use App\Models\Riwayat;
+use App\Services\CadanganDataService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
@@ -12,15 +13,14 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 
 class PengaturanDasawisma extends Page
 {
-    protected static string | \BackedEnum | null $navigationIcon = Heroicon::OutlinedCog6Tooth;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
 
     protected static ?string $navigationLabel = 'Pengaturan';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Pengaturan';
+    protected static string|\UnitEnum|null $navigationGroup = 'Pengaturan';
 
     protected static ?int $navigationSort = 3;
 
@@ -121,17 +121,11 @@ class PengaturanDasawisma extends Page
                 ->action(function () {
                     $berkas = $this->berkasCadanganTerbaru();
 
-                    // Pada pemasangan SQLite tanpa penjadwal, berkas basis data
-                    // itu sendiri masih dapat diunduh sebagai cadangan.
-                    if ($berkas === null && DB::connection()->getDriverName() === 'sqlite') {
-                        $berkas = database_path('database.sqlite');
-                    }
-
                     if ($berkas === null || ! is_file($berkas)) {
                         Notification::make()
                             ->warning()
                             ->title('Belum ada berkas cadangan')
-                            ->body('Minta pengelola server menjalankan php artisan dasawisma:cadangan, lalu coba lagi.')
+                            ->body('Pastikan penjadwal server aktif, atau buat cadangan manual di halaman Cadangan & pulihkan.')
                             ->send();
 
                         return null;
@@ -166,7 +160,7 @@ class PengaturanDasawisma extends Page
 
                     Notification::make()
                         ->success()
-                        ->title('Periode ' . $periode->nama . ' sudah ditambahkan')
+                        ->title('Periode '.$periode->nama.' sudah ditambahkan')
                         ->send();
                 }),
         ];
@@ -175,15 +169,7 @@ class PengaturanDasawisma extends Page
     /** Berkas cadangan terbaru yang dibuat oleh penjadwal atau perintah artisan. */
     private function berkasCadanganTerbaru(): ?string
     {
-        $daftar = glob(storage_path('app/cadangan/dasawisma-*')) ?: [];
-
-        if ($daftar === []) {
-            return null;
-        }
-
-        usort($daftar, fn (string $a, string $b): int => filemtime($b) <=> filemtime($a));
-
-        return $daftar[0];
+        return app(CadanganDataService::class)->daftarBerkas()[0] ?? null;
     }
 
     public function kunciPeriode(int $id): void
@@ -198,7 +184,7 @@ class PengaturanDasawisma extends Page
 
         Notification::make()
             ->success()
-            ->title('Periode ' . $periode->nama . ' dikunci')
+            ->title('Periode '.$periode->nama.' dikunci')
             ->body('Data pada rentang tanggal periode ini tidak dapat diubah lagi.')
             ->send();
     }
@@ -215,7 +201,7 @@ class PengaturanDasawisma extends Page
 
         Notification::make()
             ->success()
-            ->title('Kunci periode ' . $periode->nama . ' dibuka')
+            ->title('Kunci periode '.$periode->nama.' dibuka')
             ->send();
     }
 }

@@ -597,6 +597,10 @@
     vertical-align: middle;
 }
 
+.tabel-sederhana .ringkas {
+    white-space: nowrap;
+}
+
 .tabel-sederhana tbody tr:last-child td {
     border-bottom: 0;
 }

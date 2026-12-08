@@ -363,6 +363,65 @@
     border-radius: var(--dasa-radius-md);
 }
 
+/* Tombol di dalam tabel sederhana tetap setinggi sasaran sentuh 44 px. */
+.tabel-sederhana .fi-btn {
+    min-height: 2.75rem;
+}
+
+/* Daftar cadangan otomatis berubah menjadi kartu bertumpuk di ponsel. */
+@media (max-width: 39.98rem) {
+    .tabel-cadangan thead {
+        display: none;
+    }
+
+    .tabel-cadangan,
+    .tabel-cadangan tbody,
+    .tabel-cadangan tr,
+    .tabel-cadangan td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabel-cadangan tr {
+        padding: 0.5rem 0 0.75rem;
+        border-bottom: 1px solid var(--dasawisma-garis);
+    }
+
+    .tabel-cadangan tbody tr:last-child {
+        border-bottom: 0;
+    }
+
+    .tabel-cadangan td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.25rem 0;
+        border-bottom: 0;
+    }
+
+    .tabel-cadangan td::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        font-weight: 600;
+        color: var(--dasawisma-teks-lembut);
+    }
+
+    .tabel-cadangan td.berkas {
+        text-align: right;
+        word-break: break-all;
+    }
+
+    .tabel-cadangan td.tindakan {
+        justify-content: flex-end;
+        padding-top: 0.5rem;
+    }
+
+    .tabel-cadangan td.tindakan::before {
+        content: none;
+    }
+}
+
 .fi-btn.fi-size-xs {
     gap: 0.25rem;
     min-height: 1.5rem;

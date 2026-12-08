@@ -155,4 +155,55 @@ class CadanganData extends Page
                 }),
         ];
     }
+
+    /**
+     * Berkas cadangan yang dibuat penjadwal di folder cadangan.
+     *
+     * @return array<int, array{nama: string, waktu: string, ukuran: string}>
+     */
+    public function daftarCadanganOtomatis(): array
+    {
+        return array_map(function (string $jalur): array {
+            return [
+                'nama' => basename($jalur),
+                'waktu' => date('d/m/Y H.i', (int) filemtime($jalur)),
+                'ukuran' => $this->ukuranBerkas($jalur),
+            ];
+        }, app(CadanganDataService::class)->daftarBerkas());
+    }
+
+    /** Mengunduh satu berkas cadangan otomatis; nama berkas diperiksa ketat. */
+    public function unduhBerkasOtomatis(string $nama): mixed
+    {
+        abort_unless(static::canAccess(), 403);
+
+        $layanan = app(CadanganDataService::class);
+        $nama = basename($nama);
+        $jalur = rtrim($layanan->folder(), '/\\').DIRECTORY_SEPARATOR.$nama;
+
+        if (! str_starts_with($nama, 'dasa-cadangan-')
+            || ! str_ends_with($nama, '.sql')
+            || ! is_file($jalur)) {
+            Notification::make()
+                ->danger()
+                ->title('Berkas cadangan tidak ditemukan')
+                ->body('Berkas mungkin sudah dihapus dari folder cadangan server.')
+                ->send();
+
+            return null;
+        }
+
+        Riwayat::catat('Unduh cadangan data', 'cadangan', null, $nama);
+
+        return response()->download($jalur, $nama, ['Content-Type' => 'application/sql']);
+    }
+
+    private function ukuranBerkas(string $jalur): string
+    {
+        $ukuran = filesize($jalur) ?: 0;
+
+        return $ukuran >= 1048576
+            ? number_format($ukuran / 1048576, 1, ',', '.').' MB'
+            : number_format($ukuran / 1024, 1, ',', '.').' KB';
+    }
 }

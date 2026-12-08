@@ -1,4 +1,53 @@
 <x-filament-panels::page>
+    @php($otomatis = $this->daftarCadanganOtomatis())
+
+    <x-filament::section>
+        <x-slot name="heading">Cadangan otomatis</x-slot>
+        <x-slot name="description">
+            Dibuat penjadwal server setiap malam pukul 23.30 dan disimpan 14 hari terakhir.
+            Hasilnya sama dengan tombol <strong>Unduh cadangan</strong>, jadi bisa langsung dipulihkan dari halaman ini.
+        </x-slot>
+
+        @if ($otomatis === [])
+            <p>
+                Belum ada cadangan otomatis. Minta pengelola server memastikan penjadwal aktif,
+                atau unduh cadangan manual lewat tombol di kanan atas.
+            </p>
+        @else
+            <div class="gulir-samping">
+                <table class="tabel-sederhana tabel-cadangan">
+                    <thead>
+                        <tr>
+                            <th>Waktu dibuat</th>
+                            <th>Ukuran</th>
+                            <th>Berkas</th>
+                            <th>Tindakan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($otomatis as $berkas)
+                            <tr>
+                                <td class="ringkas" data-label="Waktu">{{ $berkas['waktu'] }}</td>
+                                <td class="ringkas" data-label="Ukuran">{{ $berkas['ukuran'] }}</td>
+                                <td class="berkas" data-label="Berkas">{{ $berkas['nama'] }}</td>
+                                <td class="tindakan" data-label="Tindakan">
+                                    <x-filament::button
+                                        size="sm"
+                                        color="gray"
+                                        wire:click="unduhBerkasOtomatis('{{ $berkas['nama'] }}')"
+                                        wire:loading.attr="disabled"
+                                    >
+                                        Unduh
+                                    </x-filament::button>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </x-filament::section>
+
     <x-filament::section>
         <x-slot name="heading">Apa isi berkas cadangan?</x-slot>
 
