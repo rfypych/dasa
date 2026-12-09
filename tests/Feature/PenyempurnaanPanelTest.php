@@ -414,6 +414,11 @@ class PenyempurnaanPanelTest extends TestCase
         $this->assertFileExists(public_path('images/dasa-ikon-192.png'));
         $this->assertFileExists(public_path('images/dasa-ikon-512.png'));
         $this->assertFileExists(public_path('images/dasa-ikon-maskable-512.png'));
+        $this->assertFileExists(public_path('images/dasa-ikon-animated-wave.svg'));
+        $this->assertStringContainsString(
+            'dasa-ikon-animated-wave.svg',
+            (string) file_get_contents(public_path('css/filament-dasawisma-komponen.css'))
+        );
     }
 
     /* ---------------- Halaman Tentang Aplikasi ---------------- */
@@ -430,18 +435,32 @@ class PenyempurnaanPanelTest extends TestCase
             ->assertSee('DASA')
             ->assertDontSee('dasa-merek-masuk', false)
             ->assertDontSee('wisma-svg', false)
-            ->assertSee('Bantuan akun')
+            ->assertSee('Lupa kata sandi?', false)
+            ->assertSee('Hubungi admin desa')
             ->assertSee('0812-3456-7890')
             ->assertSee('tel:081234567890', false)
             ->assertDontSee('masuk-wisma');
 
-        // Surel tidak dijadikan tautan telepon.
+        // Surel memakai mailto:, bukan tautan telepon.
         Pengaturan::simpan('kontak_admin', 'admin@desa.id');
 
         $this->get('/admin/login')
             ->assertOk()
             ->assertSee('admin@desa.id')
+            ->assertSee('mailto:admin@desa.id', false)
             ->assertDontSee('tel:', false);
+    }
+
+    public function test_halaman_masuk_menampilkan_pesan_jelas_saat_kredensial_salah(): void
+    {
+        Livewire::test(\App\Filament\Auth\Login::class)
+            ->fillForm([
+                'username' => 'pengguna_tidak_ada',
+                'password' => 'sandi-salah',
+            ])
+            ->call('authenticate')
+            ->assertHasErrors(['data.username'])
+            ->assertSee(__('auth.failed'));
     }
 
     public function test_kontak_admin_diubah_dari_pengaturan_lalu_tampil_di_halaman_masuk(): void
@@ -469,11 +488,12 @@ class PenyempurnaanPanelTest extends TestCase
     public function test_halaman_tentang_dapat_diakses_semua_peran_dan_menampilkan_kredit(): void
     {
         // Halaman masuk tidak lagi memuat kredit pribadi/sekolah; yang tampil
-        // hanya bantuan akun agar tidak membingungkan kader.
+        // hanya bantuan akun beserta kontak admin desa agar tidak membingungkan kader.
         $this->get('/admin/login')
             ->assertOk()
-            ->assertSee('Lupa kata sandi?', false)
             ->assertSee('Hubungi admin desa')
+            ->assertSee('085735089098')
+            ->assertSee('tel:085735089098', false)
             ->assertDontSee('Rofikul Huda')
             ->assertDontSee('Tugas Bakti Masyarakat');
 

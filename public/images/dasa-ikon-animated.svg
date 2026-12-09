@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Wisma DASA — Siaga Halus" class="wisma-svg">
+  <defs>
+    <style><![CDATA[
+/* DASA Wisma Hint Animations — 8 Expressive Flat Vector Micro-Motions (GPU Compositor Only) */
+.wisma-svg {
+  overflow: visible;
+}
+
+.wisma-body {
+  transform-box: view-box;
+  transform-origin: 24px 44px;
+  will-change: transform;
+}
+
+.wisma-eyes {
+  transform-box: view-box;
+  transform-origin: 27.2px 20.8px;
+  will-change: transform;
+}
+
+.wisma-eye-left {
+  transform-box: view-box;
+  transform-origin: 22px 21.85px;
+  will-change: transform;
+}
+
+.wisma-eye-right {
+  transform-box: view-box;
+  transform-origin: 32.2px 19.9px;
+  will-change: transform;
+}
+
+/* 1. Idle: Gentle floating breath + natural double blink */
+.wisma-body-idle {
+  animation: wisma-breathe 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.wisma-eyes-idle {
+  animation: wisma-blink-natural 4.2s ease-in-out infinite;
+}
+
+/* 2. Wave: Friendly side-to-side greeting sway + playful right-eye wink */
+.wisma-body-wave {
+  animation: wisma-wave-sway 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+.wisma-eyes-wave {
+  animation: wisma-eyes-wave-lift 2.8s ease-in-out infinite;
+}
+.wisma-eye-right-wave {
+  animation: wisma-right-wink 2.8s ease-in-out infinite;
+}
+
+/* 3. Hint: Distinct friendly tilt + clear glance right toward hint text */
+.wisma-body-hint {
+  animation: wisma-nod-greet 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.wisma-eyes-hint {
+  animation: wisma-eyes-glance-right 2.4s ease-in-out infinite;
+}
+
+/* 4. Peek: Curious duck down, eager pop-up & upward glance */
+.wisma-body-peek {
+  animation: wisma-peek-pop 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.wisma-eyes-peek {
+  animation: wisma-eyes-peek-up 2.6s ease-in-out infinite;
+}
+.wisma-eye-left-peek {
+  animation: wisma-eye-curious-squint 2.6s ease-in-out infinite;
+}
+
+/* 5. Thinking: Calm analytical lean + wide left-right-up reading scan */
+.wisma-body-thinking {
+  animation: wisma-sway-calm 2.8s ease-in-out infinite;
+}
+.wisma-eyes-thinking {
+  animation: wisma-eyes-read 2.8s ease-in-out infinite;
+}
+
+/* 6. Attention: Crisp double head-shake + alert wide-eyed focus */
+.wisma-body-attention {
+  animation: wisma-nudge-soft 2.2s ease-in-out infinite;
+}
+.wisma-eyes-attention {
+  animation: wisma-eyes-focus 2.2s ease-in-out infinite;
+}
+
+/* 7. Success: Joyful squash-and-stretch hop + happy squint */
+.wisma-body-success {
+  animation: wisma-hop-happy 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.wisma-eyes-success {
+  animation: wisma-blink-happy 1.7s ease-in-out infinite;
+}
+
+/* 8. Celebrate: Triumphant double bounce + mid-air victory shimmy + eye twinkle */
+.wisma-body-celebrate {
+  animation: wisma-celebrate-jump 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.wisma-eyes-celebrate {
+  animation: wisma-eyes-celebrate-lift 2.1s ease-in-out infinite;
+}
+.wisma-eye-left-celebrate {
+  animation: wisma-eye-twinkle-l 2.1s ease-in-out infinite;
+}
+.wisma-eye-right-celebrate {
+  animation: wisma-eye-twinkle-r 2.1s ease-in-out infinite;
+}
+
+@keyframes wisma-breathe {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(-2.4px) scale(1.025, 0.985); }
+}
+
+@keyframes wisma-blink-natural {
+  0%, 38%, 44%, 49%, 55%, 100% { transform: scaleY(1); }
+  41% { transform: scaleY(0.1); }
+  52% { transform: scaleY(0.12); }
+}
+
+@keyframes wisma-wave-sway {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+  16% { transform: translateY(-2.2px) rotate(-8deg) scale(0.98, 1.03); }
+  38% { transform: translateY(-3px) rotate(7.5deg) scale(1.02, 0.99); }
+  58% { transform: translateY(-1.6px) rotate(-4.5deg) scale(1, 1); }
+  76% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+}
+
+@keyframes wisma-eyes-wave-lift {
+  0%, 100% { transform: translate(0px, 0px); }
+  25%, 52% { transform: translate(0.9px, -1px); }
+  75% { transform: translate(0px, 0px); }
+}
+
+@keyframes wisma-right-wink {
+  0%, 26%, 56%, 100% { transform: scaleY(1); }
+  36%, 46% { transform: scaleY(0.13); }
+}
+
+@keyframes wisma-nod-greet {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+  18% { transform: translateY(-3.2px) rotate(-8.5deg) scale(0.98, 1.03); }
+  42% { transform: translateY(-1.2px) rotate(4.2deg) scale(1.02, 0.98); }
+  64% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+}
+
+@keyframes wisma-eyes-glance-right {
+  0%, 100% { transform: translate(0px, 0px) scaleY(1); }
+  18%, 54% { transform: translate(2.5px, -0.7px) scaleY(1); }
+  61% { transform: translate(2.5px, -0.7px) scaleY(0.12); }
+  69% { transform: translate(0px, 0px) scaleY(1); }
+}
+
+@keyframes wisma-peek-pop {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+  18% { transform: translateY(3.6px) rotate(2deg) scale(1.07, 0.91); }
+  40% { transform: translateY(-4.4px) rotate(-6.5deg) scale(0.95, 1.06); }
+  66% { transform: translateY(-3.6px) rotate(-4.5deg) scale(0.97, 1.04); }
+  84% { transform: translateY(0.4px) rotate(0deg) scale(1.02, 0.98); }
+}
+
+@keyframes wisma-eyes-peek-up {
+  0%, 100% { transform: translate(0px, 0px); }
+  18% { transform: translate(0px, 1.3px); }
+  40%, 66% { transform: translate(1.8px, -2.2px); }
+  84% { transform: translate(0px, 0px); }
+}
+
+@keyframes wisma-eye-curious-squint {
+  0%, 34%, 72%, 100% { transform: scaleY(1); }
+  46%, 62% { transform: scaleY(0.74); }
+}
+
+@keyframes wisma-sway-calm {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-1.6px) rotate(-4.8deg); }
+  55% { transform: translateY(-2px) rotate(4.8deg); }
+  82% { transform: translateY(-0.8px) rotate(-1.8deg); }
+}
+
+@keyframes wisma-eyes-read {
+  0%, 100% { transform: translate(0px, 0px); }
+  22% { transform: translate(-2.8px, -0.5px); }
+  50% { transform: translate(2.5px, -0.6px); }
+  74% { transform: translate(0.4px, -1.8px); }
+}
+
+@keyframes wisma-nudge-soft {
+  0%, 100% { transform: rotate(0deg) scale(1, 1); }
+  12% { transform: rotate(-8.5deg) scale(1.03, 0.97); }
+  25% { transform: rotate(8deg) scale(1.03, 0.97); }
+  37% { transform: rotate(-5.5deg) scale(1.01, 0.99); }
+  49% { transform: rotate(3.5deg) scale(1, 1); }
+  60% { transform: rotate(0deg) scale(1, 1); }
+}
+
+@keyframes wisma-eyes-focus {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  16%, 46% { transform: translateY(-1px) scale(1.1, 1.15); }
+  64% { transform: translateY(0px) scale(1, 0.14); }
+  72% { transform: translateY(0px) scale(1, 1); }
+}
+
+@keyframes wisma-hop-happy {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  15% { transform: translateY(1.8px) scale(1.11, 0.87); }
+  36% { transform: translateY(-6.2px) scale(0.92, 1.09); }
+  55% { transform: translateY(1.2px) scale(1.07, 0.92); }
+  72% { transform: translateY(-1.8px) scale(0.98, 1.03); }
+  86% { transform: translateY(0px) scale(1, 1); }
+}
+
+@keyframes wisma-blink-happy {
+  0%, 26%, 48%, 100% { transform: translateY(0px) scaleY(1); }
+  37% { transform: translateY(-1.2px) scaleY(0.16); }
+}
+
+@keyframes wisma-celebrate-jump {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+  12% { transform: translateY(2px) rotate(0deg) scale(1.12, 0.86); }
+  28% { transform: translateY(-6.5px) rotate(-9.5deg) scale(0.93, 1.08); }
+  44% { transform: translateY(1px) rotate(0deg) scale(1.08, 0.91); }
+  60% { transform: translateY(-6.2px) rotate(9.5deg) scale(0.93, 1.08); }
+  78% { transform: translateY(1px) rotate(-2deg) scale(1.04, 0.96); }
+  90% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+}
+
+@keyframes wisma-eyes-celebrate-lift {
+  0%, 100% { transform: translateY(0px); }
+  28%, 60% { transform: translateY(-1.6px); }
+}
+
+@keyframes wisma-eye-twinkle-l {
+  0%, 20%, 38%, 100% { transform: scaleY(1); }
+  29% { transform: scaleY(0.16); }
+}
+
+@keyframes wisma-eye-twinkle-r {
+  0%, 52%, 70%, 100% { transform: scaleY(1); }
+  61% { transform: scaleY(0.16); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wisma-body,
+  .wisma-eyes,
+  .wisma-eye-left,
+  .wisma-eye-right {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+    ]]></style>
+    <linearGradient id="dasa-ikon-anim-gradien-biru" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b7fff"/>
+      <stop offset="1" stop-color="#155dfc"/>
+    </linearGradient>
+    <linearGradient id="dasa-ikon-anim-kilau-atas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="0.12" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dasa-ikon-anim-isi-maskot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e2ebfc"/>
+    </linearGradient>
+    <clipPath id="dasa-ikon-anim-potong-ikon">
+      <rect width="240" height="240" rx="56"/>
+    </clipPath>
+  </defs>
+  <rect width="240" height="240" rx="56" fill="url(#dasa-ikon-anim-gradien-biru)"/>
+  <g clip-path="url(#dasa-ikon-anim-potong-ikon)">
+    <rect width="240" height="240" fill="url(#dasa-ikon-anim-kilau-atas)"/>
+    <rect x="0.5" y="0.5" width="239" height="3" fill="#ffffff" opacity="0.25"/>
+    <svg x="-34" y="26" width="264" height="264" viewBox="0 0 48 48" overflow="visible">
+      <g class="wisma-body wisma-body-idle" data-part="wisma-body">
+        <g transform="translate(24 24) scale(0.93 0.99) translate(-24 -24)">
+          <path d="M26.7148 2.49092c-1.73 -0.75873 -3.6996 -0.75873 -5.4296 0C12.6768 6.26622 6.38984 12.007 3.75053 14.6767c-1.17411 1.1877 -1.8049 2.7444 -1.8996 4.3501C1.70849 21.442 1.5 25.8315 1.5 30.8425c0 3.6501 0.11061 6.9696 0.22565 9.4357 0.15228 3.2647 2.75613 5.8303 6.01574 5.9515 3.45871 0.1286 8.93031 0.2701 16.25861 0.2701 7.3283 0 12.7999 -0.1415 16.2586 -0.2701 3.2596 -0.1212 5.8635 -2.6868 6.0158 -5.9515 0.115 -2.4661 0.2256 -5.7856 0.2256 -9.4357 0 -5.011 -0.2085 -9.4005 -0.3509 -11.8157 -0.0947 -1.6057 -0.7255 -3.1624 -1.8996 -4.3501 -2.6393 -2.6697 -8.9263 -8.41048 -17.5347 -12.18578Z" fill="url(#dasa-ikon-anim-isi-maskot)"/>
+          <g class="wisma-eyes wisma-eyes-idle" data-part="wisma-eyes">
+            <path class="wisma-eye-left wisma-eye-left-idle" d="M20.4,16.35 L21.02,16.41 L21.62,16.57 L22.18,16.84 L22.66,17.22 L23.06,17.69 L23.38,18.23 L23.65,18.78 L23.92,19.34 L24.19,19.9 L24.45,20.46 L24.72,21.02 L24.97,21.58 L25.22,22.15 L25.46,22.72 L25.7,23.3 L25.92,23.87 L26.08,24.47 L26.11,25.09 L25.99,25.7 L25.71,26.25 L25.31,26.71 L24.8,27.06 L24.22,27.28 L23.61,27.36 L22.99,27.31 L22.4,27.12 L21.87,26.81 L21.4,26.4 L21.04,25.9 L20.75,25.35 L20.51,24.78 L20.28,24.2 L20.03,23.63 L19.78,23.07 L19.53,22.5 L19.27,21.94 L19.01,21.38 L18.74,20.82 L18.45,20.27 L18.18,19.72 L17.96,19.14 L17.87,18.53 L17.97,17.91 L18.25,17.36 L18.67,16.91 L19.2,16.59 L19.79,16.41 Z" fill="#1e1c19" stroke="#1e1c19" stroke-width="0.5" stroke-linejoin="round"/>
+            <path class="wisma-eye-right wisma-eye-right-idle" d="M29.97,14.52 L30.52,14.65 L31.04,14.88 L31.52,15.19 L31.96,15.55 L32.36,15.96 L32.7,16.41 L33.01,16.89 L33.29,17.39 L33.55,17.9 L33.81,18.4 L34.07,18.92 L34.31,19.43 L34.55,19.95 L34.78,20.47 L34.99,21.0 L35.2,21.53 L35.39,22.07 L35.58,22.61 L35.71,23.16 L35.75,23.73 L35.69,24.29 L35.47,24.82 L35.05,25.18 L34.49,25.28 L33.93,25.17 L33.42,24.91 L32.97,24.57 L32.57,24.16 L32.24,23.7 L31.97,23.19 L31.75,22.67 L31.55,22.14 L31.35,21.6 L31.14,21.07 L30.92,20.54 L30.7,20.02 L30.46,19.5 L30.22,18.98 L29.97,18.47 L29.71,17.97 L29.44,17.46 L29.16,16.97 L28.9,16.46 L28.72,15.92 L28.7,15.35 L28.92,14.84 L29.4,14.55 Z" fill="#1e1c19" stroke="#1e1c19" stroke-width="0.5" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </g>
+  <rect x="1" y="1" width="238" height="238" rx="55" fill="none" stroke="#1447e6" stroke-opacity="0.5" stroke-width="2"/>
+</svg>

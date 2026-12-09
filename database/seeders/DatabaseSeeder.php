@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             'nama_ketua_pkk' => '',
             'nama_kepala_desa' => '',
             'nama_aplikasi' => 'Pendataan Dasawisma',
+            'kontak_admin' => '085735089098',
         ];
         foreach ($identitas as $kunci => $nilai) {
             Pengaturan::simpan($kunci, $nilai);

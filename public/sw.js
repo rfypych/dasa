@@ -6,6 +6,7 @@ const PRECACHE_URLS = [
     '/favicon.ico',
     '/site.webmanifest',
     '/images/dasa-ikon.svg',
+    '/images/dasa-ikon-animated-wave.svg',
     '/images/dasa-ikon-180.png',
     '/images/dasa-ikon-192.png',
     '/images/dasa-ikon-512.png',
