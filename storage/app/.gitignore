@@ -2,3 +2,8 @@
 !private/
 !public/
 !.gitignore
+
+# Templat workbook resmi ikut aplikasi. Tanpa berkas ini, ekspor gagal pada
+# pemasangan baru. Isinya harus sama dengan docs/kolom dasawisma.xlsx.
+!templat/
+!templat/kolom-dasawisma.xlsx
