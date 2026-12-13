@@ -1,0 +1,65 @@
+# Pemeriksaan otomatis setiap push dan pull request.
+#
+# Berkas ini hanya menjalankan uji dan pemeriksa gaya kode. Tidak ada
+# penerapan ke server, jadi tidak memerlukan rahasia apa pun. Uji memakai
+# SQLite di memori (lihat phpunit.xml), bukan MySQL produksi.
+
+name: Uji
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uji-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uji:
+    name: Tes aplikasi
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      # PHP 8.3 mengikuti batas bawah composer.json. Ekstensi disamakan
+      # dengan kebutuhan aplikasi dan pembaca berkas Excel.
+      - name: Siapkan PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, gd, zip, pdo_sqlite, sqlite3, bcmath, exif
+          coverage: none
+          tools: composer:v2
+          ini-values: memory_limit=512M
+
+      # Dibuat sebelum composer install karena skrip post-autoload-dump
+      # menjalankan artisan (filament:upgrade).
+      - name: Siapkan berkas lingkungan
+        run: cp .env.example .env
+
+      - name: Pasang dependensi
+        uses: ramsey/composer-install@v3
+        with:
+          composer-options: '--prefer-dist --no-progress'
+
+      - name: Buat kunci aplikasi
+        run: php artisan key:generate --ansi
+
+      # Seluruh kode lama belum seragam gaya, jadi pemeriksaan ini dulu hanya
+      # memberi laporan. Setelah kode dirapikan sekali, hapus continue-on-error
+      # agar gaya ikut menjadi syarat.
+      - name: Periksa gaya kode (belum memblokir)
+        continue-on-error: true
+        run: vendor/bin/pint --test
+
+      - name: Jalankan tes
+        run: php artisan test --ansi

@@ -1,0 +1,9 @@
+{
+    "exclude": [
+        "docs",
+        "php",
+        "composer-setup.php",
+        "composer.phar",
+        "storage"
+    ]
+}
