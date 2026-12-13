@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Auth\Login;
 use App\Filament\Pages\PengaturanDasawisma;
 use App\Filament\Resources\Keluargas\Pages\CreateKeluarga;
 use App\Filament\Resources\Keluargas\Pages\ListKeluargas;
@@ -453,7 +454,7 @@ class PenyempurnaanPanelTest extends TestCase
 
     public function test_halaman_masuk_menampilkan_pesan_jelas_saat_kredensial_salah(): void
     {
-        Livewire::test(\App\Filament\Auth\Login::class)
+        Livewire::test(Login::class)
             ->fillForm([
                 'username' => 'pengguna_tidak_ada',
                 'password' => 'sandi-salah',

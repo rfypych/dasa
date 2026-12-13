@@ -22,7 +22,7 @@ class PersiapanDesa extends Widget
 {
     protected string $view = 'filament.widgets.persiapan-desa';
 
-    protected int | string | array $columnSpan = ['default' => 'full'];
+    protected int|string|array $columnSpan = ['default' => 'full'];
 
     protected static ?int $sort = 0;
 
@@ -51,7 +51,7 @@ class PersiapanDesa extends Widget
                 'judul' => 'Isi identitas desa',
                 'teks' => 'Nama desa dan kecamatan dipakai di halaman resmi serta workbook.',
                 'selesai' => filled(Pengaturan::ambil('nama_desa')) && filled(Pengaturan::ambil('kecamatan')),
-                'url' => PengaturanDasawisma::getUrl() . '#identitas',
+                'url' => PengaturanDasawisma::getUrl().'#identitas',
             ],
             [
                 'judul' => 'Susun wilayah',
@@ -69,7 +69,7 @@ class PersiapanDesa extends Widget
                 'judul' => 'Buat periode',
                 'teks' => 'Tentukan rentang pendataan, lalu kunci setelah laporan disahkan.',
                 'selesai' => Periode::query()->exists(),
-                'url' => PengaturanDasawisma::getUrl() . '#periode',
+                'url' => PengaturanDasawisma::getUrl().'#periode',
             ],
         ];
 

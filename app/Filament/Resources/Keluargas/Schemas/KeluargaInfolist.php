@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Keluargas\Schemas;
 
 use App\Models\Anggota;
 use App\Models\Keluarga;
+use App\Models\Peristiwa;
 use App\Services\RekapService;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
@@ -60,31 +61,31 @@ class KeluargaInfolist
                     ->schema([
                         TextEntry::make('ringkasan_anggota')
                             ->label('Anggota')
-                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['jumlah_anggota'] . ' orang'),
+                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['jumlah_anggota'].' orang'),
                         TextEntry::make('ringkasan_balita')
                             ->label('Balita')
-                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['balita'] . ' anak'),
+                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['balita'].' anak'),
                         TextEntry::make('ringkasan_pus')
                             ->label('Pasangan usia subur')
-                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['pus'] . ' pasangan'),
+                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['pus'].' pasangan'),
                         TextEntry::make('ringkasan_wus')
                             ->label('Wanita usia subur')
-                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['wus'] . ' orang'),
+                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['wus'].' orang'),
                         TextEntry::make('ringkasan_buta')
                             ->label('3 Buta')
-                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['tiga_buta'] . ' orang'),
+                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['tiga_buta'].' orang'),
                         TextEntry::make('ringkasan_khusus')
                             ->label('Berkebutuhan khusus')
-                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['berkebutuhan_khusus'] . ' orang'),
+                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['berkebutuhan_khusus'].' orang'),
                         TextEntry::make('ringkasan_hamil')
                             ->label('Ibu hamil')
-                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['ibu_hamil'] . ' orang'),
+                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['ibu_hamil'].' orang'),
                         TextEntry::make('ringkasan_menyusui')
                             ->label('Ibu menyusui')
-                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['ibu_menyusui'] . ' orang'),
+                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['ibu_menyusui'].' orang'),
                         TextEntry::make('ringkasan_lansia')
                             ->label('Lanjut usia')
-                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['lansia'] . ' orang'),
+                            ->state(fn (Keluarga $record): string => static::ringkasan($record)['lansia'].' orang'),
                     ]),
 
                 Section::make('Anggota keluarga')
@@ -113,7 +114,7 @@ class KeluargaInfolist
                                 TextEntry::make('umur')
                                     ->label('Umur')
                                     ->state(fn (Anggota $record): string => $record->umurPada(now()) !== null
-                                        ? $record->umurPada(now()) . ' tahun'
+                                        ? $record->umurPada(now()).' tahun'
                                         : '-'),
 
                                 TextEntry::make('nik')
@@ -202,7 +203,7 @@ class KeluargaInfolist
                                 TextEntry::make('jenis')
                                     ->label('Jenis peristiwa')
                                     ->badge()
-                                    ->formatStateUsing(fn (string $state): string => \App\Models\Peristiwa::JENIS[$state] ?? $state),
+                                    ->formatStateUsing(fn (string $state): string => Peristiwa::JENIS[$state] ?? $state),
                                 TextEntry::make('tanggal')->label('Tanggal')->date('d/m/Y'),
                                 TextEntry::make('anggota.nama')->label('Ibu atau anggota')->placeholder('-'),
                                 TextEntry::make('nama_bayi')->label('Nama bayi')->placeholder('-'),

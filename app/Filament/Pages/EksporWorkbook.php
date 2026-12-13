@@ -19,11 +19,11 @@ use Illuminate\Support\Collection;
 
 class EksporWorkbook extends Page
 {
-    protected static string | \BackedEnum | null $navigationIcon = Heroicon::OutlinedArrowDownTray;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowDownTray;
 
     protected static ?string $navigationLabel = 'Ekspor workbook';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Laporan';
+    protected static string|\UnitEnum|null $navigationGroup = 'Laporan';
 
     protected static ?int $navigationSort = 1;
 

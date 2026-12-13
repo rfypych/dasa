@@ -19,11 +19,11 @@ use Illuminate\Support\Collection;
  */
 class RekapDasawisma extends Page
 {
-    protected static string | \BackedEnum | null $navigationIcon = Heroicon::OutlinedChartBar;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedChartBar;
 
     protected static ?string $navigationLabel = 'Rekap';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Laporan';
+    protected static string|\UnitEnum|null $navigationGroup = 'Laporan';
 
     protected static ?int $navigationSort = 2;
 
@@ -60,12 +60,14 @@ class RekapDasawisma extends Page
         if ($pengguna?->adalahKader()) {
             $this->tingkat = 'DASAWISMA';
             $this->wilayahId = $pengguna->dasawisma_id;
+
             return;
         }
 
         if ($pengguna?->adalahPengurus() && $pengguna->wilayah) {
             $this->tingkat = $pengguna->wilayah->tingkat;
             $this->wilayahId = $pengguna->wilayah->id;
+
             return;
         }
 
@@ -93,7 +95,7 @@ class RekapDasawisma extends Page
 
     public function getTitle(): string
     {
-        return 'Rekap ' . (self::JENJANG[$this->tingkat] ?? 'Dasawisma');
+        return 'Rekap '.(self::JENJANG[$this->tingkat] ?? 'Dasawisma');
     }
 
     public function getSubheading(): ?string

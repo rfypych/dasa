@@ -17,7 +17,9 @@ class StatusDanRekapTest extends TestCase
     use RefreshDatabase;
 
     private Wilayah $dasawisma;
+
     private Keluarga $keluarga;
+
     private Anggota $ibu;
 
     protected function setUp(): void

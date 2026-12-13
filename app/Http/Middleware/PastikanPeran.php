@@ -11,9 +11,10 @@ class PastikanPeran
     public function handle(Request $request, Closure $next, string ...$peran): Response
     {
         $pengguna = $request->user();
-        if (!$pengguna || !in_array($pengguna->peran, $peran, true)) {
+        if (! $pengguna || ! in_array($pengguna->peran, $peran, true)) {
             abort(403, 'Halaman ini tidak dapat dibuka dengan peran Anda.');
         }
+
         return $next($request);
     }
 }

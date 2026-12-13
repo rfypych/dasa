@@ -20,6 +20,7 @@ class WilayahController extends Controller
             'RT' => Wilayah::where('tingkat', 'RW')->get(),
             'DASAWISMA' => Wilayah::where('tingkat', 'RT')->get(),
         ];
+
         return view('wilayah.index', compact('semua', 'indukUntuk'));
     }
 
@@ -44,7 +45,8 @@ class WilayahController extends Controller
 
         $wilayah = Wilayah::create($data);
         Riwayat::catat('Tambah wilayah', 'wilayah', $wilayah->id, $wilayah->namaLengkap());
-        return back()->with('berhasil', 'Wilayah ' . $wilayah->namaLengkap() . ' sudah ditambahkan.');
+
+        return back()->with('berhasil', 'Wilayah '.$wilayah->namaLengkap().' sudah ditambahkan.');
     }
 
     public function update(Request $request, Wilayah $wilayah)
@@ -54,7 +56,8 @@ class WilayahController extends Controller
         ], ['nama.required' => 'Nama wilayah belum diisi.']);
         $wilayah->update($data);
         Riwayat::catat('Ubah nama wilayah', 'wilayah', $wilayah->id, $wilayah->namaLengkap());
-        return back()->with('berhasil', 'Nama wilayah sudah diubah menjadi ' . $wilayah->namaLengkap() . '.');
+
+        return back()->with('berhasil', 'Nama wilayah sudah diubah menjadi '.$wilayah->namaLengkap().'.');
     }
 
     public function destroy(Wilayah $wilayah)
@@ -72,6 +75,7 @@ class WilayahController extends Controller
         $nama = $wilayah->namaLengkap();
         $wilayah->delete();
         Riwayat::catat('Hapus wilayah', 'wilayah', null, $nama);
-        return back()->with('berhasil', 'Wilayah ' . $nama . ' sudah dihapus.');
+
+        return back()->with('berhasil', 'Wilayah '.$nama.' sudah dihapus.');
     }
 }

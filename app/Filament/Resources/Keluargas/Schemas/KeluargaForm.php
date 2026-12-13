@@ -288,7 +288,7 @@ class KeluargaForm
                 ->default(false);
 
             $medan[] = TextInput::make("kegiatan.{$slug}.keterangan")
-                ->label('Keterangan: ' . $label)
+                ->label('Keterangan: '.$label)
                 ->maxLength(100)
                 ->helperText('Boleh dikosongkan.');
         }
@@ -443,6 +443,7 @@ class KeluargaForm
                                             $hasil[(string) $posisi] = $nama !== '' ? $nama : 'Anggota belum bernama';
                                             $posisi++;
                                         }
+
                                         return $hasil;
                                     })
                                     ->searchable()

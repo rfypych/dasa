@@ -14,12 +14,12 @@ use Illuminate\Validation\ValidationException;
  */
 class Login extends BaseLogin
 {
-    public function getHeading(): string | Htmlable
+    public function getHeading(): string|Htmlable
     {
         return 'Masuk ke Pendataan Dasawisma';
     }
 
-    public function getSubheading(): string | Htmlable | null
+    public function getSubheading(): string|Htmlable|null
     {
         return 'Gunakan nama pengguna dan kata sandi yang diberikan admin desa.';
     }

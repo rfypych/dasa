@@ -23,6 +23,7 @@ class PengaturanController extends Controller
         ];
         $periode = Periode::orderByDesc('id')->get();
         $riwayat = Riwayat::with('pengguna')->orderByDesc('id')->limit(30)->get();
+
         return view('pengaturan.index', compact('identitas', 'periode', 'riwayat'));
     }
 
@@ -44,6 +45,7 @@ class PengaturanController extends Controller
             Pengaturan::simpan($kunci, $nilai);
         }
         Riwayat::catat('Ubah identitas desa', 'pengaturan');
+
         return back()->with('berhasil', 'Identitas desa sudah disimpan.');
     }
 
@@ -59,21 +61,24 @@ class PengaturanController extends Controller
         ]);
         $periode = Periode::create($data);
         Riwayat::catat('Tambah periode', 'periode', $periode->id, $periode->nama);
-        return back()->with('berhasil', 'Periode ' . $periode->nama . ' sudah ditambahkan.');
+
+        return back()->with('berhasil', 'Periode '.$periode->nama.' sudah ditambahkan.');
     }
 
     public function kunciPeriode(Periode $periode)
     {
         $periode->update(['terkunci' => true]);
         Riwayat::catat('Kunci periode', 'periode', $periode->id, $periode->nama);
-        return back()->with('berhasil', 'Periode ' . $periode->nama . ' sudah dikunci. Data pada rentang tanggal periode ini tidak dapat diubah lagi.');
+
+        return back()->with('berhasil', 'Periode '.$periode->nama.' sudah dikunci. Data pada rentang tanggal periode ini tidak dapat diubah lagi.');
     }
 
     public function bukaPeriode(Periode $periode)
     {
         $periode->update(['terkunci' => false]);
         Riwayat::catat('Buka kunci periode', 'periode', $periode->id, $periode->nama);
-        return back()->with('berhasil', 'Kunci periode ' . $periode->nama . ' sudah dibuka.');
+
+        return back()->with('berhasil', 'Kunci periode '.$periode->nama.' sudah dibuka.');
     }
 
     /** Cadangan data: unduh salinan berkas basis data SQLite. */
@@ -81,7 +86,8 @@ class PengaturanController extends Controller
     {
         $berkas = database_path('database.sqlite');
         Riwayat::catat('Unduh cadangan data', 'pengaturan');
-        return response()->download($berkas, 'cadangan-dasawisma-' . now()->format('Y-m-d-His') . '.sqlite');
+
+        return response()->download($berkas, 'cadangan-dasawisma-'.now()->format('Y-m-d-His').'.sqlite');
     }
 
     /** Pulihkan data dari berkas cadangan yang diunggah, sesudah pemeriksaan isi berkas. */
@@ -97,7 +103,7 @@ class PengaturanController extends Controller
 
         $sementara = $request->file('berkas_cadangan')->getRealPath();
         try {
-            $pdo = new \PDO('sqlite:' . $sementara);
+            $pdo = new \PDO('sqlite:'.$sementara);
             $tabel = $pdo->query("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('keluarga','anggota','wilayah')")
                 ->fetchAll(\PDO::FETCH_COLUMN);
             if (count($tabel) < 3) {
@@ -108,13 +114,14 @@ class PengaturanController extends Controller
         }
 
         // Simpan salinan pengaman dari basis data yang sedang berjalan sebelum menimpa.
-        $pengaman = database_path('database-sebelum-pulih-' . now()->format('YmdHis') . '.sqlite');
+        $pengaman = database_path('database-sebelum-pulih-'.now()->format('YmdHis').'.sqlite');
         copy(database_path('database.sqlite'), $pengaman);
         DB::disconnect('sqlite');
         copy($sementara, database_path('database.sqlite'));
         Riwayat::catat('Pulihkan data dari cadangan', 'pengaturan');
 
         auth()->logout();
+
         return redirect()->route('masuk')->with('berhasil', 'Data sudah dipulihkan dari cadangan. Masuk kembali dengan akun Anda.');
     }
 }

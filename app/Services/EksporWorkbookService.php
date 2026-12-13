@@ -31,11 +31,17 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 class EksporWorkbookService
 {
     private RekapService $rekap;
+
     private Carbon $acuan;
+
     private Wilayah $dasawisma;
+
     private ?Wilayah $rt;
+
     private ?Wilayah $rw;
+
     private ?Wilayah $dusun;
+
     private ?Wilayah $desa;
 
     /** Peta induk_id => anak, dimuat sekali agar penghitungan turunan tidak N+1. */
@@ -90,8 +96,9 @@ class EksporWorkbookService
         $this->isiRekapData($wb);
         $this->isiRekapBumil($wb);
 
-        $keluaran = tempnam(sys_get_temp_dir(), 'workbook-dasawisma-') . '.xlsx';
+        $keluaran = tempnam(sys_get_temp_dir(), 'workbook-dasawisma-').'.xlsx';
         IOFactory::createWriter($wb, 'Xlsx')->save($keluaran);
+
         return $keluaran;
     }
 
@@ -112,21 +119,23 @@ class EksporWorkbookService
 
     private function isiDataWarga(?Worksheet $ws, Keluarga $keluarga, Anggota $a): void
     {
-        if (!$ws) return;
+        if (! $ws) {
+            return;
+        }
         $atur = fn (string $sel, $nilai) => $ws->setCellValue($sel, $nilai);
-        $atur('B5', ': ' . $this->dasawisma->nama);
-        $atur('B6', ': ' . $keluarga->nama_kepala);
-        $atur('B7', ': ' . ($a->no_registrasi ?? '-'));
-        $atur('B8', ': ' . ($a->nik ?? '-'));
-        $atur('B9', ': ' . $a->nama);
-        $atur('B10', ': ' . ($a->jabatan_pkk ?? '-'));
+        $atur('B5', ': '.$this->dasawisma->nama);
+        $atur('B6', ': '.$keluarga->nama_kepala);
+        $atur('B7', ': '.($a->no_registrasi ?? '-'));
+        $atur('B8', ': '.($a->nik ?? '-'));
+        $atur('B9', ': '.$a->nama);
+        $atur('B10', ': '.($a->jabatan_pkk ?? '-'));
         // Kotak pilihan pada sheet ini berupa teks berisi tanda □; pilihan yang
         // sesuai diganti tandanya menjadi ■, mengikuti cara kader memberi tanda.
-        $atur('B11', ': ' . ($a->jenis_kelamin === 'L' ? '■' : '□') . ' Laki Laki');
-        $atur('C11', ($a->jenis_kelamin === 'P' ? '■' : '□') . ' Perempuan');
-        $atur('B12', ': ' . ($a->tempat_lahir ?? '-'));
+        $atur('B11', ': '.($a->jenis_kelamin === 'L' ? '■' : '□').' Laki Laki');
+        $atur('C11', ($a->jenis_kelamin === 'P' ? '■' : '□').' Perempuan');
+        $atur('B12', ': '.($a->tempat_lahir ?? '-'));
         $umur = $a->umurPada($this->acuan);
-        $atur('B13', ': ' . ($a->tanggal_lahir?->format('d/m/Y') ?? '-') . ' / ' . ($umur !== null ? $umur . ' ' : ''));
+        $atur('B13', ': '.($a->tanggal_lahir?->format('d/m/Y') ?? '-').' / '.($umur !== null ? $umur.' ' : ''));
         $kawin = [
             'B14' => ': □ Menikah', 'C14' => '□ Lajang', 'D14' => '□ Janda', 'E14' => '□ Duda',
         ];
@@ -144,7 +153,7 @@ class EksporWorkbookService
             $atur('C15', '□ Anggota Keluarga');
         } else {
             $atur('B15', ': □ Kepala Rumah Tangga');
-            $atur('C15', '■ Anggota Keluarga, status: ' . ($a->status_dalam_keluarga ?? '-'));
+            $atur('C15', '■ Anggota Keluarga, status: '.($a->status_dalam_keluarga ?? '-'));
         }
         $agamaSel = [
             'Islam' => 'B16', 'Kristen' => 'C16', 'Katolik' => 'D16', 'Hindu' => 'E16',
@@ -152,7 +161,7 @@ class EksporWorkbookService
         ];
         foreach ($agamaSel as $namaAgama => $sel) {
             $teksAsli = (string) $ws->getCell($sel)->getValue();
-            $atur($sel, str_replace('□', $a->agama === $namaAgama ? '■' : '□', $teksAsli === '' ? '□ ' . $namaAgama : $teksAsli));
+            $atur($sel, str_replace('□', $a->agama === $namaAgama ? '■' : '□', $teksAsli === '' ? '□ '.$namaAgama : $teksAsli));
         }
         // Pilihan "Kepercayaan lain" pada templat berada di sel B18.
         if ($a->agama === 'Lainnya') {
@@ -161,9 +170,9 @@ class EksporWorkbookService
                 $atur('B18', str_replace('□', '■', $teksAsli));
             }
         }
-        $atur('B19', ': ' . ($a->alamat ?? $keluarga->alamat ?? '-'));
-        $atur('B20', 'Desa/Kel ' . $this->pengaturan('nama_desa', '') . ' Kec. ' . $this->pengaturan('kecamatan', ''));
-        $atur('B21', 'Kab/Kota ' . $this->pengaturan('kabupaten', '') . ' Prov. ' . $this->pengaturan('provinsi', ''));
+        $atur('B19', ': '.($a->alamat ?? $keluarga->alamat ?? '-'));
+        $atur('B20', 'Desa/Kel '.$this->pengaturan('nama_desa', '').' Kec. '.$this->pengaturan('kecamatan', ''));
+        $atur('B21', 'Kab/Kota '.$this->pengaturan('kabupaten', '').' Prov. '.$this->pengaturan('provinsi', ''));
         $pendidikanSel = [
             'Tidak Sekolah' => 'B22', 'Buta Huruf' => 'B22', 'Tidak Tamat SD' => 'B22', 'Belum Sekolah' => 'B22',
             'SD' => 'C22', 'SMP' => 'D22', 'SMA' => 'B23', 'Diploma' => 'B24',
@@ -185,20 +194,20 @@ class EksporWorkbookService
                 $atur($sel, str_replace('□', ($pekerjaanSel[$a->pekerjaan] ?? null) === $sel ? '■' : '□', $teksAsli));
             }
         }
-        if ($a->pekerjaan && !isset($pekerjaanSel[$a->pekerjaan])) {
-            $atur('D26', '■ Lainnya: ' . $a->pekerjaan);
+        if ($a->pekerjaan && ! isset($pekerjaanSel[$a->pekerjaan])) {
+            $atur('D26', '■ Lainnya: '.$a->pekerjaan);
         }
         $yaTidak = function (string $selYa, string $selTidak, ?bool $nilai, string $labelYa = 'Ya', string $labelTidak = 'Tidak') use ($atur) {
-            $atur($selYa, ': ' . ($nilai === true ? '■' : '□') . ' ' . $labelYa);
-            $atur($selTidak, ($nilai === false ? '■' : '□') . ' ' . $labelTidak);
+            $atur($selYa, ': '.($nilai === true ? '■' : '□').' '.$labelYa);
+            $atur($selTidak, ($nilai === false ? '■' : '□').' '.$labelTidak);
         };
         $yaTidak('B27', 'C27', $a->akseptor_kb);
         if ($a->jenis_kb) {
-            $ws->setCellValue('C27', $ws->getCell('C27')->getValue() . ' Jenis Akseptor KB: ' . $a->jenis_kb);
+            $ws->setCellValue('C27', $ws->getCell('C27')->getValue().' Jenis Akseptor KB: '.$a->jenis_kb);
         }
         $yaTidak('B28', 'C28', $a->ikut_posyandu);
         if ($a->frekuensi_posyandu) {
-            $ws->setCellValue('C28', $ws->getCell('C28')->getValue() . ' Frekuensi ' . $a->frekuensi_posyandu);
+            $ws->setCellValue('C28', $ws->getCell('C28')->getValue().' Frekuensi '.$a->frekuensi_posyandu);
         }
         $yaTidak('B29', 'C29', $a->ikut_bkb);
         $yaTidak('B31', 'C31', $a->punya_tabungan);
@@ -217,25 +226,27 @@ class EksporWorkbookService
             if ($selPaket !== null) {
                 $atur($selPaket, str_replace('□', '■', (string) $ws->getCell($selPaket)->getValue()));
             } else {
-                $atur('B33', ': Jenis: ' . $a->jenis_kelompok_belajar);
+                $atur('B33', ': Jenis: '.$a->jenis_kelompok_belajar);
             }
         }
         $yaTidak('B34', 'C34', $a->ikut_paud);
         $yaTidak('B35', 'C35', $a->ikut_koperasi);
         if ($a->jenis_koperasi) {
-            $ws->setCellValue('C35', $ws->getCell('C35')->getValue() . ' Jenis Koperasi: ' . $a->jenis_koperasi);
+            $ws->setCellValue('C35', $ws->getCell('C35')->getValue().' Jenis Koperasi: '.$a->jenis_koperasi);
         }
     }
 
     private function isiKegiatanWarga(?Worksheet $ws, Anggota $a): void
     {
-        if (!$ws) return;
+        if (! $ws) {
+            return;
+        }
         $baris = 5;
         foreach (Anggota::KEGIATAN as $namaKegiatan) {
             $keg = $a->kegiatan->firstWhere('kegiatan', $namaKegiatan);
-            $ws->setCellValue('C' . $baris, $keg?->ikut ? 'Y' : 'T');
+            $ws->setCellValue('C'.$baris, $keg?->ikut ? 'Y' : 'T');
             if ($keg?->keterangan) {
-                $ws->setCellValue('D' . $baris, $keg->keterangan);
+                $ws->setCellValue('D'.$baris, $keg->keterangan);
             }
             $baris++;
         }
@@ -243,12 +254,14 @@ class EksporWorkbookService
 
     private function isiDataKeluarga(?Worksheet $ws, Keluarga $keluarga): void
     {
-        if (!$ws) return;
+        if (! $ws) {
+            return;
+        }
         $r = $this->rekap->ringkasanKeluarga($keluarga);
-        $ws->setCellValue('A6', 'Dasa Wisma ' . $this->dasawisma->nama);
-        $ws->setCellValue('A7', 'RT ' . ($this->rt?->nama ?? '') . ' RW ' . ($this->rw?->nama ?? ''));
-        $ws->setCellValue('A8', 'Desa/Kel ' . $this->pengaturan('nama_desa', ''));
-        $ws->setCellValue('A9', 'Kab/Kota ' . $this->pengaturan('kabupaten', ''));
+        $ws->setCellValue('A6', 'Dasa Wisma '.$this->dasawisma->nama);
+        $ws->setCellValue('A7', 'RT '.($this->rt?->nama ?? '').' RW '.($this->rw?->nama ?? ''));
+        $ws->setCellValue('A8', 'Desa/Kel '.$this->pengaturan('nama_desa', ''));
+        $ws->setCellValue('A9', 'Kab/Kota '.$this->pengaturan('kabupaten', ''));
         $ws->setCellValue('D11', $keluarga->nama_kepala);
         $ws->setCellValue('D12', $r['jumlah_anggota']);
         $ws->setCellValue('E13', $r['laki_laki']);
@@ -258,23 +271,25 @@ class EksporWorkbookService
         $ws->setCellValue('D18', $r['pus']);
         $ws->setCellValue('F18', $r['wus']);
         $ws->setCellValue('H18', $r['tiga_buta']);
-        $ws->setCellValue('A19', 'e) Ibu Hamil ' . $r['ibu_hamil'] . ' orang');
+        $ws->setCellValue('A19', 'e) Ibu Hamil '.$r['ibu_hamil'].' orang');
         $ws->setCellValue('D19', $r['ibu_menyusui']);
         $ws->setCellValue('F19', $r['lansia']);
 
         $baris = 24;
         foreach ($keluarga->anggota as $i => $a) {
-            if ($baris > 30) break; // baris 31 pada templat berisi catatan kaki
-            $ws->setCellValue('A' . $baris, $i + 1);
-            $ws->setCellValue('B' . $baris, $a->no_registrasi);
-            $ws->setCellValue('C' . $baris, $a->nama);
-            $ws->setCellValue('D' . $baris, $a->status_dalam_keluarga);
-            $ws->setCellValue('E' . $baris, $a->status_perkawinan);
-            $ws->setCellValue($a->jenis_kelamin === 'L' ? 'F' . $baris : 'G' . $baris, $a->jenis_kelamin);
+            if ($baris > 30) {
+                break;
+            } // baris 31 pada templat berisi catatan kaki
+            $ws->setCellValue('A'.$baris, $i + 1);
+            $ws->setCellValue('B'.$baris, $a->no_registrasi);
+            $ws->setCellValue('C'.$baris, $a->nama);
+            $ws->setCellValue('D'.$baris, $a->status_dalam_keluarga);
+            $ws->setCellValue('E'.$baris, $a->status_perkawinan);
+            $ws->setCellValue($a->jenis_kelamin === 'L' ? 'F'.$baris : 'G'.$baris, $a->jenis_kelamin);
             $umur = $a->umurPada($this->acuan);
-            $ws->setCellValue('H' . $baris, ($a->tanggal_lahir?->format('d-m-Y') ?? '') . ($umur !== null ? ' / ' . $umur . ' Th' : ''));
-            $ws->setCellValue('I' . $baris, $a->pendidikan);
-            $ws->setCellValue('J' . $baris, $a->pekerjaan);
+            $ws->setCellValue('H'.$baris, ($a->tanggal_lahir?->format('d-m-Y') ?? '').($umur !== null ? ' / '.$umur.' Th' : ''));
+            $ws->setCellValue('I'.$baris, $a->pendidikan);
+            $ws->setCellValue('J'.$baris, $a->pekerjaan);
             $baris++;
         }
 
@@ -285,10 +300,14 @@ class EksporWorkbookService
             $tebal('E33');
         } elseif ($keluarga->makanan_pokok) {
             $tebal('G33');
-            $ws->setCellValue('G33', 'Non Beras Jenis: ' . $keluarga->makanan_pokok);
+            $ws->setCellValue('G33', 'Non Beras Jenis: '.$keluarga->makanan_pokok);
         }
-        if ($keluarga->punya_jamban !== null) $tebal($keluarga->punya_jamban ? 'E34' : 'G34');
-        if ($keluarga->jumlah_jamban !== null) $ws->setCellValue('J34', $keluarga->jumlah_jamban);
+        if ($keluarga->punya_jamban !== null) {
+            $tebal($keluarga->punya_jamban ? 'E34' : 'G34');
+        }
+        if ($keluarga->jumlah_jamban !== null) {
+            $ws->setCellValue('J34', $keluarga->jumlah_jamban);
+        }
         match (true) {
             $keluarga->sumber_air === 'PDAM' => $tebal('E35'),
             in_array($keluarga->sumber_air, ['Sumur Bor', 'Sumur Gali', 'Sumur'], true) => $tebal('G35'),
@@ -296,54 +315,74 @@ class EksporWorkbookService
             $keluarga->sumber_air !== null => $tebal('K35'),
             default => null,
         };
-        if ($keluarga->tempat_sampah !== null) $tebal($keluarga->tempat_sampah ? 'E36' : 'G36');
-        if ($keluarga->saluran_air_limbah !== null) $tebal($keluarga->saluran_air_limbah ? 'E37' : 'G37');
-        if ($keluarga->kriteria_rumah === 'Sehat') $tebal('E38');
-        if ($keluarga->kriteria_rumah === 'Kurang Sehat') $tebal('G38');
-        if ($keluarga->ikut_up2k !== null) $tebal($keluarga->ikut_up2k ? 'E39' : 'G39');
-        if ($keluarga->ikut_up2k && $keluarga->jenis_usaha_up2k) {
-            $ws->setCellValue('E39', 'Ya (jenis usaha: ' . $keluarga->jenis_usaha_up2k . ')');
+        if ($keluarga->tempat_sampah !== null) {
+            $tebal($keluarga->tempat_sampah ? 'E36' : 'G36');
         }
-        if ($keluarga->usaha_kesehatan_lingkungan !== null) $tebal($keluarga->usaha_kesehatan_lingkungan ? 'E40' : 'G40');
+        if ($keluarga->saluran_air_limbah !== null) {
+            $tebal($keluarga->saluran_air_limbah ? 'E37' : 'G37');
+        }
+        if ($keluarga->kriteria_rumah === 'Sehat') {
+            $tebal('E38');
+        }
+        if ($keluarga->kriteria_rumah === 'Kurang Sehat') {
+            $tebal('G38');
+        }
+        if ($keluarga->ikut_up2k !== null) {
+            $tebal($keluarga->ikut_up2k ? 'E39' : 'G39');
+        }
+        if ($keluarga->ikut_up2k && $keluarga->jenis_usaha_up2k) {
+            $ws->setCellValue('E39', 'Ya (jenis usaha: '.$keluarga->jenis_usaha_up2k.')');
+        }
+        if ($keluarga->usaha_kesehatan_lingkungan !== null) {
+            $tebal($keluarga->usaha_kesehatan_lingkungan ? 'E40' : 'G40');
+        }
     }
 
     private function isiBarisSederhana(?Worksheet $ws, $baris): void
     {
-        if (!$ws) return;
+        if (! $ws) {
+            return;
+        }
         $r = 7;
         foreach ($baris as $i => $item) {
-            if ($r > 16) break;
-            $ws->setCellValue('A' . $r, $i + 1);
-            $ws->setCellValue('B' . $r, $item->kategori);
-            $ws->setCellValue('C' . $r, $item->komoditi);
-            $ws->setCellValue('D' . $r, $item->jumlah);
+            if ($r > 16) {
+                break;
+            }
+            $ws->setCellValue('A'.$r, $i + 1);
+            $ws->setCellValue('B'.$r, $item->kategori);
+            $ws->setCellValue('C'.$r, $item->komoditi);
+            $ws->setCellValue('D'.$r, $item->jumlah);
             $r++;
         }
     }
 
     private function isiCatatanKeluarga(?Worksheet $ws, Keluarga $keluarga): void
     {
-        if (!$ws) return;
-        $ws->setCellValue('D7', ': ' . $keluarga->nama_kepala);
-        $ws->setCellValue('D8', ': ' . $this->dasawisma->nama);
-        $ws->setCellValue('D9', ': ' . $this->acuan->year);
+        if (! $ws) {
+            return;
+        }
+        $ws->setCellValue('D7', ': '.$keluarga->nama_kepala);
+        $ws->setCellValue('D8', ': '.$this->dasawisma->nama);
+        $ws->setCellValue('D9', ': '.$this->acuan->year);
         if ($keluarga->kriteria_rumah) {
-            $ws->setCellValue('N7', ': ' . ($keluarga->kriteria_rumah === 'Sehat' ? 'Layak huni' : 'Tidak layak huni'));
+            $ws->setCellValue('N7', ': '.($keluarga->kriteria_rumah === 'Sehat' ? 'Layak huni' : 'Tidak layak huni'));
         }
         if ($keluarga->punya_jamban !== null) {
-            $ws->setCellValue('N8', ': ' . ($keluarga->punya_jamban ? 'Ada' : 'Tidak'));
+            $ws->setCellValue('N8', ': '.($keluarga->punya_jamban ? 'Ada' : 'Tidak'));
         }
-        if ($keluarga->jumlah_jamban !== null) $ws->setCellValue('P8', $keluarga->jumlah_jamban);
+        if ($keluarga->jumlah_jamban !== null) {
+            $ws->setCellValue('P8', $keluarga->jumlah_jamban);
+        }
         if ($keluarga->sumber_air) {
             $label = match (true) {
                 $keluarga->sumber_air === 'PDAM' => 'PDAM',
                 in_array($keluarga->sumber_air, ['Sumur Bor', 'Sumur Gali', 'Sumur'], true) => 'Sumur',
-                default => 'Lainnya: ' . $keluarga->sumber_air,
+                default => 'Lainnya: '.$keluarga->sumber_air,
             };
-            $ws->setCellValue('N9', ': ' . $label);
+            $ws->setCellValue('N9', ': '.$label);
         }
         if ($keluarga->tempat_sampah !== null) {
-            $ws->setCellValue('N10', ': ' . ($keluarga->tempat_sampah ? 'Ada' : 'Tidak'));
+            $ws->setCellValue('N10', ': '.($keluarga->tempat_sampah ? 'Ada' : 'Tidak'));
         }
 
         // Kolom kegiatan K sampai R dipetakan menurut label kolomnya:
@@ -355,29 +394,51 @@ class EksporWorkbookService
         $tanpaKolom = ['Rukun Kematian', 'Kegiatan Keagamaan', 'Jimpitan', 'Arisan', 'Lain Lain'];
         $baris = 15;
         foreach ($keluarga->anggota as $a) {
-            if ($baris > 42) break; // templat berhenti pada baris 42
-            $ws->setCellValue('A' . $baris, $baris - 14);
-            $ws->setCellValue('B' . $baris, $a->nama);
-            $ws->setCellValue('C' . $baris, $a->status_perkawinan);
-            $ws->setCellValue('D' . $baris, $a->jenis_kelamin);
-            $ws->setCellValue('E' . $baris, $a->tempat_lahir);
+            if ($baris > 42) {
+                break;
+            } // templat berhenti pada baris 42
+            $ws->setCellValue('A'.$baris, $baris - 14);
+            $ws->setCellValue('B'.$baris, $a->nama);
+            $ws->setCellValue('C'.$baris, $a->status_perkawinan);
+            $ws->setCellValue('D'.$baris, $a->jenis_kelamin);
+            $ws->setCellValue('E'.$baris, $a->tempat_lahir);
             $umur = $a->umurPada($this->acuan);
-            $ws->setCellValue('F' . $baris, ($a->tanggal_lahir?->format('d-m-Y') ?? '') . ($umur !== null ? ' / ' . $umur . ' Th' : ''));
-            $ws->setCellValue('G' . $baris, $a->agama);
-            $ws->setCellValue('H' . $baris, $a->pendidikan);
-            $ws->setCellValue('I' . $baris, $a->pekerjaan);
-            if ($a->berkebutuhan_khusus) $ws->setCellValue('J' . $baris, 'V');
+            $ws->setCellValue('F'.$baris, ($a->tanggal_lahir?->format('d-m-Y') ?? '').($umur !== null ? ' / '.$umur.' Th' : ''));
+            $ws->setCellValue('G'.$baris, $a->agama);
+            $ws->setCellValue('H'.$baris, $a->pendidikan);
+            $ws->setCellValue('I'.$baris, $a->pekerjaan);
+            if ($a->berkebutuhan_khusus) {
+                $ws->setCellValue('J'.$baris, 'V');
+            }
             $ikut = fn (string $nama) => $a->kegiatan->firstWhere('kegiatan', $nama)?->ikut;
-            if ($ikut('Penghayatan dan Pengamalan Pancasila')) $ws->setCellValue('K' . $baris, 'V');
-            if ($ikut('Kerjabakti')) $ws->setCellValue('L' . $baris, 'V');
-            if ($a->ikut_kelompok_belajar) $ws->setCellValue('M' . $baris, 'V');
-            if ($a->ikut_koperasi) $ws->setCellValue('N' . $baris, 'V');
-            if ($a->ikut_pangan) $ws->setCellValue('O' . $baris, 'V');
-            if ($a->ikut_sandang) $ws->setCellValue('P' . $baris, 'V');
-            if ($a->ikut_posyandu) $ws->setCellValue('Q' . $baris, 'V');
-            if ($a->ikut_perencanaan_sehat) $ws->setCellValue('R' . $baris, 'V');
+            if ($ikut('Penghayatan dan Pengamalan Pancasila')) {
+                $ws->setCellValue('K'.$baris, 'V');
+            }
+            if ($ikut('Kerjabakti')) {
+                $ws->setCellValue('L'.$baris, 'V');
+            }
+            if ($a->ikut_kelompok_belajar) {
+                $ws->setCellValue('M'.$baris, 'V');
+            }
+            if ($a->ikut_koperasi) {
+                $ws->setCellValue('N'.$baris, 'V');
+            }
+            if ($a->ikut_pangan) {
+                $ws->setCellValue('O'.$baris, 'V');
+            }
+            if ($a->ikut_sandang) {
+                $ws->setCellValue('P'.$baris, 'V');
+            }
+            if ($a->ikut_posyandu) {
+                $ws->setCellValue('Q'.$baris, 'V');
+            }
+            if ($a->ikut_perencanaan_sehat) {
+                $ws->setCellValue('R'.$baris, 'V');
+            }
             $ket = collect($tanpaKolom)->filter(fn ($n) => $ikut($n))->implode(', ');
-            if ($ket !== '') $ws->setCellValue('S' . $baris, $ket);
+            if ($ket !== '') {
+                $ws->setCellValue('S'.$baris, $ket);
+            }
             $baris++;
         }
     }
@@ -392,6 +453,7 @@ class EksporWorkbookService
         $sungai = $r['per_sumber_air']['Sungai'] ?? 0;
         $dll = array_sum($r['per_sumber_air']) - $pdam - $sumur - $sungai;
         $beras = $r['per_makanan_pokok']['Beras'] ?? 0;
+
         return [
             'kk' => $r['jumlah_kk'],
             'tot_l' => $r['laki_laki'], 'tot_p' => $r['perempuan'],
@@ -416,11 +478,12 @@ class EksporWorkbookService
     {
         for ($r = $dariBaris; $r <= $ws->getHighestRow(); $r++) {
             foreach (['A', 'B', 'C', 'D', 'E', 'F'] as $kol) {
-                if (strtoupper(trim((string) $ws->getCell($kol . $r)->getValue())) === 'JUMLAH') {
+                if (strtoupper(trim((string) $ws->getCell($kol.$r)->getValue())) === 'JUMLAH') {
                     return $r;
                 }
             }
         }
+
         return null;
     }
 
@@ -433,6 +496,7 @@ class EksporWorkbookService
                 ->groupBy('induk_id')
                 ->all();
         }
+
         return $this->petaAnak;
     }
 
@@ -444,9 +508,10 @@ class EksporWorkbookService
 
     private function pengaturan(string $kunci, ?string $bawaan = null): ?string
     {
-        if (!array_key_exists($kunci, $this->cachePengaturan)) {
+        if (! array_key_exists($kunci, $this->cachePengaturan)) {
             $this->cachePengaturan[$kunci] = Pengaturan::ambil($kunci, $bawaan);
         }
+
         return $this->cachePengaturan[$kunci] ?? $bawaan;
     }
 
@@ -462,7 +527,9 @@ class EksporWorkbookService
      */
     private function muatAgregat(): void
     {
-        if ($this->ringkasanDasawisma !== null) return;
+        if ($this->ringkasanDasawisma !== null) {
+            return;
+        }
 
         $this->ringkasanDasawisma = [];
         $this->bumilDasawisma = [];
@@ -502,30 +569,37 @@ class EksporWorkbookService
                 $a[$kunci] = ($a[$kunci] ?? 0) + $nilai;
             }
         }
+
         return $a;
     }
 
     private function ringkasanWilayah(Wilayah $w): array
     {
-        if (isset($this->cacheRingkasan[$w->id])) return $this->cacheRingkasan[$w->id];
+        if (isset($this->cacheRingkasan[$w->id])) {
+            return $this->cacheRingkasan[$w->id];
+        }
 
         $this->muatAgregat();
         $hasil = $this->rekap->ringkasanKosong();
         foreach ($this->idDasawismaLokal($w) as $id) {
             $hasil = $this->tambahAngka($hasil, $this->ringkasanDasawisma[$id] ?? []);
         }
+
         return $this->cacheRingkasan[$w->id] = $hasil;
     }
 
     private function statistikBumilWilayah(Wilayah $w): array
     {
-        if (isset($this->cacheBumil[$w->id])) return $this->cacheBumil[$w->id];
+        if (isset($this->cacheBumil[$w->id])) {
+            return $this->cacheBumil[$w->id];
+        }
 
         $this->muatAgregat();
         $hasil = $this->rekap->statistikBumilKosong();
         foreach ($this->idDasawismaLokal($w) as $id) {
             $hasil = $this->tambahAngka($hasil, $this->bumilDasawisma[$id] ?? []);
         }
+
         return $this->cacheBumil[$w->id] = $hasil;
     }
 
@@ -536,17 +610,19 @@ class EksporWorkbookService
         foreach ($this->petaAnak()[$w->id] ?? [] as $anak) {
             $hasil = array_merge($hasil, $this->keturunanLokal($anak, true));
         }
+
         return $hasil;
     }
 
     private function jumlahTurunan(Wilayah $w, string $tingkat): int
     {
-        $kunci = $w->id . '|' . $tingkat;
-        if (!array_key_exists($kunci, $this->cacheTurunan)) {
+        $kunci = $w->id.'|'.$tingkat;
+        if (! array_key_exists($kunci, $this->cacheTurunan)) {
             $this->cacheTurunan[$kunci] = collect($this->keturunanLokal($w, false))
                 ->where('tingkat', $tingkat)
                 ->count();
         }
+
         return $this->cacheTurunan[$kunci];
     }
 
@@ -556,6 +632,7 @@ class EksporWorkbookService
         if ($w->tingkat === 'DASAWISMA') {
             return [$w->id];
         }
+
         return collect($this->keturunanLokal($w))
             ->where('tingkat', 'DASAWISMA')
             ->pluck('id')
@@ -572,17 +649,19 @@ class EksporWorkbookService
         $batas = $barisJumlah !== null ? $barisJumlah - 1 : $barisMulai + 24;
         $baris = $barisMulai;
         foreach ($daftarUnit as $unit) {
-            if ($baris > $batas) break;
-            $ws->setCellValue('A' . $baris, $baris - $barisMulai + 1);
-            $ws->setCellValue('B' . $baris, $unit['nama']);
+            if ($baris > $batas) {
+                break;
+            }
+            $ws->setCellValue('A'.$baris, $baris - $barisMulai + 1);
+            $ws->setCellValue('B'.$baris, $unit['nama']);
             foreach ($petaKolom as $kunci => $kolom) {
-                $ws->setCellValue($kolom . $baris, $unit['nilai'][$kunci] ?? 0);
+                $ws->setCellValue($kolom.$baris, $unit['nilai'][$kunci] ?? 0);
             }
             $baris++;
         }
         if ($barisJumlah !== null) {
             foreach ($petaKolom as $kunci => $kolom) {
-                $ws->setCellValue($kolom . $barisJumlah, $total[$kunci] ?? 0);
+                $ws->setCellValue($kolom.$barisJumlah, $total[$kunci] ?? 0);
             }
         }
     }
@@ -595,7 +674,7 @@ class EksporWorkbookService
         $ws = $wb->getSheetByName('rekap cat data &keg.warga');
         if ($ws) {
             $ws->setCellValue('X6', $this->dasawisma->nama);
-            $ws->setCellValue('X7', ($this->rt?->nama ?? '') . ' / ' . ($this->rw?->nama ?? ''));
+            $ws->setCellValue('X7', ($this->rt?->nama ?? '').' / '.($this->rw?->nama ?? ''));
             $ws->setCellValue('X8', $this->pengaturan('nama_desa', ''));
             $ws->setCellValue('X9', $tahun);
             $peta = [
@@ -619,7 +698,7 @@ class EksporWorkbookService
         $ws = $wb->getSheetByName('rekap cat data &keg.warga rt');
         if ($ws && $this->rt) {
             $ws->setCellValue('Y6', $this->dasawisma->nama);
-            $ws->setCellValue('Y7', ($this->rt->nama ?? '') . ' / ' . ($this->rw?->nama ?? ''));
+            $ws->setCellValue('Y7', ($this->rt->nama ?? '').' / '.($this->rw?->nama ?? ''));
             $ws->setCellValue('Y8', $this->pengaturan('nama_desa', ''));
             $ws->setCellValue('Y9', $tahun);
             $peta = [
@@ -631,6 +710,7 @@ class EksporWorkbookService
             ];
             $unit = collect($this->anakDari($this->rt))->map(function (Wilayah $dUnit) {
                 $r = $this->ringkasanWilayah($dUnit);
+
                 return ['nama' => $dUnit->nama, 'nilai' => array_merge($this->nilaiUnit($r), [
                     'jml_krt' => $r['jumlah_krt'],
                 ])];
@@ -644,7 +724,7 @@ class EksporWorkbookService
         $ws = $wb->getSheetByName('rekap cat data &keg.warga rw');
         if ($ws && $this->rw) {
             $ws->setCellValue('AA6', $this->dasawisma->nama);
-            $ws->setCellValue('AA7', ($this->rt?->nama ?? '') . ' / ' . ($this->rw->nama ?? ''));
+            $ws->setCellValue('AA7', ($this->rt?->nama ?? '').' / '.($this->rw->nama ?? ''));
             $ws->setCellValue('AA8', $this->pengaturan('nama_desa', ''));
             $ws->setCellValue('AA9', $tahun);
             $peta = [
@@ -657,6 +737,7 @@ class EksporWorkbookService
             ];
             $unit = collect($this->anakDari($this->rw))->map(function (Wilayah $rtUnit) {
                 $r = $this->ringkasanWilayah($rtUnit);
+
                 return ['nama' => $rtUnit->nama, 'nilai' => array_merge($this->nilaiUnit($r), [
                     'jml_dasawisma' => $this->jumlahTurunan($rtUnit, 'DASAWISMA'),
                     'jml_krt' => $r['jumlah_krt'],
@@ -674,7 +755,7 @@ class EksporWorkbookService
         $ws = $wb->getSheetByName('rekap cat data &keg.warga dsn');
         if ($ws && $this->dusun) {
             $ws->setCellValue('AB6', $this->dasawisma->nama);
-            $ws->setCellValue('AB7', ($this->rt?->nama ?? '') . ' / ' . ($this->rw?->nama ?? ''));
+            $ws->setCellValue('AB7', ($this->rt?->nama ?? '').' / '.($this->rw?->nama ?? ''));
             $ws->setCellValue('AB8', $this->pengaturan('nama_desa', ''));
             $ws->setCellValue('AB9', $tahun);
             $peta = [
@@ -688,6 +769,7 @@ class EksporWorkbookService
             ];
             $unit = collect($this->anakDari($this->dusun))->map(function (Wilayah $rwUnit) {
                 $r = $this->ringkasanWilayah($rwUnit);
+
                 return ['nama' => $rwUnit->nama, 'nilai' => array_merge($this->nilaiUnit($r), [
                     'jml_rt' => $this->jumlahTurunan($rwUnit, 'RT'),
                     'jml_dasawisma' => $this->jumlahTurunan($rwUnit, 'DASAWISMA'),
@@ -721,6 +803,7 @@ class EksporWorkbookService
             ];
             $unit = collect($this->anakDari($this->desa))->map(function (Wilayah $dusunUnit) {
                 $r = $this->ringkasanWilayah($dusunUnit);
+
                 return ['nama' => $dusunUnit->nama, 'nilai' => array_merge($this->nilaiUnit($r), [
                     'jml_rw' => $this->jumlahTurunan($dusunUnit, 'RW'),
                     'jml_rt' => $this->jumlahTurunan($dusunUnit, 'RT'),
@@ -748,8 +831,8 @@ class EksporWorkbookService
         $ws->setCellValue('F11', $this->rw?->nama ?? '');
         $ws->setCellValue('F12', $this->dusun?->nama ?? '');
         $ws->setCellValue('F13', $this->pengaturan('nama_desa', ''));
-        $ws->setCellValue('B15', ': ' . self::NAMA_BULAN[$this->acuan->month]);
-        $ws->setCellValue('B16', ': ' . $this->acuan->year);
+        $ws->setCellValue('B15', ': '.self::NAMA_BULAN[$this->acuan->month]);
+        $ws->setCellValue('B16', ': '.$this->acuan->year);
 
         // Rekap bumil adalah laporan bulanan: rincian peristiwa yang terjadi
         // pada bulan lain tidak ikut ditulis, agar baris dan angka JUMLAH
@@ -757,71 +840,103 @@ class EksporWorkbookService
         $barisBumil = array_values(array_filter(
             $this->rekap->barisBumil([$this->dasawisma->id]),
             function (array $b): bool {
-                if ($b['status'] === 'Hamil') return true;
+                if ($b['status'] === 'Hamil') {
+                    return true;
+                }
                 $tanggal = $b['tanggal_lahir'] ?? $b['tanggal_meninggal'];
+
                 return $tanggal !== null && $tanggal->isSameMonth($this->acuan);
             },
         ));
         $baris = 23;
         $jml = ['F' => 0, 'G' => 0, 'I' => 0, 'J' => 0, 'M' => 0, 'N' => 0];
         foreach ($barisBumil as $b) {
-            if ($baris > 29) break; // baris 30 adalah JUMLAH pada templat
-            $ws->setCellValue('A' . $baris, $baris - 22);
-            $ws->setCellValue('B' . $baris, $b['nama_ibu']);
-            $ws->setCellValue('C' . $baris, $b['nama_suami']);
-            $ws->setCellValue('D' . $baris, $b['status'] === 'Kematian' ? 'Meninggal' : $b['status']);
+            if ($baris > 29) {
+                break;
+            } // baris 30 adalah JUMLAH pada templat
+            $ws->setCellValue('A'.$baris, $baris - 22);
+            $ws->setCellValue('B'.$baris, $b['nama_ibu']);
+            $ws->setCellValue('C'.$baris, $b['nama_suami']);
+            $ws->setCellValue('D'.$baris, $b['status'] === 'Kematian' ? 'Meninggal' : $b['status']);
             if ($b['nama_bayi']) {
-                $ws->setCellValue('E' . $baris, $b['nama_bayi']);
-                if ($b['jenis_kelamin_bayi'] === 'L') { $ws->setCellValue('F' . $baris, 'V'); $jml['F']++; }
-                if ($b['jenis_kelamin_bayi'] === 'P') { $ws->setCellValue('G' . $baris, 'V'); $jml['G']++; }
-                if ($b['tanggal_lahir']) $ws->setCellValue('H' . $baris, $b['tanggal_lahir']->format('d-m-Y'));
-                if ($b['akte_kelahiran'] === true) { $ws->setCellValue('I' . $baris, 'V'); $jml['I']++; }
-                if ($b['akte_kelahiran'] === false) { $ws->setCellValue('J' . $baris, 'V'); $jml['J']++; }
+                $ws->setCellValue('E'.$baris, $b['nama_bayi']);
+                if ($b['jenis_kelamin_bayi'] === 'L') {
+                    $ws->setCellValue('F'.$baris, 'V');
+                    $jml['F']++;
+                }
+                if ($b['jenis_kelamin_bayi'] === 'P') {
+                    $ws->setCellValue('G'.$baris, 'V');
+                    $jml['G']++;
+                }
+                if ($b['tanggal_lahir']) {
+                    $ws->setCellValue('H'.$baris, $b['tanggal_lahir']->format('d-m-Y'));
+                }
+                if ($b['akte_kelahiran'] === true) {
+                    $ws->setCellValue('I'.$baris, 'V');
+                    $jml['I']++;
+                }
+                if ($b['akte_kelahiran'] === false) {
+                    $ws->setCellValue('J'.$baris, 'V');
+                    $jml['J']++;
+                }
             }
             if ($b['nama_meninggal']) {
-                $ws->setCellValue('K' . $baris, $b['nama_meninggal']);
-                $ws->setCellValue('L' . $baris, $b['status_meninggal']);
-                if ($b['jenis_kelamin_meninggal'] === 'L') { $ws->setCellValue('M' . $baris, 'V'); $jml['M']++; }
-                if ($b['jenis_kelamin_meninggal'] === 'P') { $ws->setCellValue('N' . $baris, 'V'); $jml['N']++; }
-                if ($b['tanggal_meninggal']) $ws->setCellValue('O' . $baris, $b['tanggal_meninggal']->format('d-m-Y'));
-                $ws->setCellValue('P' . $baris, $b['sebab_meninggal']);
+                $ws->setCellValue('K'.$baris, $b['nama_meninggal']);
+                $ws->setCellValue('L'.$baris, $b['status_meninggal']);
+                if ($b['jenis_kelamin_meninggal'] === 'L') {
+                    $ws->setCellValue('M'.$baris, 'V');
+                    $jml['M']++;
+                }
+                if ($b['jenis_kelamin_meninggal'] === 'P') {
+                    $ws->setCellValue('N'.$baris, 'V');
+                    $jml['N']++;
+                }
+                if ($b['tanggal_meninggal']) {
+                    $ws->setCellValue('O'.$baris, $b['tanggal_meninggal']->format('d-m-Y'));
+                }
+                $ws->setCellValue('P'.$baris, $b['sebab_meninggal']);
             }
-            if ($b['keterangan']) $ws->setCellValue('Q' . $baris, $b['keterangan']);
+            if ($b['keterangan']) {
+                $ws->setCellValue('Q'.$baris, $b['keterangan']);
+            }
             $baris++;
         }
         foreach ($jml as $kol => $nilai) {
-            $ws->setCellValue($kol . '30', $nilai);
+            $ws->setCellValue($kol.'30', $nilai);
         }
         $s = $this->statistikBumilWilayah($this->dasawisma);
-        $ws->setCellValue('C33', ': ' . $s['hamil']);
-        $ws->setCellValue('C34', ': ' . $s['melahirkan']);
-        $ws->setCellValue('C35', ': ' . $s['nifas']);
-        $ws->setCellValue('C36', ': ' . $s['ibu_meninggal']);
-        $ws->setCellValue('C37', ': ' . ($s['bayi_lahir_laki_laki'] + $s['bayi_lahir_perempuan']));
-        $ws->setCellValue('C38', ': ' . ($s['bayi_meninggal_laki_laki'] + $s['bayi_meninggal_perempuan']));
-        $ws->setCellValue('C39', ': ' . $s['ibu_meninggal']);
+        $ws->setCellValue('C33', ': '.$s['hamil']);
+        $ws->setCellValue('C34', ': '.$s['melahirkan']);
+        $ws->setCellValue('C35', ': '.$s['nifas']);
+        $ws->setCellValue('C36', ': '.$s['ibu_meninggal']);
+        $ws->setCellValue('C37', ': '.($s['bayi_lahir_laki_laki'] + $s['bayi_lahir_perempuan']));
+        $ws->setCellValue('C38', ': '.($s['bayi_meninggal_laki_laki'] + $s['bayi_meninggal_perempuan']));
+        $ws->setCellValue('C39', ': '.$s['ibu_meninggal']);
     }
 
     private function tulisBarisBumilAgregat(Worksheet $ws, array $daftarUnit, array $petaKolom, int $barisMulai, int $barisJumlah, array $total): void
     {
         $baris = $barisMulai;
         foreach ($daftarUnit as $unit) {
-            if ($baris >= $barisJumlah) break;
-            $ws->setCellValue('A' . $baris, $baris - $barisMulai + 1);
-            $ws->setCellValue('B' . $baris, $unit['nama']);
+            if ($baris >= $barisJumlah) {
+                break;
+            }
+            $ws->setCellValue('A'.$baris, $baris - $barisMulai + 1);
+            $ws->setCellValue('B'.$baris, $unit['nama']);
             foreach ($petaKolom as $kunci => $kolom) {
-                $ws->setCellValue($kolom . $baris, $unit['nilai'][$kunci] ?? 0);
+                $ws->setCellValue($kolom.$baris, $unit['nilai'][$kunci] ?? 0);
             }
             $baris++;
         }
         foreach ($petaKolom as $kunci => $kolom) {
-            $ws->setCellValue($kolom . $barisJumlah, $total[$kunci] ?? 0);
+            $ws->setCellValue($kolom.$barisJumlah, $total[$kunci] ?? 0);
         }
     }
 
     private function nilaiBumil(Wilayah $w): array
     {
         $s = $this->statistikBumilWilayah($w);
+
         return array_merge($s, [
             'jml_rt' => $this->jumlahTurunan($w, 'RT'),
             'jml_rw' => $this->jumlahTurunan($w, 'RW'),
@@ -835,12 +950,14 @@ class EksporWorkbookService
         $tahun = $this->acuan->year;
 
         $ws = $wb->getSheetByName('rekap bumil');
-        if ($ws) $this->petaBumilDasawisma($ws);
+        if ($ws) {
+            $this->petaBumilDasawisma($ws);
+        }
 
         // --- Sheet 24: RT, barisnya satu per Dasawisma ---
         $ws = $wb->getSheetByName('rekap bumil rt');
         if ($ws && $this->rt) {
-            $ws->setCellValue('C9', 'RT ' . ($this->rt->nama ?? '') . ' / RW ' . ($this->rw?->nama ?? '') . ' / Dusun ' . ($this->dusun?->nama ?? ''));
+            $ws->setCellValue('C9', 'RT '.($this->rt->nama ?? '').' / RW '.($this->rw?->nama ?? '').' / Dusun '.($this->dusun?->nama ?? ''));
             $ws->setCellValue('C10', $this->pengaturan('nama_desa', ''));
             $ws->setCellValue('C11', $this->pengaturan('kecamatan', ''));
             $ws->setCellValue('C12', $this->pengaturan('kabupaten', ''));

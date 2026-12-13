@@ -45,14 +45,14 @@ class Dasbor extends Dashboard
 
         $lingkup = $wilayah
             ? $wilayah->namaLengkap()
-            : 'Desa ' . (Wilayah::query()->where('tingkat', 'DESA')->value('nama') ?? 'belum ditentukan');
+            : 'Desa '.(Wilayah::query()->where('tingkat', 'DESA')->value('nama') ?? 'belum ditentukan');
 
         $tanggal = now()->locale('id')->translatedFormat('l, j F Y');
 
         return "{$sapaan}, {$peran}. Ringkasan data {$lingkup} pada {$tanggal}.";
     }
 
-    public function getColumns(): int | array
+    public function getColumns(): int|array
     {
         return [
             'default' => 1,

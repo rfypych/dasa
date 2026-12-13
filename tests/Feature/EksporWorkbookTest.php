@@ -2,14 +2,18 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\EksporWorkbook;
 use App\Models\Anggota;
 use App\Models\Keluarga;
 use App\Models\Pengaturan;
 use App\Models\Peristiwa;
+use App\Models\User;
 use App\Models\Wilayah;
 use App\Services\EksporWorkbookService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Livewire\Livewire;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use Tests\TestCase;
 
@@ -281,9 +285,9 @@ class EksporWorkbookTest extends TestCase
         $kegiatan = $hasil->getSheetByName('kegiatan warga');
         foreach (range(5, 11) as $baris) {
             $this->assertContains(
-                $kegiatan->getCell('C' . $baris)->getValue(),
+                $kegiatan->getCell('C'.$baris)->getValue(),
                 ['Y', 'T'],
-                'Baris kegiatan ' . $baris . ' harus berisi Y atau T.',
+                'Baris kegiatan '.$baris.' harus berisi Y atau T.',
             );
         }
         $this->assertSame('Y', $kegiatan->getCell('C6')->getValue());
@@ -358,7 +362,7 @@ class EksporWorkbookTest extends TestCase
             'rekap cat data &keg.warga dsn',
             'rekap cat data &keg.warga desa',
         ] as $namaSheet) {
-            $this->assertNotNull($hasil->getSheetByName($namaSheet), $namaSheet . ' harus ada.');
+            $this->assertNotNull($hasil->getSheetByName($namaSheet), $namaSheet.' harus ada.');
         }
 
         /* ---------- 3. Lima rekap ibu hamil ---------- */
@@ -369,7 +373,7 @@ class EksporWorkbookTest extends TestCase
         $this->assertSame('Bayi Uji', $rekapBumil->getCell('E23')->getValue());
 
         foreach (['rekap bumil rt', 'rekap bumil rw', 'rekap bumil dsn', 'rekap bumil desakelurahan'] as $namaSheet) {
-            $this->assertNotNull($hasil->getSheetByName($namaSheet), $namaSheet . ' harus ada.');
+            $this->assertNotNull($hasil->getSheetByName($namaSheet), $namaSheet.' harus ada.');
         }
 
         // Rekap bulanan di tingkat RT sampai desa ikut menerima kelahiran
@@ -420,7 +424,7 @@ class EksporWorkbookTest extends TestCase
                 }
             }
 
-            $this->assertTrue($adaTeks, 'Lembar ' . $namaSheet . ' tidak boleh kosong.');
+            $this->assertTrue($adaTeks, 'Lembar '.$namaSheet.' tidak boleh kosong.');
         }
 
         @unlink($berkas);
@@ -434,24 +438,24 @@ class EksporWorkbookTest extends TestCase
         $rt = Wilayah::create(['induk_id' => $rw->id, 'tingkat' => 'RT', 'nama' => '01']);
         $dasawisma = Wilayah::create(['induk_id' => $rt->id, 'tingkat' => 'DASAWISMA', 'nama' => 'Melati']);
 
-        $admin = \App\Models\User::create([
+        $admin = User::create([
             'name' => 'Admin Desa',
             'username' => 'admin',
             'email' => null,
-            'password' => \Illuminate\Support\Facades\Hash::make('rahasia123'),
+            'password' => Hash::make('rahasia123'),
             'peran' => 'ADMIN',
             'dasawisma_id' => null,
         ]);
 
         $this->actingAs($admin);
 
-        \Livewire\Livewire::test(\App\Filament\Pages\EksporWorkbook::class)
+        Livewire::test(EksporWorkbook::class)
             ->callAction('unduh', data: [
                 'wilayah_id' => $dasawisma->id,
                 'tanggal' => now()->toDateString(),
             ])
             ->assertNotified()
-            ->assertFileDownloaded('workbook-dasawisma-melati-' . now()->format('Y-m-d') . '.xlsx');
+            ->assertFileDownloaded('workbook-dasawisma-melati-'.now()->format('Y-m-d').'.xlsx');
     }
 
     public function test_pilihan_keluarga_menentukan_isi_enam_lembar_formulir(): void
@@ -494,7 +498,7 @@ class EksporWorkbookTest extends TestCase
 
         $this->actingAs($this->adminDesa());
 
-        $komponen = \Livewire\Livewire::test(\App\Filament\Pages\EksporWorkbook::class)
+        $komponen = Livewire::test(EksporWorkbook::class)
             ->callAction('unduh', data: [
                 'wilayah_id' => $dasawisma->id,
                 'keluarga_id' => $pilihan->id,
@@ -543,7 +547,7 @@ class EksporWorkbookTest extends TestCase
 
         // Daftar pilihan keluarga hanya memuat keluarga pada kelompok yang
         // dipilih, jadi nilai dari kelompok lain ditolak sebelum workbook dibuat.
-        \Livewire\Livewire::test(\App\Filament\Pages\EksporWorkbook::class)
+        Livewire::test(EksporWorkbook::class)
             ->callAction('unduh', data: [
                 'wilayah_id' => $dasawisma->id,
                 'keluarga_id' => $keluargaLain->id,
@@ -568,13 +572,13 @@ class EksporWorkbookTest extends TestCase
         ])];
     }
 
-    private function adminDesa(): \App\Models\User
+    private function adminDesa(): User
     {
-        return \App\Models\User::create([
+        return User::create([
             'name' => 'Admin Desa',
             'username' => 'admin',
             'email' => null,
-            'password' => \Illuminate\Support\Facades\Hash::make('rahasia123'),
+            'password' => Hash::make('rahasia123'),
             'peran' => 'ADMIN',
             'dasawisma_id' => null,
         ]);

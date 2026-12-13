@@ -15,6 +15,7 @@ class PenggunaController extends Controller
     {
         $pengguna = User::with('dasawisma')->orderBy('peran')->orderBy('name')->get();
         $dasawisma = Wilayah::where('tingkat', 'DASAWISMA')->get();
+
         return view('pengguna.index', compact('pengguna', 'dasawisma'));
     }
 
@@ -43,8 +44,9 @@ class PenggunaController extends Controller
         $data['password'] = Hash::make($data['password']);
 
         $pengguna = User::create($data);
-        Riwayat::catat('Tambah pengguna', 'pengguna', $pengguna->id, $pengguna->username . ' (' . $pengguna->peran . ')');
-        return back()->with('berhasil', 'Akun untuk ' . $pengguna->name . ' sudah dibuat dengan nama pengguna ' . $pengguna->username . '.');
+        Riwayat::catat('Tambah pengguna', 'pengguna', $pengguna->id, $pengguna->username.' ('.$pengguna->peran.')');
+
+        return back()->with('berhasil', 'Akun untuk '.$pengguna->name.' sudah dibuat dengan nama pengguna '.$pengguna->username.'.');
     }
 
     public function update(Request $request, User $pengguna)
@@ -70,12 +72,13 @@ class PenggunaController extends Controller
             'peran' => $data['peran'],
             'dasawisma_id' => $data['dasawisma_id'],
         ]);
-        if (!empty($data['password_baru'])) {
+        if (! empty($data['password_baru'])) {
             $pengguna->password = Hash::make($data['password_baru']);
         }
         $pengguna->save();
         Riwayat::catat('Ubah pengguna', 'pengguna', $pengguna->id, $pengguna->username);
-        return back()->with('berhasil', 'Akun ' . $pengguna->name . ' sudah diubah.');
+
+        return back()->with('berhasil', 'Akun '.$pengguna->name.' sudah diubah.');
     }
 
     public function destroy(Request $request, User $pengguna)
@@ -86,6 +89,7 @@ class PenggunaController extends Controller
         $nama = $pengguna->name;
         $pengguna->delete();
         Riwayat::catat('Hapus pengguna', 'pengguna', null, $nama);
-        return back()->with('berhasil', 'Akun ' . $nama . ' sudah dihapus.');
+
+        return back()->with('berhasil', 'Akun '.$nama.' sudah dihapus.');
     }
 }

@@ -13,6 +13,7 @@ use App\Models\Peristiwa;
 use App\Models\Riwayat;
 use App\Models\Wilayah;
 use App\Services\RekapService;
+use App\Services\StatusKehamilan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -27,12 +28,13 @@ class KeluargaController extends Controller
         if ($pengguna->adalahKader()) {
             return $pengguna->dasawisma_id ? [$pengguna->dasawisma_id] : [];
         }
+
         return Wilayah::where('tingkat', 'DASAWISMA')->pluck('id')->all();
     }
 
     private function pastikanBoleh(Request $request, Keluarga $keluarga): void
     {
-        if (!in_array($keluarga->dasawisma_id, $this->dasawismaYangBoleh($request), true)) {
+        if (! in_array($keluarga->dasawisma_id, $this->dasawismaYangBoleh($request), true)) {
             abort(403, 'Keluarga ini berada di kelompok Dasawisma lain, jadi tidak dapat dibuka dengan akun Anda.');
         }
     }
@@ -77,7 +79,8 @@ class KeluargaController extends Controller
         $keluarga->load(['dasawisma', 'anggota.kegiatan', 'hatinyaPkk', 'industriRumahTangga', 'peristiwa.anggota']);
         // Bagian D formulir: ringkasan keluarga yang selalu dihitung, tidak pernah diketik.
         $ringkasan = RekapService::untukTanggal()->ringkasanKeluarga($keluarga);
-        $statusAnggota = \App\Services\StatusKehamilan::petaUntukKeluarga($keluarga, now());
+        $statusAnggota = StatusKehamilan::petaUntukKeluarga($keluarga, now());
+
         return view('keluarga.tampil', compact('keluarga', 'ringkasan', 'statusAnggota'));
     }
 
@@ -98,6 +101,7 @@ class KeluargaController extends Controller
             $form = $lama;
             $dariDraf = false;
         }
+
         return view('keluarga.formulir', [
             'form' => $form,
             'keluarga' => null,
@@ -122,6 +126,7 @@ class KeluargaController extends Controller
             $form = $lama;
             $dariDraf = false;
         }
+
         return view('keluarga.formulir', [
             'form' => $form,
             'keluarga' => $keluarga,
@@ -136,15 +141,17 @@ class KeluargaController extends Controller
     {
         $this->pastikanTidakTerkunci();
         $data = $this->normalisasiDanValidasi($request);
-        $keluarga = DB::transaction(function () use ($data, $request) {
+        $keluarga = DB::transaction(function () use ($data) {
             $keluarga = Keluarga::create($data['keluarga']);
             $this->simpanAnak($keluarga, $data);
             Riwayat::catat('Tambah keluarga', 'keluarga', $keluarga->id, $keluarga->nama_kepala);
+
             return $keluarga;
         });
         $this->hapusDraf($request, null);
+
         return redirect()->route('keluarga.show', $keluarga)
-            ->with('berhasil', 'Data keluarga ' . $keluarga->nama_kepala . ' sudah disimpan. Seluruh sheet dan rekap mengikuti data ini.');
+            ->with('berhasil', 'Data keluarga '.$keluarga->nama_kepala.' sudah disimpan. Seluruh sheet dan rekap mengikuti data ini.');
     }
 
     public function update(Request $request, Keluarga $keluarga)
@@ -164,8 +171,9 @@ class KeluargaController extends Controller
             Riwayat::catat('Ubah keluarga', 'keluarga', $keluarga->id, $keluarga->nama_kepala);
         });
         $this->hapusDraf($request, $keluarga->id);
+
         return redirect()->route('keluarga.show', $keluarga)
-            ->with('berhasil', 'Perubahan data keluarga ' . $keluarga->nama_kepala . ' sudah disimpan. Seluruh sheet dan rekap mengikuti data ini.');
+            ->with('berhasil', 'Perubahan data keluarga '.$keluarga->nama_kepala.' sudah disimpan. Seluruh sheet dan rekap mengikuti data ini.');
     }
 
     /* ---------------- Arsip ---------------- */
@@ -173,6 +181,7 @@ class KeluargaController extends Controller
     public function formulirArsip(Request $request, Keluarga $keluarga)
     {
         $this->pastikanBoleh($request, $keluarga);
+
         return view('keluarga.arsip', compact('keluarga'));
     }
 
@@ -182,19 +191,21 @@ class KeluargaController extends Controller
         $this->pastikanTidakTerkunci();
         $keluarga->update(['status_data' => 'ARSIP']);
         Riwayat::catat('Arsipkan keluarga', 'keluarga', $keluarga->id, $keluarga->nama_kepala);
+
         return redirect()->route('keluarga.index')
-            ->with('berhasil', 'Keluarga ' . $keluarga->nama_kepala . ' sudah diarsipkan dan tidak lagi dihitung dalam rekap. Datanya tetap tersimpan dan dapat dikembalikan oleh Pengurus.');
+            ->with('berhasil', 'Keluarga '.$keluarga->nama_kepala.' sudah diarsipkan dan tidak lagi dihitung dalam rekap. Datanya tetap tersimpan dan dapat dikembalikan oleh Pengurus.');
     }
 
     public function kembalikan(Request $request, Keluarga $keluarga)
     {
-        if (!$request->user()->adalahPengurus()) {
+        if (! $request->user()->adalahPengurus()) {
             abort(403, 'Hanya Pengurus dan Admin yang dapat mengembalikan keluarga dari arsip.');
         }
         $keluarga->update(['status_data' => 'TERDATA']);
         Riwayat::catat('Kembalikan keluarga dari arsip', 'keluarga', $keluarga->id, $keluarga->nama_kepala);
+
         return redirect()->route('keluarga.show', $keluarga)
-            ->with('berhasil', 'Keluarga ' . $keluarga->nama_kepala . ' sudah dikembalikan dari arsip dan dihitung kembali dalam rekap.');
+            ->with('berhasil', 'Keluarga '.$keluarga->nama_kepala.' sudah dikembalikan dari arsip dan dihitung kembali dalam rekap.');
     }
 
     /* ---------------- Draf otomatis ---------------- */
@@ -207,6 +218,7 @@ class KeluargaController extends Controller
             ['pengguna_id' => $request->user()->id, 'keluarga_id' => $keluargaId],
             ['isi' => $isi]
         );
+
         return response()->json(['tersimpan_pukul' => now()->format('H.i')]);
     }
 
@@ -215,7 +227,7 @@ class KeluargaController extends Controller
         $draf = DrafFormulir::where('pengguna_id', $request->user()->id)
             ->where('keluarga_id', $keluargaId)
             ->first();
-        if (!$draf) {
+        if (! $draf) {
             return null;
         }
         if ($keluargaId) {
@@ -224,6 +236,7 @@ class KeluargaController extends Controller
                 return null;
             }
         }
+
         return $draf->isi;
     }
 
@@ -260,6 +273,7 @@ class KeluargaController extends Controller
     private function pilihanDasawisma(Request $request): array
     {
         $ids = $this->dasawismaYangBoleh($request);
+
         return Wilayah::where('tingkat', 'DASAWISMA')->whereIn('id', $ids)->orderBy('nama')->get()
             ->map(fn (Wilayah $w) => ['id' => $w->id, 'label' => $w->namaLengkap()])
             ->all();
@@ -326,6 +340,7 @@ class KeluargaController extends Controller
             $baris['anggota_indeks'] = $p->anggota_id !== null ? ($indeksAnggota[$p->anggota_id] ?? '') : '';
             $form['peristiwa'][] = $baris;
         }
+
         return $form;
     }
 
@@ -345,12 +360,16 @@ class KeluargaController extends Controller
                 return sprintf('%04d-%02d-%02d', $thn, $bln, $tgl);
             }
         }
+
         return null;
     }
 
     private function boolAtauNull(mixed $nilai): ?bool
     {
-        if ($nilai === null || $nilai === '') return null;
+        if ($nilai === null || $nilai === '') {
+            return null;
+        }
+
         return in_array($nilai, [1, '1', true, 'true', 'ya'], true);
     }
 
@@ -384,7 +403,9 @@ class KeluargaController extends Controller
         ];
 
         foreach (($input['anggota'] ?? []) as $a) {
-            if (!is_array($a) || trim((string) ($a['nama'] ?? '')) === '') continue;
+            if (! is_array($a) || trim((string) ($a['nama'] ?? '')) === '') {
+                continue;
+            }
             $baris = [
                 'no_registrasi' => trim((string) ($a['no_registrasi'] ?? '')),
                 'nik' => trim((string) ($a['nik'] ?? '')),
@@ -428,8 +449,12 @@ class KeluargaController extends Controller
 
         foreach (['hatinya', 'industri'] as $kunci) {
             foreach (($input[$kunci] ?? []) as $h) {
-                if (!is_array($h)) continue;
-                if (trim((string) ($h['kategori'] ?? '')) === '' && trim((string) ($h['komoditi'] ?? '')) === '') continue;
+                if (! is_array($h)) {
+                    continue;
+                }
+                if (trim((string) ($h['kategori'] ?? '')) === '' && trim((string) ($h['komoditi'] ?? '')) === '') {
+                    continue;
+                }
                 $form[$kunci][] = [
                     'kategori' => trim((string) ($h['kategori'] ?? '')),
                     'komoditi' => trim((string) ($h['komoditi'] ?? '')),
@@ -439,10 +464,14 @@ class KeluargaController extends Controller
         }
 
         foreach (($input['peristiwa'] ?? []) as $p) {
-            if (!is_array($p)) continue;
+            if (! is_array($p)) {
+                continue;
+            }
             $tanggal = $this->gabungTanggal($p['tanggal'] ?? null);
             $jenis = (string) ($p['jenis'] ?? '');
-            if ($tanggal === null || !array_key_exists($jenis, Peristiwa::JENIS)) continue;
+            if ($tanggal === null || ! array_key_exists($jenis, Peristiwa::JENIS)) {
+                continue;
+            }
             $form['peristiwa'][] = [
                 'anggota_indeks' => isset($p['anggota_indeks']) && $p['anggota_indeks'] !== '' ? (int) $p['anggota_indeks'] : null,
                 'jenis' => $jenis,
@@ -467,25 +496,25 @@ class KeluargaController extends Controller
         $boleh = $this->dasawismaYangBoleh($request);
         $salah = [];
 
-        if (!$form['keluarga']['dasawisma_id'] || !in_array($form['keluarga']['dasawisma_id'], $boleh, true)) {
+        if (! $form['keluarga']['dasawisma_id'] || ! in_array($form['keluarga']['dasawisma_id'], $boleh, true)) {
             $salah['keluarga.dasawisma_id'] = 'Kelompok Dasawisma belum dipilih, atau kelompok itu bukan tanggung jawab akun Anda.';
         }
         if ($form['keluarga']['nama_kepala'] === '') {
             $salah['keluarga.nama_kepala'] = 'Nama kepala keluarga belum diisi.';
         }
         $noKk = $form['keluarga']['no_kk'];
-        if ($noKk !== '' && !preg_match('/^\d{16}$/', $noKk)) {
-            $salah['keluarga.no_kk'] = 'Nomor KK baru terisi ' . strlen($noKk) . ' angka, seharusnya 16 angka.';
+        if ($noKk !== '' && ! preg_match('/^\d{16}$/', $noKk)) {
+            $salah['keluarga.no_kk'] = 'Nomor KK baru terisi '.strlen($noKk).' angka, seharusnya 16 angka.';
         }
         if (count($form['anggota']) === 0) {
             $salah['anggota'] = 'Belum ada anggota keluarga yang diisi. Isi sedikitnya nama kepala keluarga pada Bagian B.';
         }
         foreach ($form['anggota'] as $i => $a) {
-            if ($a['nik'] !== '' && !preg_match('/^\d{16}$/', $a['nik'])) {
-                $salah["anggota.{$i}.nik"] = 'NIK ' . $a['nama'] . ' baru terisi ' . strlen($a['nik']) . ' angka, seharusnya 16 angka.';
+            if ($a['nik'] !== '' && ! preg_match('/^\d{16}$/', $a['nik'])) {
+                $salah["anggota.{$i}.nik"] = 'NIK '.$a['nama'].' baru terisi '.strlen($a['nik']).' angka, seharusnya 16 angka.';
             }
             if ($a['tanggal_lahir'] === '') {
-                $salah["anggota.{$i}.tanggal_lahir"] = 'Tanggal lahir ' . $a['nama'] . ' belum diisi lengkap. Tanggal lahir diperlukan untuk menghitung balita, WUS, dan lansia pada rekap.';
+                $salah["anggota.{$i}.tanggal_lahir"] = 'Tanggal lahir '.$a['nama'].' belum diisi lengkap. Tanggal lahir diperlukan untuk menghitung balita, WUS, dan lansia pada rekap.';
             }
         }
         if ($salah) {
@@ -495,6 +524,7 @@ class KeluargaController extends Controller
         // Bentuk siap simpan: string kosong menjadi null pada kolom yang boleh kosong.
         $keluarga = collect($form['keluarga'])->map(fn ($v) => $v === '' ? null : $v)->all();
         $keluarga['status_data'] = 'TERDATA';
+
         return ['keluarga' => $keluarga, 'form' => $form];
     }
 

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Keluargas\Pages;
 use App\Filament\Resources\Keluargas\KeluargaResource;
 use App\Models\Keluarga;
 use App\Support\FormKeluarga;
+use Filament\Actions\Action;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -25,7 +26,7 @@ class EditKeluarga extends EditRecord
     /**
      * Simpan dan batal dirender oleh kaki wizard, bukan di bawah formulir.
      *
-     * @return array<\Filament\Actions\Action>
+     * @return array<Action>
      */
     protected function getFormActions(): array
     {

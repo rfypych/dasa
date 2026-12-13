@@ -12,6 +12,7 @@ class AuthController extends Controller
         if (Auth::check()) {
             return redirect()->route('beranda');
         }
+
         return view('auth.masuk');
     }
 
@@ -25,13 +26,14 @@ class AuthController extends Controller
             'password.required' => 'Kata sandi belum diisi.',
         ]);
 
-        if (!Auth::attempt(['username' => $data['username'], 'password' => $data['password']], $request->boolean('ingat'))) {
+        if (! Auth::attempt(['username' => $data['username'], 'password' => $data['password']], $request->boolean('ingat'))) {
             return back()
                 ->withInput($request->only('username'))
                 ->withErrors(['username' => 'Nama pengguna atau kata sandi salah. Periksa kembali ketikan Anda, atau minta Admin Desa memeriksa akun Anda.']);
         }
 
         $request->session()->regenerate();
+
         return redirect()->intended(route('beranda'));
     }
 
@@ -40,6 +42,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('masuk');
     }
 }

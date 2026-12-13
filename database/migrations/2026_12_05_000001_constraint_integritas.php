@@ -69,8 +69,8 @@ return new class extends Migration
 
         if ($duplikat !== []) {
             throw new RuntimeException(
-                $label . ' berikut dipakai lebih dari satu kali: ' . implode(', ', $duplikat)
-                . '. Perbaiki data pada tabel ' . $tabel . ' sebelum menjalankan migrasi ini.'
+                $label.' berikut dipakai lebih dari satu kali: '.implode(', ', $duplikat)
+                .'. Perbaiki data pada tabel '.$tabel.' sebelum menjalankan migrasi ini.'
             );
         }
     }
@@ -86,12 +86,12 @@ return new class extends Migration
 
         if ($duplikat->isNotEmpty()) {
             $daftar = $duplikat
-                ->map(fn ($baris) => ($baris->tingkat ?? '?') . ' ' . ($baris->nama ?? '?'))
+                ->map(fn ($baris) => ($baris->tingkat ?? '?').' '.($baris->nama ?? '?'))
                 ->implode(', ');
 
             throw new RuntimeException(
-                'Wilayah berikut tercatat lebih dari sekali dalam induk yang sama: ' . $daftar
-                . '. Gabungkan atau hapus duplikatnya sebelum menjalankan migrasi ini.'
+                'Wilayah berikut tercatat lebih dari sekali dalam induk yang sama: '.$daftar
+                .'. Gabungkan atau hapus duplikatnya sebelum menjalankan migrasi ini.'
             );
         }
     }

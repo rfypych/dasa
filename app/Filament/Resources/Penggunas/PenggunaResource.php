@@ -21,7 +21,7 @@ class PenggunaResource extends Resource
 
     protected static ?string $model = User::class;
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedUserGroup;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
 
     protected static ?string $navigationLabel = 'Pengguna';
 
@@ -29,7 +29,7 @@ class PenggunaResource extends Resource
 
     protected static ?string $pluralModelLabel = 'pengguna';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Pengaturan';
+    protected static string|\UnitEnum|null $navigationGroup = 'Pengaturan';
 
     protected static ?int $navigationSort = 2;
 

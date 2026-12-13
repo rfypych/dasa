@@ -45,10 +45,15 @@ class PanelDasawismaTest extends TestCase
     use RefreshDatabase;
 
     private User $admin;
+
     private User $kader;
+
     private Wilayah $dasawisma;
+
     private Wilayah $dasawismaLain;
+
     private Keluarga $keluarga;
+
     private Keluarga $keluargaLain;
 
     protected function setUp(): void
@@ -133,8 +138,8 @@ class PanelDasawismaTest extends TestCase
             '/admin',
             '/admin/keluarga',
             '/admin/keluarga/create',
-            '/admin/keluarga/' . $this->keluarga->id,
-            '/admin/keluarga/' . $this->keluarga->id . '/edit',
+            '/admin/keluarga/'.$this->keluarga->id,
+            '/admin/keluarga/'.$this->keluarga->id.'/edit',
             '/admin/peristiwa',
             '/admin/peristiwa/create',
             '/admin/wilayah',
@@ -155,8 +160,8 @@ class PanelDasawismaTest extends TestCase
             '/admin',
             '/admin/keluarga',
             '/admin/keluarga/create',
-            '/admin/keluarga/' . $this->keluarga->id,
-            '/admin/keluarga/' . $this->keluarga->id . '/edit',
+            '/admin/keluarga/'.$this->keluarga->id,
+            '/admin/keluarga/'.$this->keluarga->id.'/edit',
             '/admin/peristiwa',
             '/admin/rekap',
         ] as $alamat) {
@@ -205,8 +210,8 @@ class PanelDasawismaTest extends TestCase
             '/admin',
             '/admin/keluarga',
             '/admin/keluarga/create',
-            '/admin/keluarga/' . $this->keluarga->id,
-            '/admin/keluarga/' . $this->keluarga->id . '/edit',
+            '/admin/keluarga/'.$this->keluarga->id,
+            '/admin/keluarga/'.$this->keluarga->id.'/edit',
             '/admin/peristiwa',
             '/admin/peristiwa/create',
             '/admin/wilayah',
@@ -749,7 +754,7 @@ class PanelDasawismaTest extends TestCase
                 'tanggal' => now()->toDateString(),
             ])
             ->assertNotified()
-            ->assertFileDownloaded('workbook-dasawisma-melati-' . now()->format('Y-m-d') . '.xlsx');
+            ->assertFileDownloaded('workbook-dasawisma-melati-'.now()->format('Y-m-d').'.xlsx');
     }
 
     /* ---------------- Halaman lain tetap terbuka ---------------- */

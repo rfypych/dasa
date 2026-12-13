@@ -17,12 +17,12 @@ class ViewKeluarga extends ViewRecord
 {
     protected static string $resource = KeluargaResource::class;
 
-    public function getTitle(): string | Htmlable
+    public function getTitle(): string|Htmlable
     {
         /** @var Keluarga $keluarga */
         $keluarga = $this->getRecord();
 
-        return 'Keluarga ' . $keluarga->nama_kepala;
+        return 'Keluarga '.$keluarga->nama_kepala;
     }
 
     protected function getHeaderActions(): array
@@ -49,7 +49,7 @@ class ViewKeluarga extends ViewRecord
                     Notification::make()
                         ->success()
                         ->title('Keluarga sudah diarsipkan')
-                        ->body($record->nama_kepala . ' tidak lagi dihitung dalam rekap.')
+                        ->body($record->nama_kepala.' tidak lagi dihitung dalam rekap.')
                         ->send();
                 }),
 
@@ -68,7 +68,7 @@ class ViewKeluarga extends ViewRecord
                     Notification::make()
                         ->success()
                         ->title('Keluarga dikembalikan dari arsip')
-                        ->body($record->nama_kepala . ' kembali dihitung dalam rekap.')
+                        ->body($record->nama_kepala.' kembali dihitung dalam rekap.')
                         ->send();
                 }),
 
@@ -82,7 +82,7 @@ class ViewKeluarga extends ViewRecord
 
                     return response()->download(
                         $berkas,
-                        'workbook-keluarga-' . str($record->nama_kepala)->slug('-') . '-' . now()->format('Y-m-d') . '.xlsx'
+                        'workbook-keluarga-'.str($record->nama_kepala)->slug('-').'-'.now()->format('Y-m-d').'.xlsx'
                     )->deleteFileAfterSend(true);
                 }),
         ];

@@ -58,6 +58,7 @@ class Keluarga extends Model
             return $a->jenis_kelamin === 'L'
                 && in_array(strtolower(trim((string) $a->status_dalam_keluarga)), ['suami', 'kepala keluarga'], true);
         });
+
         return $suami?->nama;
     }
 }
