@@ -46,6 +46,7 @@ Thumbs.db
 # Paket aset sumber (maskot, logo, tangkapan layar) untuk pembuatan aset publik.
 # Berkas turunannya sudah disimpan di public/, jadi sumbernya tidak diunggah.
 /docs/dasa-asset-pack/
+/docs/dasa-asset-pack*.zip
 
 # Alat dan runtime lokal yang tidak diperlukan di repositori.
 /php/

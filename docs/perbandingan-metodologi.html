@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Metodologi lama dan DASA: perbandingan</title>
+<meta name="description" content="Perbandingan cara kerja pendataan Dasawisma dengan berkas Excel dan dengan aplikasi DASA.">
+<style>
+    @font-face {
+        font-family: "Atkinson Hyperlegible";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("../public/fonts/atkinson-hyperlegible-400.woff2") format("woff2");
+    }
+
+    @font-face {
+        font-family: "Atkinson Hyperlegible";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("../public/fonts/atkinson-hyperlegible-700.woff2") format("woff2");
+    }
+
+    @font-face {
+        font-family: "Inter Variable";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url("../public/fonts/filament/filament/inter/inter-latin-wght-normal-DIHYUR35.woff2") format("woff2");
+    }
+
+    :root {
+        --putih: #ffffff;
+        --kertas: #fbfbfa;
+        --teks: #0a0a0a;
+        --teks-sedang: #404040;
+        --teks-redup: #5c5c5c;
+        --garis: #e4e4e4;
+        --garis-kuat: #cfcfcf;
+        --biru: #155dfc;
+        --biru-tua: #1447e6;
+        --biru-muda: #eff6ff;
+        --biru-garis: #bedbff;
+        --lama-latar: #f5f4f2;
+        --lama-garis: #d6d2cb;
+        --lama-teks: #57534e;
+        --radius: 12px;
+        --radius-kecil: 8px;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        margin: 0;
+        background: var(--kertas);
+        color: var(--teks);
+        font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        font-kerning: normal;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .lembar {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 48px 40px 40px;
+    }
+
+    .kepala {
+        display: grid;
+        gap: 18px;
+        padding-bottom: 32px;
+        border-bottom: 2px solid var(--teks);
+    }
+
+    .merek {
+        width: 168px;
+        height: auto;
+        display: block;
+    }
+
+    .kicker {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--biru-tua);
+    }
+
+    h1 {
+        margin: 0;
+        font-family: "Atkinson Hyperlegible", "Inter Variable", sans-serif;
+        font-weight: 700;
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+        max-width: 18ch;
+    }
+
+    .pengantar {
+        margin: 0;
+        font-size: 1.125rem;
+        line-height: 1.6;
+        color: var(--teks-sedang);
+        max-width: 68ch;
+    }
+
+    .pengantar strong {
+        color: var(--teks);
+        font-weight: 700;
+    }
+
+    .cakram {
+        margin: 4px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .cakram li {
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        color: var(--teks-redup);
+        background: var(--putih);
+        border: 1px solid var(--garis-kuat);
+        border-radius: 999px;
+        padding: 6px 12px;
+    }
+
+    section {
+        padding: 40px 0 8px;
+        border-bottom: 1px solid var(--garis);
+    }
+
+    section:last-of-type {
+        border-bottom: 0;
+    }
+
+    h2 {
+        margin: 0 0 6px;
+        font-family: "Atkinson Hyperlegible", "Inter Variable", sans-serif;
+        font-weight: 700;
+        font-size: 1.75rem;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+    }
+
+    .catatan-bagian {
+        margin: 0 0 24px;
+        color: var(--teks-redup);
+        max-width: 72ch;
+        font-size: 0.9375rem;
+    }
+
+    /* ---------- Jalur kerja ---------- */
+
+    .jalur {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+        padding: 20px;
+        border: 1px solid var(--garis);
+        border-radius: var(--radius);
+        margin-bottom: 12px;
+    }
+
+    .jalur-lama {
+        background: var(--lama-latar);
+        border-color: var(--lama-garis);
+    }
+
+    .jalur-dasa {
+        background: var(--biru-muda);
+        border-color: var(--biru-garis);
+    }
+
+    .label-jalur {
+        display: grid;
+        gap: 2px;
+        align-content: start;
+    }
+
+    .label-jalur b {
+        font-family: "Atkinson Hyperlegible", "Inter Variable", sans-serif;
+        font-size: 1.125rem;
+        letter-spacing: -0.01em;
+    }
+
+    .jalur-lama .label-jalur b {
+        color: var(--lama-teks);
+    }
+
+    .jalur-dasa .label-jalur b {
+        color: var(--biru-tua);
+    }
+
+    .label-jalur span {
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        color: var(--teks-redup);
+    }
+
+    .langkah {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+    }
+
+    .langkah li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        background: var(--putih);
+        border: 1px solid var(--garis);
+        border-radius: var(--radius-kecil);
+        padding: 12px 14px;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+    }
+
+    .jalur-lama .langkah li {
+        border-color: var(--lama-garis);
+    }
+
+    .jalur-dasa .langkah li {
+        border-color: var(--biru-garis);
+    }
+
+    .langkah .nomer {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .jalur-lama .nomer {
+        background: var(--lama-garis);
+        color: var(--lama-teks);
+    }
+
+    .jalur-dasa .nomer {
+        background: var(--biru);
+        color: var(--putih);
+    }
+
+    .langkah strong {
+        font-weight: 700;
+    }
+
+    .langkah .rinci {
+        display: block;
+        color: var(--teks-redup);
+        font-size: 0.875rem;
+    }
+
+    .kesimpulan-jalur {
+        grid-column: 2;
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--teks-sedang);
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+    }
+
+    .kesimpulan-jalur::before {
+        content: "→";
+        font-weight: 700;
+    }
+
+    .jalur-lama .kesimpulan-jalur::before {
+        color: var(--lama-teks);
+    }
+
+    .jalur-dasa .kesimpulan-jalur::before {
+        color: var(--biru);
+    }
+
+    /* ---------- Angka ---------- */
+
+    .statistik {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .stat {
+        border: 1px solid var(--garis);
+        border-radius: var(--radius);
+        background: var(--putih);
+        padding: 18px 20px;
+        display: grid;
+        gap: 4px;
+        align-content: start;
+    }
+
+    .stat .angka {
+        font-family: "Atkinson Hyperlegible", "Inter Variable", sans-serif;
+        font-size: 2.75rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+        color: var(--biru-tua);
+    }
+
+    .stat .angka .kecil {
+        font-size: 1.125rem;
+        letter-spacing: 0;
+        color: var(--teks-redup);
+        font-weight: 400;
+    }
+
+    .stat p {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--teks-sedang);
+    }
+
+    .stat p b {
+        color: var(--teks);
+    }
+
+    /* ---------- Tabel ---------- */
+
+    .tabel-bungkus {
+        border: 1px solid var(--garis-kuat);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--putih);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+        line-height: 1.45;
+    }
+
+    caption {
+        text-align: left;
+        padding: 14px 18px;
+        font-size: 0.8125rem;
+        color: var(--teks-redup);
+        border-bottom: 1px solid var(--garis);
+        background: var(--kertas);
+    }
+
+    thead th {
+        text-align: left;
+        padding: 12px 18px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--garis-kuat);
+    }
+
+    thead th:nth-child(1) {
+        width: 30%;
+        color: var(--teks-redup);
+    }
+
+    thead th:nth-child(2) {
+        color: var(--lama-teks);
+    }
+
+    thead th:nth-child(3) {
+        color: var(--biru-tua);
+    }
+
+    tbody th,
+    tbody td {
+        padding: 12px 18px;
+        vertical-align: top;
+        border-bottom: 1px solid var(--garis);
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    tbody th {
+        font-weight: 700;
+        text-align: left;
+        color: var(--teks);
+    }
+
+    tbody td {
+        color: var(--teks-sedang);
+    }
+
+    tbody td:nth-child(2) {
+        background: var(--lama-latar);
+        color: var(--lama-teks);
+    }
+
+    tbody td:nth-child(3) {
+        background: #f6faff;
+        color: var(--teks);
+    }
+
+    tbody td b {
+        color: var(--teks);
+    }
+
+    /* ---------- Pohon berkas ---------- */
+
+    .pohon {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .kartu-pohon {
+        border: 1px solid var(--garis);
+        border-radius: var(--radius);
+        background: var(--putih);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .kartu-pohon > h3 {
+        margin: 0;
+        padding: 12px 16px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--garis);
+    }
+
+    .kartu-lama > h3 {
+        background: var(--lama-latar);
+        color: var(--lama-teks);
+    }
+
+    .kartu-dasa > h3 {
+        background: var(--biru-muda);
+        color: var(--biru-tua);
+    }
+
+    .pohon-isi {
+        margin: 0;
+        padding: 16px;
+        font-size: 0.8125rem;
+        line-height: 1.7;
+        color: var(--teks-sedang);
+        white-space: pre;
+        overflow-x: auto;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pohon-isi b {
+        color: var(--teks);
+        font-weight: 600;
+    }
+
+    .pohon-isi .redup {
+        color: #6f6f6f;
+    }
+
+    .kartu-pohon .kaki {
+        margin: auto 0 0;
+        padding: 12px 16px;
+        border-top: 1px solid var(--garis);
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--teks-redup);
+        background: var(--kertas);
+    }
+
+    .kartu-pohon .kaki b {
+        color: var(--teks);
+    }
+
+    /* ---------- Tetap sama ---------- */
+
+    .tetap {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .tetap p {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 22px minmax(0, 1fr);
+        gap: 10px;
+        padding: 14px 16px;
+        border: 1px solid var(--garis);
+        border-radius: var(--radius-kecil);
+        background: var(--putih);
+        font-size: 0.9375rem;
+        line-height: 1.5;
+    }
+
+    .tetap p::before {
+        content: "✓";
+        font-weight: 700;
+        color: #15803d;
+        line-height: 1.4;
+    }
+
+    /* ---------- Jujur ---------- */
+
+    .jujur {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .kotak {
+        border: 1px solid var(--garis);
+        border-radius: var(--radius);
+        background: var(--putih);
+        padding: 18px 20px;
+    }
+
+    .kotak h3 {
+        margin: 0 0 8px;
+        font-family: "Atkinson Hyperlegible", "Inter Variable", sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.3;
+    }
+
+    .kotak ul {
+        margin: 0;
+        padding-left: 1.15em;
+        display: grid;
+        gap: 6px;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        color: var(--teks-sedang);
+    }
+
+    .kotak-lama {
+        background: var(--lama-latar);
+        border-color: var(--lama-garis);
+    }
+
+    .kotak-lama h3 {
+        color: var(--lama-teks);
+    }
+
+    .kotak-batas h3 {
+        color: #9a3412;
+    }
+
+    /* ---------- Kaki ---------- */
+
+    footer {
+        padding-top: 28px;
+        margin-top: 8px;
+        border-top: 2px solid var(--teks);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+        font-size: 0.8125rem;
+        line-height: 1.6;
+        color: var(--teks-redup);
+    }
+
+    footer h2 {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--teks);
+        margin-bottom: 6px;
+        font-family: inherit;
+    }
+
+    footer ul {
+        margin: 0;
+        padding-left: 1.1em;
+        display: grid;
+        gap: 4px;
+    }
+
+    footer code {
+        font-family: ui-monospace, "Cascadia Code", "Consolas", monospace;
+        font-size: 0.95em;
+        color: var(--teks-sedang);
+    }
+
+    /* ---------- Layar sempit ---------- */
+
+    @media (max-width: 860px) {
+        .lembar {
+            padding: 28px 20px 32px;
+        }
+
+        .jalur {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .kesimpulan-jalur {
+            grid-column: 1;
+        }
+
+        .statistik,
+        .pohon,
+        .tetap,
+        .jujur,
+        footer {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .stat .angka {
+            font-size: 2.25rem;
+        }
+
+        .pohon-isi {
+            font-size: 0.75rem;
+        }
+
+        table {
+            font-size: 0.875rem;
+        }
+
+        thead th,
+        tbody th,
+        tbody td {
+            padding: 10px 12px;
+        }
+
+        thead th:nth-child(1) {
+            width: auto;
+        }
+    }
+
+    /* Tabel menjadi kartu bertumpuk, mengikuti pola tabel di panel DASA. */
+    @media (max-width: 700px) {
+        .tabel-bungkus {
+            border: 0;
+            background: transparent;
+            border-radius: 0;
+            overflow: visible;
+        }
+
+        table,
+        tbody,
+        tr,
+        th,
+        td {
+            display: block;
+            width: 100%;
+        }
+
+        caption {
+            border: 1px solid var(--garis-kuat);
+            border-bottom: 0;
+            border-radius: var(--radius) var(--radius) 0 0;
+            background: var(--putih);
+        }
+
+        thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        tbody {
+            border: 1px solid var(--garis-kuat);
+            border-top: 0;
+            border-radius: 0 0 var(--radius) var(--radius);
+            background: var(--putih);
+            overflow: hidden;
+        }
+
+        tbody tr {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--garis-kuat);
+        }
+
+        tbody tr:last-child {
+            border-bottom: 0;
+        }
+
+        tbody th {
+            padding: 0 0 10px;
+            border-bottom: 0;
+            font-size: 1rem;
+            line-height: 1.35;
+        }
+
+        tbody td {
+            border-bottom: 0;
+            padding: 8px 12px;
+            border-radius: var(--radius-kecil);
+        }
+
+        tbody td + td {
+            margin-top: 6px;
+        }
+
+        tbody td::before {
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        tbody td:nth-child(2)::before {
+            content: attr(data-label);
+            color: var(--lama-teks);
+        }
+
+        tbody td:nth-child(3)::before {
+            content: attr(data-label);
+            color: var(--biru-tua);
+        }
+    }
+
+    /* ---------- Cetak ---------- */
+
+    @page {
+        size: A3 landscape;
+        margin: 12mm;
+    }
+
+    @media print {
+        :root {
+            --kertas: #ffffff;
+            --lama-latar: #f4f3f1;
+            --biru-muda: #eef5ff;
+            --putih: #ffffff;
+        }
+
+        body {
+            font-size: 10.5pt;
+            background: #ffffff;
+        }
+
+        .lembar {
+            max-width: none;
+            padding: 0;
+        }
+
+        section {
+            break-inside: avoid;
+            padding-top: 18px;
+        }
+
+        .jalur,
+        .stat,
+        .kartu-pohon,
+        .kotak,
+        .tabel-bungkus {
+            break-inside: avoid;
+        }
+
+        h1 {
+            font-size: 26pt;
+        }
+
+        h2 {
+            font-size: 15pt;
+        }
+
+        .stat .angka {
+            font-size: 22pt;
+        }
+
+        .pohon-isi {
+            font-size: 8pt;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    }
+</style>
+</head>
+<body>
+<main class="lembar">
+
+    <header class="kepala">
+        <img class="merek" src="../public/images/dasa-lockup.svg" alt="DASA">
+        <p class="kicker">Perbandingan metodologi</p>
+        <h1>Satu fakta, satu tempat.</h1>
+        <p class="pengantar">
+            Selama ini satu fakta tentang satu keluarga ditulis ulang di beberapa lembar Excel,
+            lalu rekapnya dihitung manual di setiap jenjang. DASA memindahkan fakta itu ke satu
+            formulir, menghitung seluruh rekap dari sumber yang sama, dan tetap mengeluarkan
+            <strong>workbook resmi TP PKK 31 sheet</strong> yang selama ini dipakai desa.
+        </p>
+        <ul class="cakram">
+            <li>Contoh: 27 berkas, 439 lembar, 3 Dasawisma</li>
+            <li>Templat resmi: 31 sheet, tidak diubah</li>
+            <li>Tanggal acuan: Desember 2026</li>
+        </ul>
+    </header>
+
+    <section aria-labelledby="alur">
+        <h2 id="alur">Alur kerja</h2>
+        <p class="catatan-bagian">
+            Perbedaan pokoknya bukan pada formulir yang diisi, melainkan pada siapa yang
+            menghitung dan berapa kali fakta yang sama ditulis.
+        </p>
+
+        <div class="jalur jalur-lama">
+            <div class="label-jalur">
+                <b>Cara lama</b>
+                <span>Berkas Excel per kelompok</span>
+            </div>
+            <ol class="langkah">
+                <li>
+                    <span class="nomer">1</span>
+                    <span>
+                        <strong>Isi 4 formulir terpisah</strong> untuk keluarga yang sama.
+                        <span class="rinci">Data warga, kegiatan warga, data keluarga, catatan keluarga. Identitas anggota ditulis di tiga tempat.</span>
+                    </span>
+                </li>
+                <li>
+                    <span class="nomer">2</span>
+                    <span>
+                        <strong>Hitung 10 lembar rekap manual</strong> setiap bulan.
+                        <span class="rinci">Lima rekap data dan kegiatan, lima rekap ibu hamil, dari angka yang sudah tersebar.</span>
+                    </span>
+                </li>
+                <li>
+                    <span class="nomer">3</span>
+                    <span>
+                        <strong>Perbarui rekap tiap jenjang satu per satu.</strong>
+                        <span class="rinci">Dasawisma, RT, RW, dusun, desa. Satu berkas berubah, berkas di atasnya belum tentu ikut.</span>
+                    </span>
+                </li>
+                <li>
+                    <span class="nomer">4</span>
+                    <span>
+                        <strong>Serahkan kumpulan berkas.</strong>
+                        <span class="rinci">Enam berkas per kelompok, ditambah berkas rekap di tiap folder jenjang.</span>
+                    </span>
+                </li>
+            </ol>
+            <p class="kesimpulan-jalur">
+                Satu kesalahan tulis menyebar ke banyak lembar, dan sumbernya sulit dilacak.
+            </p>
+        </div>
+
+        <div class="jalur jalur-dasa">
+            <div class="label-jalur">
+                <b>Dengan DASA</b>
+                <span>Aplikasi pendataan</span>
+            </div>
+            <ol class="langkah">
+                <li>
+                    <span class="nomer">1</span>
+                    <span>
+                        <strong>Isi satu formulir terpadu</strong> per keluarga.
+                        <span class="rinci">Keluarga, anggota, dan peristiwa. Identitas anggota ditulis sekali.</span>
+                    </span>
+                </li>
+                <li>
+                    <span class="nomer">2</span>
+                    <span>
+                        <strong>Sistem menghitung seluruh rekap</strong> dari satu sumber.
+                        <span class="rinci">Tidak ada angka rekap yang diketik atau dihitung ulang oleh kader.</span>
+                    </span>
+                </li>
+                <li>
+                    <span class="nomer">3</span>
+                    <span>
+                        <strong>Ekspor workbook resmi 31 sheet</strong> per kelompok.
+                        <span class="rinci">Pilih kelompok Dasawisma, unduh satu berkas, serahkan apa adanya.</span>
+                    </span>
+                </li>
+                <li>
+                    <span class="nomer">4</span>
+                    <span>
+                        <strong>Simpan dan cadangkan di aplikasi.</strong>
+                        <span class="rinci">Cadangan SQL harian, riwayat perubahan, hak akses per peran.</span>
+                    </span>
+                </li>
+            </ol>
+            <p class="kesimpulan-jalur">
+                Satu fakta masuk sekali; seluruh keluaran berasal dari fakta itu.
+            </p>
+        </div>
+    </section>
+
+    <section aria-labelledby="angka">
+        <h2 id="angka">Angka yang berubah</h2>
+        <p class="catatan-bagian">
+            Diukur langsung pada berkas contoh dan templat resmi, bukan perkiraan.
+        </p>
+
+        <div class="statistik">
+            <div class="stat">
+                <p class="angka">3<span class="kecil"> kali</span></p>
+                <p>
+                    <b>Tempat menulis identitas anggota</b> pada cara lama: sheet data warga,
+                    tabel anggota di data keluarga, dan kolom 2 sampai 9 catatan keluarga.
+                    Sekarang cukup satu formulir.
+                </p>
+            </div>
+            <div class="stat">
+                <p class="angka">10<span class="kecil"> lembar</span></p>
+                <p>
+                    <b>Rekap yang dihitung manual</b> di setiap jenjang, setiap bulan.
+                    Di DASA angka itu dihitung sistem dan tidak pernah diketik.
+                </p>
+            </div>
+            <div class="stat">
+                <p class="angka">439<span class="kecil"> lembar</span></p>
+                <p>
+                    <b>Isi berkas contoh</b> untuk tiga kelompok di satu dusun: 27 berkas Excel.
+                    Satu ekspor DASA berisi 31 lembar untuk satu kelompok.
+                </p>
+            </div>
+        </div>
+
+        <div class="tabel-bungkus">
+            <table>
+                <caption>Sumber angka: templat <code>kolom dasawisma.xlsx</code> dan hitungan langsung atas <code>docs/struktur-lama</code>.</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Aspek</th>
+                        <th scope="col">Cara lama</th>
+                        <th scope="col">DASA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Berkas kerja per kelompok</th>
+                        <td data-label="Cara lama">6 berkas formulir, ditambah berkas rekap di tiap jenjang</td>
+                        <td data-label="DASA"><b>satu aplikasi</b>; satu workbook saat menyerahkan</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Lembar yang disunting kader</th>
+                        <td data-label="Cara lama">109 lembar untuk 17 keluarga pada satu kelompok</td>
+                        <td data-label="DASA">formulir digital; workbook dihasilkan, bukan disunting</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Menulis identitas anggota</th>
+                        <td data-label="Cara lama">3 tempat, dengan isi yang harus sama</td>
+                        <td data-label="DASA"><b>1 formulir</b></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Rekap data dan kegiatan</th>
+                        <td data-label="Cara lama">dihitung manual di 5 jenjang</td>
+                        <td data-label="DASA">dihitung sistem di 5 jenjang</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Rekap ibu hamil dan kematian</th>
+                        <td data-label="Cara lama">dihitung manual di 5 jenjang, setiap bulan</td>
+                        <td data-label="DASA">dihitung dari peristiwa kehamilan dan kelahiran</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Konsistensi angka antar lembar</th>
+                        <td data-label="Cara lama">bergantung pada ketelitian penyalinan</td>
+                        <td data-label="DASA">tidak bisa berbeda; satu sumber data</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Menelusuri sumber angka salah</th>
+                        <td data-label="Cara lama">telusuri 6 berkas lintas sheet</td>
+                        <td data-label="DASA">satu baris data, dengan riwayat perubahan</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Riwayat perubahan</th>
+                        <td data-label="Cara lama">tidak ada</td>
+                        <td data-label="DASA">tercatat per tindakan</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Pemulihan bila berkas rusak</th>
+                        <td data-label="Cara lama">tidak ada salinan terverifikasi</td>
+                        <td data-label="DASA">cadangan SQL harian, diperiksa sebelum dipulihkan</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Hak akses</th>
+                        <td data-label="Cara lama">siapa pun yang memegang berkas</td>
+                        <td data-label="DASA">peran admin, pengurus, dan kader dengan batas wilayah</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Keluaran resmi</th>
+                        <td data-label="Cara lama">workbook TP PKK</td>
+                        <td data-label="DASA"><b>workbook TP PKK yang sama, 31 sheet</b></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section aria-labelledby="berkas">
+        <h2 id="berkas">Bentuk berkasnya</h2>
+        <p class="catatan-bagian">
+            Struktur lama lahir karena Excel dipakai sebagai basis data: satu berkas untuk satu
+            jenis formulir, satu sheet untuk satu keluarga, rekap dipisah per jenjang.
+        </p>
+
+        <div class="pohon">
+            <div class="kartu-pohon kartu-lama">
+                <h3>Cara lama: 27 berkas, 439 lembar</h3>
+<pre class="pohon-isi">Data PKK Desa Grudo/
+├─ Dusun Ngronggi/
+│  ├─ Dasawisma Pergiwati 1/
+│  │  ├─ 1. Data Warga/Data Warga.xlsx        <span class="redup">19 lembar</span>
+│  │  ├─ 2. Kegiatan Warga/…                  <span class="redup">18 lembar</span>
+│  │  ├─ 3. Data Keluarga/…                   <span class="redup">18 lembar</span>
+│  │  ├─ 4. Hatinya PKK/…                     <span class="redup">18 lembar</span>
+│  │  ├─ 5. Industri Rumah Tangga/…           <span class="redup">18 lembar</span>
+│  │  └─ 6. Catatan Keluarga/…                <span class="redup">18 lembar</span>
+│  ├─ Dasawisma Pergiwati 2/ …               <span class="redup">6 berkas</span>
+│  ├─ Dasawisma Pergiwati 3/ …               <span class="redup">6 berkas</span>
+│  ├─ Rekap Data &amp; Keg Warga (Dawis)/
+│  │  └─ rekap cat data &amp;keg.warga.xlsx
+│  ├─ rekap cat data &amp;keg.warga rt.xlsx
+│  ├─ rekap cat data &amp;keg.warga rw.xlsx
+│  ├─ rekap cat data &amp;keg.warga dsn.xlsx
+│  └─ rekap cat data &amp;keg.warga desa.xlsx
+├─ Dusun Brangol/ …                          <span class="redup">belum terisi</span>
+└─ Dusun Cupo, Grudo, Mojorejo, Pojok, Armed/ <span class="redup">belum terisi</span></pre>
+                <p class="kaki">
+                    Satu kelompok: <b>6 berkas, 109 lembar</b> untuk 17 keluarga. Rekap tersimpan
+                    sebagai berkas terpisah di setiap jenjang.
+                </p>
+            </div>
+
+            <div class="kartu-pohon kartu-dasa">
+                <h3>DASA: satu sumber, satu berkas resmi</h3>
+<pre class="pohon-isi">DASA
+├─ Pendataan
+│  ├─ Keluarga          <span class="redup">satu formulir terpadu</span>
+│  ├─ Anggota           <span class="redup">ditulis sekali</span>
+│  └─ Peristiwa         <span class="redup">hamil, lahir, meninggal</span>
+├─ Laporan
+│  ├─ Rekap             <span class="redup">semua jenjang, dihitung</span>
+│  └─ Ekspor workbook   <span class="redup">31 sheet, satu kelompok</span>
+└─ Pengaturan
+   ├─ Wilayah, pengguna, periode
+   └─ Cadangan           <span class="redup">SQL harian</span></pre>
+                <p class="kaki">
+                    Satu kelompok: <b>satu workbook 31 sheet</b> saat menyerahkan.
+                    Formulir 6 sheet, rekap 10 sheet, petunjuk 15 sheet.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="tetap">
+        <h2 id="tetap">Yang tidak berubah</h2>
+        <p class="catatan-bagian">
+            Aplikasi menyesuaikan diri pada format resmi, bukan sebaliknya.
+        </p>
+        <div class="tetap">
+            <p>Templat resmi 31 sheet dipakai apa adanya; sheet cara pengisian disalin tanpa diubah.</p>
+            <p>Nomor lampiran, susunan kolom, dan urutan sheet tetap seperti <code>kolom dasawisma.xlsx</code>.</p>
+            <p>Satu keluarga menempati satu lembar formulir, sama seperti buku resmi.</p>
+            <p>Data yang diisi kader tetap data yang sama; yang hilang hanya penulisan berulang.</p>
+            <p>Hasil ekspor tetap berkas Excel yang bisa dibuka, dicetak, dan diperiksa seperti biasa.</p>
+            <p>Rekap desa tetap tersedia, kini dihitung dan bukan disalin dari berkas dusun.</p>
+        </div>
+    </section>
+
+    <section aria-labelledby="jujur">
+        <h2 id="jujur">Yang perlu disebut jujur</h2>
+        <p class="catatan-bagian">
+            Perbandingan yang hanya memuat kemenangan bukan perbandingan.
+        </p>
+        <div class="jujur">
+            <div class="kotak kotak-lama">
+                <h3>Kelebihan cara lama</h3>
+                <ul>
+                    <li>Tidak butuh server, jaringan, atau instalasi apa pun.</li>
+                    <li>Bisa dikerjakan di komputer mana pun yang memiliki Excel.</li>
+                    <li>Sudah dikenal kader; tidak ada antarmuka baru yang harus dipelajari.</li>
+                    <li>Berkas bisa diperiksa dan dikoreksi langsung per sel.</li>
+                </ul>
+            </div>
+            <div class="kotak kotak-batas">
+                <h3>Batas DASA</h3>
+                <ul>
+                    <li>Butuh komputer desa yang menyala sebagai server lokal, plus listrik.</li>
+                    <li>Kader perlu belajar antarmuka baru; pendampingan tetap diperlukan.</li>
+                    <li>Data Excel lama belum diimpor otomatis.</li>
+                    <li>Satu ekspor memuat formulir untuk satu keluarga, mengikuti batas templat resmi.</li>
+                    <li>Uji coba pemakaian oleh kader dan staf desa belum dilakukan.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            <h2>Sumber</h2>
+            <ul>
+                <li><code>docs/Tujuan-Aplikasi-Dasawisma.md</code></li>
+                <li><code>docs/Cakupan-Formulir-Workbook.md</code></li>
+                <li><code>docs/kolom dasawisma.xlsx</code> (31 sheet)</li>
+                <li>Hitungan atas <code>docs/struktur-lama</code>: 27 berkas, 439 lembar, 109 lembar pada Dasawisma Pergiwati 1.</li>
+            </ul>
+        </div>
+        <div>
+            <h2>Catatan</h2>
+            <ul>
+                <li>Berkas contoh memuat data pribadi warga dan tidak disertakan di repositori publik.</li>
+                <li>Angka 109 lembar mencakup seluruh sheet pada enam berkas satu kelompok, termasuk lembar cara pengisian.</li>
+                <li>Halaman ini luring: font dan logo dimuat dari <code>public/</code>, tanpa CDN.</li>
+                <li>Cetak: A3 lanskap, beberapa halaman. Pada layar sempit, tabel berubah menjadi kartu dan tata letak menumpuk satu kolom.</li>
+            </ul>
+        </div>
+    </footer>
+
+</main>
+</body>
+</html>
