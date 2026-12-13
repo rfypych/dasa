@@ -11,7 +11,7 @@ use Filament\Support\Icons\Heroicon;
  */
 class TentangAplikasi extends Page
 {
-    protected static string | \BackedEnum | null $navigationIcon = Heroicon::OutlinedInformationCircle;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedInformationCircle;
 
     protected static ?string $navigationLabel = 'Tentang Aplikasi';
 

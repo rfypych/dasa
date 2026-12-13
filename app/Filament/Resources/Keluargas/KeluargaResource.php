@@ -27,7 +27,7 @@ class KeluargaResource extends Resource
 
     protected static ?string $model = Keluarga::class;
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedHome;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHome;
 
     protected static ?string $recordTitleAttribute = 'nama_kepala';
 
@@ -37,7 +37,7 @@ class KeluargaResource extends Resource
 
     protected static ?string $pluralModelLabel = 'keluarga';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Pendataan';
+    protected static string|\UnitEnum|null $navigationGroup = 'Pendataan';
 
     protected static ?int $navigationSort = 1;
 
@@ -115,7 +115,7 @@ class KeluargaResource extends Resource
                 ->persistent()
                 ->send();
 
-            throw new Halt();
+            throw new Halt;
         }
     }
 
@@ -128,7 +128,7 @@ class KeluargaResource extends Resource
         return $jumlah > 0 ? (string) $jumlah : null;
     }
 
-    public static function getNavigationBadgeColor(): string | array | null
+    public static function getNavigationBadgeColor(): string|array|null
     {
         return 'success';
     }

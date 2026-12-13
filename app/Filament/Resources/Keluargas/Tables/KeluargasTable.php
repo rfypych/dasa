@@ -108,7 +108,7 @@ class KeluargasTable
 
                         Notification::make()
                             ->success()
-                            ->title($jumlah . ' keluarga diarsipkan')
+                            ->title($jumlah.' keluarga diarsipkan')
                             ->send();
                     })
                     ->deselectRecordsAfterCompletion(),

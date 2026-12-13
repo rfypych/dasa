@@ -25,7 +25,7 @@ class PeristiwaResource extends Resource
 
     protected static ?string $model = Peristiwa::class;
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedHeart;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHeart;
 
     protected static ?string $navigationLabel = 'Peristiwa';
 
@@ -33,7 +33,7 @@ class PeristiwaResource extends Resource
 
     protected static ?string $pluralModelLabel = 'peristiwa';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Pendataan';
+    protected static string|\UnitEnum|null $navigationGroup = 'Pendataan';
 
     protected static ?int $navigationSort = 2;
 

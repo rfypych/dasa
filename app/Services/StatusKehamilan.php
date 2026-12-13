@@ -67,6 +67,7 @@ class StatusKehamilan
         foreach ($keluarga->anggota->where('jenis_kelamin', 'P') as $anggota) {
             $peta[$anggota->id] = static::turunkan($peristiwa->get($anggota->id, collect()), $acuan);
         }
+
         return $peta;
     }
 

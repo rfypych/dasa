@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Keluargas\Pages;
 
 use App\Filament\Resources\Keluargas\KeluargaResource;
 use App\Support\FormKeluarga;
+use Filament\Actions\Action;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 
@@ -16,7 +17,7 @@ class CreateKeluarga extends CreateRecord
     /**
      * Simpan dan batal dirender oleh kaki wizard, bukan di bawah formulir.
      *
-     * @return array<\Filament\Actions\Action>
+     * @return array<Action>
      */
     protected function getFormActions(): array
     {

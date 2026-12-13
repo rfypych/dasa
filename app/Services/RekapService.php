@@ -40,6 +40,7 @@ class RekapService
     public function ringkasanKeluarga(Keluarga $keluarga): array
     {
         $keluarga->loadMissing(['anggota.kegiatan', 'peristiwa', 'hatinyaPkk', 'industriRumahTangga']);
+
         return $this->akumulasi($keluarga, $this->kerangkaKosong());
     }
 
@@ -57,6 +58,7 @@ class RekapService
         foreach ($keluarga as $k) {
             $r = $this->akumulasi($k, $r);
         }
+
         return $r;
     }
 
@@ -104,8 +106,12 @@ class RekapService
 
         $petaStatus = StatusKehamilan::petaUntukKeluarga($keluarga, $this->acuan);
         foreach ($petaStatus as $st) {
-            if ($st['status'] === 'HAMIL') $s['hamil']++;
-            if ($st['status'] === 'NIFAS') $s['nifas']++;
+            if ($st['status'] === 'HAMIL') {
+                $s['hamil']++;
+            }
+            if ($st['status'] === 'NIFAS') {
+                $s['nifas']++;
+            }
         }
 
         foreach ($keluarga->peristiwa as $p) {
@@ -113,11 +119,19 @@ class RekapService
                 continue;
             }
             if (in_array($p->jenis, ['MELAHIRKAN', 'KELAHIRAN'], true)) {
-                $ibuMelahirkan[$p->anggota_id ?? ('p' . $p->id)] = true;
-                if ($p->jenis_kelamin_bayi === 'L') $s['bayi_lahir_laki_laki']++;
-                if ($p->jenis_kelamin_bayi === 'P') $s['bayi_lahir_perempuan']++;
-                if ($p->akte_kelahiran === true) $s['akte_ada']++;
-                if ($p->akte_kelahiran === false) $s['akte_tidak_ada']++;
+                $ibuMelahirkan[$p->anggota_id ?? ('p'.$p->id)] = true;
+                if ($p->jenis_kelamin_bayi === 'L') {
+                    $s['bayi_lahir_laki_laki']++;
+                }
+                if ($p->jenis_kelamin_bayi === 'P') {
+                    $s['bayi_lahir_perempuan']++;
+                }
+                if ($p->akte_kelahiran === true) {
+                    $s['akte_ada']++;
+                }
+                if ($p->akte_kelahiran === false) {
+                    $s['akte_tidak_ada']++;
+                }
             } elseif ($p->jenis === 'KEMATIAN') {
                 if ($p->status_meninggal === 'IBU') {
                     $s['ibu_meninggal']++;
@@ -215,8 +229,12 @@ class RekapService
                     $r['balita']++;
                     $a->jenis_kelamin === 'L' ? $r['balita_laki_laki']++ : $r['balita_perempuan']++;
                 }
-                if ($umur >= 60) $r['lansia']++;
-                if ($a->jenis_kelamin === 'P' && $umur >= 14 && $umur <= 50) $r['wus']++;
+                if ($umur >= 60) {
+                    $r['lansia']++;
+                }
+                if ($a->jenis_kelamin === 'P' && $umur >= 14 && $umur <= 50) {
+                    $r['wus']++;
+                }
                 if ($a->jenis_kelamin === 'P' && $umur >= 15 && $umur <= 49
                     && str_contains(strtolower((string) $a->status_perkawinan), 'kawin')) {
                     $adaPus = true;
@@ -227,14 +245,30 @@ class RekapService
                 }
             }
 
-            if ($a->akseptor_kb) $r['akseptor_kb']++;
-            if ($a->berkebutuhan_khusus) $r['berkebutuhan_khusus']++;
-            if ($a->ikut_posyandu) $r['ikut_posyandu']++;
-            if ($a->ikut_bkb) $r['ikut_bkb']++;
-            if ($a->punya_tabungan) $r['punya_tabungan']++;
-            if ($a->ikut_kelompok_belajar) $r['ikut_kelompok_belajar']++;
-            if ($a->ikut_paud) $r['ikut_paud']++;
-            if ($a->ikut_koperasi) $r['ikut_koperasi']++;
+            if ($a->akseptor_kb) {
+                $r['akseptor_kb']++;
+            }
+            if ($a->berkebutuhan_khusus) {
+                $r['berkebutuhan_khusus']++;
+            }
+            if ($a->ikut_posyandu) {
+                $r['ikut_posyandu']++;
+            }
+            if ($a->ikut_bkb) {
+                $r['ikut_bkb']++;
+            }
+            if ($a->punya_tabungan) {
+                $r['punya_tabungan']++;
+            }
+            if ($a->ikut_kelompok_belajar) {
+                $r['ikut_kelompok_belajar']++;
+            }
+            if ($a->ikut_paud) {
+                $r['ikut_paud']++;
+            }
+            if ($a->ikut_koperasi) {
+                $r['ikut_koperasi']++;
+            }
 
             foreach ($a->kegiatan->where('ikut', true) as $keg) {
                 if (isset($r['per_kegiatan'][$keg->kegiatan])) {
@@ -244,22 +278,48 @@ class RekapService
 
             $st = $petaStatus[$a->id] ?? null;
             if ($st) {
-                if ($st['status'] === 'HAMIL') $r['ibu_hamil']++;
-                if ($st['menyusui']) $r['ibu_menyusui']++;
+                if ($st['status'] === 'HAMIL') {
+                    $r['ibu_hamil']++;
+                }
+                if ($st['menyusui']) {
+                    $r['ibu_menyusui']++;
+                }
             }
         }
 
-        if ($adaPus) $r['pus']++;
-        if ($k->hatinyaPkk->isNotEmpty()) $r['kk_hatinya']++;
-        if ($k->industriRumahTangga->isNotEmpty()) $r['kk_industri']++;
-        if ($k->punya_jamban) $r['kk_punya_jamban']++;
-        if ($k->tempat_sampah) $r['kk_tempat_sampah']++;
-        if ($k->saluran_air_limbah) $r['kk_saluran_air_limbah']++;
-        if ($k->ikut_up2k) $r['kk_ikut_up2k']++;
-        if ($k->usaha_kesehatan_lingkungan) $r['kk_usaha_kesehatan_lingkungan']++;
-        if ($k->sumber_air) $r['per_sumber_air'][$k->sumber_air] = ($r['per_sumber_air'][$k->sumber_air] ?? 0) + 1;
-        if ($k->kriteria_rumah) $r['per_kriteria_rumah'][$k->kriteria_rumah] = ($r['per_kriteria_rumah'][$k->kriteria_rumah] ?? 0) + 1;
-        if ($k->makanan_pokok) $r['per_makanan_pokok'][$k->makanan_pokok] = ($r['per_makanan_pokok'][$k->makanan_pokok] ?? 0) + 1;
+        if ($adaPus) {
+            $r['pus']++;
+        }
+        if ($k->hatinyaPkk->isNotEmpty()) {
+            $r['kk_hatinya']++;
+        }
+        if ($k->industriRumahTangga->isNotEmpty()) {
+            $r['kk_industri']++;
+        }
+        if ($k->punya_jamban) {
+            $r['kk_punya_jamban']++;
+        }
+        if ($k->tempat_sampah) {
+            $r['kk_tempat_sampah']++;
+        }
+        if ($k->saluran_air_limbah) {
+            $r['kk_saluran_air_limbah']++;
+        }
+        if ($k->ikut_up2k) {
+            $r['kk_ikut_up2k']++;
+        }
+        if ($k->usaha_kesehatan_lingkungan) {
+            $r['kk_usaha_kesehatan_lingkungan']++;
+        }
+        if ($k->sumber_air) {
+            $r['per_sumber_air'][$k->sumber_air] = ($r['per_sumber_air'][$k->sumber_air] ?? 0) + 1;
+        }
+        if ($k->kriteria_rumah) {
+            $r['per_kriteria_rumah'][$k->kriteria_rumah] = ($r['per_kriteria_rumah'][$k->kriteria_rumah] ?? 0) + 1;
+        }
+        if ($k->makanan_pokok) {
+            $r['per_makanan_pokok'][$k->makanan_pokok] = ($r['per_makanan_pokok'][$k->makanan_pokok] ?? 0) + 1;
+        }
 
         return $r;
     }
@@ -334,6 +394,7 @@ class RekapService
                 }
             }
         }
+
         return $baris;
     }
 }

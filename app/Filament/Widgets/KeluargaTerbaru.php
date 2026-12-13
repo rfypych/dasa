@@ -16,7 +16,7 @@ class KeluargaTerbaru extends TableWidget
 {
     protected static ?int $sort = 5;
 
-    protected int | string | array $columnSpan = ['default' => 'full'];
+    protected int|string|array $columnSpan = ['default' => 'full'];
 
     protected static ?bool $isLazyLoaded = false;
 
@@ -45,7 +45,7 @@ class KeluargaTerbaru extends TableWidget
                 TextColumn::make('nama_kepala')
                     ->label('Kepala keluarga')
                     ->weight('medium')
-                    ->description(fn (Keluarga $record): string => 'KK ' . $record->no_kk)
+                    ->description(fn (Keluarga $record): string => 'KK '.$record->no_kk)
                     ->wrap(),
 
                 TextColumn::make('dasawisma.nama')

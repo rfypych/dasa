@@ -65,9 +65,10 @@ class Anggota extends Model
     /** Umur dalam tahun penuh pada tanggal acuan. */
     public function umurPada(Carbon $acuan): ?int
     {
-        if (!$this->tanggal_lahir) {
+        if (! $this->tanggal_lahir) {
             return null;
         }
+
         return $this->tanggal_lahir->diffInYears($acuan, false) >= 0
             ? (int) $this->tanggal_lahir->diffInYears($acuan)
             : null;

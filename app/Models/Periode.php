@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 class Periode extends Model
 {
@@ -31,7 +32,7 @@ class Periode extends Model
             return 'TERKUNCI';
         }
 
-        $acuan = $tanggal === null ? now() : \Illuminate\Support\Carbon::parse($tanggal);
+        $acuan = $tanggal === null ? now() : Carbon::parse($tanggal);
 
         if ($this->tanggal_mulai && $acuan->lt($this->tanggal_mulai->copy()->startOfDay())) {
             return 'BELUM';

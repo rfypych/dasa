@@ -27,6 +27,7 @@ class DataContohSeeder extends Seeder
         $dasawisma = Wilayah::where('tingkat', 'DASAWISMA')->orderBy('id')->first();
         if (! $dasawisma) {
             $this->command?->warn('Belum ada kelompok Dasawisma. Jalankan DatabaseSeeder terlebih dahulu.');
+
             return;
         }
 
@@ -116,6 +117,6 @@ class DataContohSeeder extends Seeder
         ]);
         IndustriRumahTangga::create(['keluarga_id' => $k3->id, 'kategori' => 'Makanan', 'komoditi' => 'Keripik singkong', 'jumlah' => '10 kg per minggu']);
 
-        $this->command?->info('Data contoh selesai dimasukkan ke ' . $dasawisma->namaLengkap() . '.');
+        $this->command?->info('Data contoh selesai dimasukkan ke '.$dasawisma->namaLengkap().'.');
     }
 }

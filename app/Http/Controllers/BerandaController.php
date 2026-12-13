@@ -21,6 +21,7 @@ class BerandaController extends Controller
             $peristiwaTerakhir = Peristiwa::with(['keluarga', 'anggota'])
                 ->whereHas('keluarga', fn ($q) => $q->whereIn('dasawisma_id', $ids))
                 ->orderByDesc('tanggal')->orderByDesc('id')->limit(8)->get();
+
             return view('beranda', compact('jumlahKeluarga', 'ringkasan', 'peristiwaTerakhir'));
         }
 
@@ -30,6 +31,7 @@ class BerandaController extends Controller
         $jumlahKeluarga = Keluarga::where('status_data', 'TERDATA')->count();
         $peristiwaTerakhir = Peristiwa::with(['keluarga', 'anggota'])
             ->orderByDesc('tanggal')->orderByDesc('id')->limit(8)->get();
+
         return view('beranda', compact('ringkasan', 'jumlahDasawisma', 'jumlahKeluarga', 'peristiwaTerakhir', 'desa'));
     }
 }

@@ -25,12 +25,12 @@ final class Medan
     {
         $bersih = preg_replace('/[^a-zA-Z0-9]+/', '-', self::kunci($nama)) ?? '';
 
-        return 'medan-' . trim($bersih, '-');
+        return 'medan-'.trim($bersih, '-');
     }
 
     /** Id turunan, dipakai untuk keterangan dan pesan kesalahan. */
     public static function idTurunan(string $nama, string $akhiran): string
     {
-        return self::id($nama) . '-' . $akhiran;
+        return self::id($nama).'-'.$akhiran;
     }
 }

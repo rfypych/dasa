@@ -55,11 +55,7 @@ jobs:
       - name: Buat kunci aplikasi
         run: php artisan key:generate --ansi
 
-      # Seluruh kode lama belum seragam gaya, jadi pemeriksaan ini dulu hanya
-      # memberi laporan. Setelah kode dirapikan sekali, hapus continue-on-error
-      # agar gaya ikut menjadi syarat.
-      - name: Periksa gaya kode (belum memblokir)
-        continue-on-error: true
+      - name: Periksa gaya kode
         run: vendor/bin/pint --test
 
       - name: Jalankan tes

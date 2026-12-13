@@ -36,6 +36,7 @@ class Wilayah extends Model
         foreach ($this->anak as $anak) {
             $hasil = array_merge($hasil, $anak->keturunan(true));
         }
+
         return $hasil;
     }
 
@@ -53,6 +54,7 @@ class Wilayah extends Model
         if ($this->tingkat === 'DASAWISMA') {
             return [$this->id];
         }
+
         return collect($this->keturunan())
             ->where('tingkat', 'DASAWISMA')
             ->pluck('id')
@@ -68,6 +70,7 @@ class Wilayah extends Model
             array_unshift($bagian, $induk->namaLengkapSatu());
             $induk = $induk->induk;
         }
+
         return implode(' / ', $bagian);
     }
 
@@ -78,7 +81,7 @@ class Wilayah extends Model
             return $this->namaLengkapSatu();
         }
 
-        return $this->induk->namaLengkapSatu() . ' / ' . $this->namaLengkapSatu();
+        return $this->induk->namaLengkapSatu().' / '.$this->namaLengkapSatu();
     }
 
     public function namaLengkapSatu(): string
@@ -91,6 +94,7 @@ class Wilayah extends Model
             'DASAWISMA' => 'Dasawisma',
             default => '',
         };
-        return trim($label . ' ' . $this->nama);
+
+        return trim($label.' '.$this->nama);
     }
 }

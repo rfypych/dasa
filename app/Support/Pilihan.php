@@ -96,6 +96,7 @@ class Pilihan
         foreach ($daftar as $kunci => $nilai) {
             $hasil[is_int($kunci) ? $nilai : $kunci] = $nilai;
         }
+
         return $hasil;
     }
 }
