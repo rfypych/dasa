@@ -30,12 +30,13 @@ jobs:
       - name: Ambil kode
         uses: actions/checkout@v4
 
-      # PHP 8.3 mengikuti batas bawah composer.json. Ekstensi disamakan
-      # dengan kebutuhan aplikasi dan pembaca berkas Excel.
+      # PHP 8.4 mengikuti batas bawah paket terkunci (Symfony 8.2 menuntut
+      # 8.4.1+). Ekstensi disamakan dengan kebutuhan aplikasi dan pembaca
+      # berkas Excel.
       - name: Siapkan PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           extensions: mbstring, intl, gd, zip, pdo_sqlite, sqlite3, bcmath, exif
           coverage: none
           tools: composer:v2

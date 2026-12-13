@@ -20,7 +20,7 @@ desa. Satu pemasangan melayani satu desa dengan satu basis data MySQL.
 
 | Komponen | Kebutuhan | Catatan |
 |---|---|---|
-| PHP | 8.3 atau lebih baru | Versi 8.2 ke bawah ditolak `composer.json` |
+| PHP | 8.4.1 atau lebih baru | Paket Symfony 8.2 yang terkunci menuntut 8.4.1 |
 | Ekstensi PHP | `pdo_mysql`, `mbstring`, `intl`, `gd` atau `imagick`, `zip`, `fileinfo`, `openssl`, `curl` | `intl` dan `zip` sering belum aktif di paket murah |
 | Basis data | MySQL 8.0+ atau MariaDB 10.6+, `utf8mb4` | Akun khusus aplikasi, bukan `root` |
 | Web server | Apache atau Nginx | Document root harus menunjuk ke folder `public/` |
@@ -36,7 +36,7 @@ Yang **tidak** diperlukan: Node.js, akses SSH untuk pengembang, Redis, SMTP
 
 | Pilihan | Cocok bila | Catatan |
 |---|---|---|
-| Shared hosting cPanel | Anggaran kecil, satu desa | Cukup bila PHP 8.3, MySQL, cron, dan PHP CLI (atau Git Version Control) tersedia |
+| Shared hosting cPanel | Anggaran kecil, satu desa | Cukup bila PHP 8.4.1, MySQL, cron, dan PHP CLI (atau Git Version Control) tersedia |
 | VPS kecil (2 vCPU, 2 GB RAM) | Ingin kendali penuh dan pembaruan otomatis | Perlu admin yang memasang Nginx, PHP, dan MySQL |
 | Laravel Cloud / Forge | Ada anggaran bulanan | Paling sedikit pekerjaan server, tetapi berbiaya |
 
@@ -120,7 +120,7 @@ dibuat pada langkah 1. Jangan menjalankan `migrate:fresh` di server desa.
 ## 11. Daftar periksa serah terima
 
 - [ ] Domain aktif dan HTTPS berlaku.
-- [ ] PHP 8.3+ dengan seluruh ekstensi pada bagian 2.
+- [ ] PHP 8.4.1+ dengan seluruh ekstensi pada bagian 2.
 - [ ] Basis data dan akun khusus dibuat.
 - [ ] Document root menunjuk ke `public/`.
 - [ ] `storage/` dan `bootstrap/cache/` dapat ditulis.

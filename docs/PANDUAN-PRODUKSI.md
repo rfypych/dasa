@@ -5,7 +5,7 @@ Contoh memakai Linux; perintah PHP di Windows sama, hanya jalur yang berbeda.
 
 ## 1. Kebutuhan server
 
-- PHP 8.3 atau lebih baru dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`,
+- PHP 8.4.1 atau lebih baru dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`,
   `fileinfo`, `zip`, `gd` atau `imagick`.
 - Composer 2.
 - MySQL 8.0+ atau MariaDB 10.6+.
