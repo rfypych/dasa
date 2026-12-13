@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Ambil kode
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # PHP 8.4 mengikuti batas bawah paket terkunci (Symfony 8.2 menuntut
       # 8.4.1+). Ekstensi disamakan dengan kebutuhan aplikasi dan pembaca
